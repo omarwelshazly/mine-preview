@@ -194,7 +194,8 @@ function whenNear(el,fn){if(!IO){fn();return;}var o=new IntersectionObserver(fun
       return moved;}
     var runArr=new Float32Array(16),runS=new Float32Array(4),lastT=performance.now(),shift=0,lastGrow=0,growT=0;
     function kick(){if(!raf&&ready&&visible)raf=requestAnimationFrame(frame);}
-    function frame(t){raf=0;var dt=Math.min(50,t-lastT);lastT=t;
+    var scT=0;
+    function frame(t){raf=0;if(performance.now()-SCR<180&&t-lastWipe>600){clearTimeout(scT);scT=setTimeout(kick,200);return;}var dt=Math.min(50,t-lastT);lastT=t;
       var busy=stepRuns(t,dt);
       var regrow=false;
       if(wDirty){var since=t-lastWipe;if(since>600&&t-lastGrow>250){lastGrow=t;xW.globalCompositeOperation='source-over';xW.globalAlpha=since>24000?1:.03;xW.fillStyle='#fff';xW.fillRect(0,0,cW.width,cW.height);xW.globalAlpha=1;
@@ -209,7 +210,7 @@ function whenNear(el,fn){if(!IO){fn();return;}var o=new IntersectionObserver(fun
     /* the next run needs a frame even when nothing moves */
     setInterval(function(){if(visible&&ready&&!reduce&&performance.now()>nextRun)kick();},500);
     if(IO)new IntersectionObserver(function(es){visible=es[0].isIntersecting;kick();},{threshold:0}).observe(box);else visible=true;
-    addEventListener('scroll',function(){if(!visible)return;var r=box.getBoundingClientRect(),k=(r.top+r.height/2)/innerHeight-.5;var s2=Math.max(-.5,Math.min(.5,k))*.05;if(Math.abs(s2-shift)>.0006){shift=s2;kick();}},{passive:true});
+    addEventListener('scroll',function(){if(!visible)return;var r=box.getBoundingClientRect(),k=(r.top+r.height/2)/innerHeight-.5;var s2=Math.max(-.5,Math.min(.5,k))*.05;if(Math.abs(s2-shift)>.0006){shift=s2;clearTimeout(scT);scT=setTimeout(kick,200);}},{passive:true});   /* redraw once the scroll settles, not on every scroll frame */
     cv.addEventListener('webglcontextlost',function(e){e.preventDefault();ready=false;box.classList.remove('ready');box.classList.add('no-gl');});
     var fonts=D.fonts&&D.fonts.load?Promise.race([Promise.all(["500 100px 'Cormorant Garamond'","400 100px 'Amiri mine'"].map(function(f){return D.fonts.load(f).catch(function(){});})),new Promise(function(r){setTimeout(r,1800);})]):Promise.resolve();
     fonts.then(function(){if(!size())return;ready=true;box.classList.add('ready');kick();
@@ -542,6 +543,7 @@ function whenNear(el,fn){if(!IO){fn();return;}var o=new IntersectionObserver(fun
     themeCbs.push(theme);addEventListener('resize',resize);
 
     function frame(){if(!visible){raf=0;return;}raf=requestAnimationFrame(frame);
+      if(!drag&&goal===null&&performance.now()-SCR<180)return;   /* while the page scrolls, the idle spin and the drops wait: the GPU goes to the scroll */
       if(goal!==null){var d=goal-yaw;yaw+=d*0.12;if(Math.abs(d)<0.002){yaw=goal;goal=null;}dirty=true;}
       else if(!drag){if(Math.abs(vel)>0.0004){yaw+=vel;vel*=0.93;dirty=true;}else if(auto){yaw+=0.0035;dirty=true;}}
       if(wet.step())dirty=true;
@@ -717,5 +719,6 @@ function carton3d(box,canvas){
   }
 
 
+var SCR=0;addEventListener('scroll',function(){SCR=performance.now();},{passive:true});
 window.MineKit={coldMacro:coldMacro,bottle3d:bottle3d,carton3d:carton3d,loadThree:loadThree,whenNear:whenNear};
 })();

@@ -7,17 +7,22 @@ var reduce=matchMedia('(prefers-reduced-motion: reduce) and (max-width:0px)').ma
 var ORDER=['burgundy','silver','pink','purple','teal','navy'];
 var IO='IntersectionObserver' in window;
 
-/* ---------- intro: once per visit ---------- */
+/* ---------- intro: once per visit ----------
+   The head script decides (html.intro-on) before the first paint, so the CSS animation starts with the page.
+   It stays until the drop and the three rings have finished (2.3 s) and the page has loaded (at most 4.5 s).
+   A tap or a key skips it, but only after the drop has landed; scrolling never cuts it short. */
 (function(){
-  var el=doc.getElementById('intro'); if(!el) return;
-  var seen=false; try{seen=!!sessionStorage.getItem('mine.intro');}catch(e){}
-  if(seen||reduce){el.remove();return;}
+  var el=doc.getElementById('intro'),root=doc.documentElement; if(!el) return;
+  if(!root.classList.contains('intro-on')){el.remove();return;}
   try{sessionStorage.setItem('mine.intro','1');}catch(e){}
   el.hidden=false;
-  var done=false;
-  function end(){ if(done) return; done=true; el.classList.add('out'); setTimeout(function(){ if(el.parentNode) el.remove(); },900); }
-  setTimeout(end,1800);
-  ['pointerdown','keydown','wheel','touchmove'].forEach(function(t){ addEventListener(t,end,{once:true,passive:true}); });
+  var lz=function(){return window.MineFX&&MineFX.lenis;};if(lz())lz().stop();
+  var done=false,loaded=doc.readyState==='complete',MIN=2300,MAX=4500;
+  function end(){ if(done) return; done=true; el.classList.add('out'); root.classList.remove('intro-on'); if(lz())lz().start(); setTimeout(function(){ if(el.parentNode) el.remove(); },900); }
+  (function check(){ if(done) return; var t=performance.now(); if(t>=MIN&&(loaded||t>=MAX)) end(); else setTimeout(check,100); })();
+  addEventListener('load',function(){loaded=true;});
+  function skip(){ if(performance.now()>700) end(); }
+  addEventListener('pointerdown',skip,{passive:true}); addEventListener('keydown',skip);
 })();
 
 /* ---------- first screen ---------- */
