@@ -1,321 +1,680 @@
-<!DOCTYPE html>
-<html lang="ar" dir="rtl">
+<!doctype html>
+<html lang="ar" dir="rtl" data-theme="light">
 <head>
 <meta charset="utf-8"><meta name="robots" content="noindex,nofollow">
-<meta name="viewport" content="width=device-width, initial-scale=1">
-<title>ماين. ثلاثة اتجاهات للصفحة الرئيسية</title>
-<meta name="claude:search" content="An Arabic, right-to-left design presentation page for the mine. bottled water store. It introduces three home page design directions (editorial cover, cinematic scroll, name tags) with a short desktop and phone video of each, one line on each, a button to try each live prototype, three ordering highlights, and the next step. White, minimal, serif typography.">
-<link rel="preconnect" href="https://fonts.googleapis.com">
-<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Amiri:wght@400;700&family=Cormorant+Garamond:wght@500&display=swap" rel="stylesheet">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>ماين | النسخة A، الهادئة</title>
+<meta name="claude:search" content="Arabic right-to-left home page prototype for mine., a bottled water brand sold in 12-carton orders where every carton holds six bottle colours. Opens with a drop-and-ripple intro and a large wordmark on moving water, then a 3D bottle in six colours, a two-step order block with a quantity calculator and one-time or recurring order switch, a 3D carton that opens as bottles drop in, a fogged cold label you can wipe, sample customer reviews, a black limited edition, questions and footer. Calm white storefront.">
+<script>try{var t=localStorage.getItem('mine.theme');document.documentElement.setAttribute('data-theme',t==='dark'?'dark':'light')}catch(e){}</script>
+<link rel="icon" href="assets/img/favicon.svg">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,300;0,400;0,500;1,300&family=Inter:wght@400;500;600&display=swap">
+<script src="https://cdn.tailwindcss.com/3.4.16"></script>
+<script src="assets/motion/tw.js"></script>
+<link rel="stylesheet" href="assets/motion/base.css">
+<link rel="stylesheet" href="assets/motion/pale.css">
 <style>
-:root{
-  --ink:#0b0b0b;--graphite:#1d1d1f;--grey:#6e6e73;--line:#e3e3e8;--white:#fff;
-  --burgundy:#6d2737;--silver:#8a8d8f;--pink:#f57eb6;--purple:#7474c1;--teal:#5cb8b2;--navy:#1f2d4f;
-  --pad:clamp(20px,5vw,72px);--max:1240px;
+  .nav{background:var(--navbg);-webkit-backdrop-filter:saturate(180%) blur(20px);backdrop-filter:saturate(180%) blur(20px);border-bottom:1px solid transparent}
+  .nav.past{border-color:var(--hair)}
+  .links a{position:relative;padding:6px 0;transition:color .3s}
+  .links a::after{content:"";position:absolute;inset:auto 0 0 0;height:1px;background:currentColor;transform:scaleX(0);transform-origin:100% 50%;transition:transform .5s var(--ease)}
+  .links a:hover{color:var(--ink)}.links a:hover::after,.links a.on::after{transform:none}.links a.on{color:var(--ink)}
+  .lang a{display:grid;place-items:center;height:24px;padding:0 10px;border-radius:999px;font:500 11px/1 var(--sans);letter-spacing:.06em;color:var(--muted)}
+  .lang a[aria-current]{background:var(--ink);color:var(--bg)}
+  .eyebrow{font:400 17px/1 var(--ar);color:var(--muted)}
+  .h-l{font-size:clamp(36px,5vw,72px);line-height:1.25}
+
+  /* hero */
+  #top .float{height:calc(100svh - var(--nav) - 34px);min-height:520px}
+  @media (max-width:820px){#top .float{height:calc(100svh - var(--nav) - 34px - 156px);min-height:430px}}
+  @media (min-width:821px){#top .fl-ui{padding-bottom:132px}}
+  .scroll-cue{width:1px;height:46px;background:linear-gradient(var(--ink),transparent);transform-origin:top;animation:cue 2.2s var(--ease) infinite}
+  @keyframes cue{0%{transform:scaleY(0)}50%{transform:scaleY(1);transform-origin:top}50.1%{transform-origin:bottom}100%{transform:scaleY(0);transform-origin:bottom}}
+
+
+  /* colours */
+  .disc{position:relative;width:44px;height:44px;border-radius:999px;display:grid;place-items:center;transition:transform .5s var(--ease)}
+  .disc i{width:26px;height:26px;border-radius:999px;background:var(--c);box-shadow:inset 0 0 0 .5px rgba(0,0,0,.15);transition:transform .5s var(--ease)}
+  .disc::after{content:"";position:absolute;inset:3px;border-radius:999px;box-shadow:0 0 0 1.5px var(--ink);opacity:0;transform:scale(.8);transition:all .5s var(--ease)}
+  .disc[aria-checked=true]::after{opacity:1;transform:none}
+  .disc:hover i{transform:scale(1.12)}
+  .cname{display:inline-block;transition:opacity .25s,filter .25s,transform .5s var(--ease)}
+  .cname.out{opacity:0;filter:blur(10px);transform:translateY(8px)}
+  #colours{background:#fef4f9}
+  #b3{--stage:#fef4f9}
+  .stage canvas{width:100%;height:100%;display:block;touch-action:pan-y}
+
+  /* order */
+  .opt{position:relative;border-radius:22px;background:var(--bg);box-shadow:0 0 0 1px var(--hair);transition:box-shadow .4s var(--ease),transform .4s var(--ease)}
+  .opt:hover{box-shadow:0 0 0 1px var(--hair2)}
+  .opt[aria-checked=true]{box-shadow:0 0 0 2px var(--ink)}
+  .chip{height:64px;min-width:74px;border-radius:18px;box-shadow:0 0 0 1px var(--hair);display:flex;flex-direction:column;align-items:center;justify-content:center;gap:2px;transition:all .35s var(--ease);flex:none}
+  .chip[aria-checked=true]{background:var(--ink);color:var(--bg);box-shadow:none}
+  .step-btn{width:44px;height:44px;border-radius:999px;display:grid;place-items:center;font:300 26px/1 var(--sans);transition:background .3s}
+  .step-btn:hover{background:var(--hair)}
+  .studio{background:#fff}
+  [data-theme="dark"] .studio{background:#f2f2f2}
+
+  /* delivery steps */
+  .stp-dot{width:12px;height:12px;border-radius:999px;background:var(--bg);box-shadow:0 0 0 1.5px var(--ink)}
+
+  /* moments */
+  [data-marquee]{overflow:hidden}
+  [data-marquee]>div{display:flex;gap:16px;width:max-content;will-change:transform}
+
+  /* order card: subscribe or once */
+  .seg{position:relative;display:grid;grid-template-columns:1fr 1fr;height:56px;padding:5px;border-radius:999px;background:rgb(var(--bg-rgb) / .1)}
+  .seg button{position:relative;z-index:1;border-radius:999px;font-size:17px;display:flex;align-items:center;justify-content:center;gap:8px;transition:color .3s .15s}
+  .seg button[aria-checked=false]{color:rgb(var(--bg-rgb) / .7)}.seg button[aria-checked=false]:hover{color:var(--bg)}
+  .seg button[aria-checked=true]{color:var(--ink)}
+  .seg-thumb{position:absolute;top:5px;bottom:5px;right:5px;width:calc(50% - 5px);border-radius:999px;background:var(--bg);transition:transform .55s cubic-bezier(.65,0,.2,1.15)}
+  [data-mode=sub] .seg-thumb{transform:translateX(-100%)}
+  .seg-save{font-size:12px;line-height:1;padding:5px 8px;border-radius:99px;background:#5cb8b2;color:#fff}
+  .o-badge{font-size:14px;padding:6px 12px;border-radius:99px;box-shadow:inset 0 0 0 1px rgb(var(--bg-rgb) / .3)}
+  .o-body.swap{animation:oswap .5s var(--ease)}@keyframes oswap{from{opacity:0;transform:translateY(8px)}}
+  .perk{display:flex;align-items:center;gap:12px}
+  .perk i{flex:none;width:34px;height:34px;border-radius:99px;display:grid;place-items:center;box-shadow:inset 0 0 0 1px rgb(var(--bg-rgb) / .22)}
+  .perk svg{width:17px;height:17px;fill:none;stroke:currentColor;stroke-width:1.5;stroke-linecap:round;stroke-linejoin:round}
+  .tm{height:46px;border-radius:14px;font-size:16px;box-shadow:inset 0 0 0 1px rgb(var(--bg-rgb) / .2);transition:all .35s var(--ease)}
+  .tm[aria-checked=true]{background:var(--bg);color:var(--ink);box-shadow:none}
+  /* voices */
+  .vc{flex:none;width:clamp(280px,30vw,380px);border-radius:26px;background:var(--bg);box-shadow:0 0 0 1px var(--hair);padding:26px 26px 22px;display:flex;flex-direction:column;justify-content:space-between;gap:22px;transition:transform .6s var(--ease),box-shadow .4s}
+  .vc:hover{transform:translateY(-6px) rotate(-.6deg);box-shadow:0 0 0 1px var(--hair2),0 24px 50px rgba(0,0,0,.08)}
+  .vc q{quotes:none;font-size:clamp(20px,1.7vw,23px);line-height:1.8}
+  .vc .st{letter-spacing:2px;font-size:14px}
+  .vc .who{display:flex;align-items:center;gap:12px}
+  .vc .av{width:40px;height:40px;border-radius:99px;display:grid;place-items:center;color:#fff;font-size:17px;background:var(--c)}
+  .voices-fade{-webkit-mask-image:linear-gradient(90deg,transparent,#000 8%,#000 92%,transparent);mask-image:linear-gradient(90deg,transparent,#000 8%,#000 92%,transparent)}
+  /* faq */
+  details.q{interpolate-size:allow-keywords}
+  details.q::details-content{block-size:0;overflow:hidden;transition:block-size .5s var(--ease),content-visibility .5s allow-discrete}
+  details.q[open]::details-content{block-size:auto}
+  details.q summary{list-style:none;cursor:pointer}details.q summary::-webkit-details-marker{display:none}
+  details.q .pm{transition:transform .5s var(--ease)}details.q[open] .pm{transform:rotate(45deg)}
+
+  .limited{background:#0b0b0b;color:#f5f5f7}
+</style>
+<style>
+/* ---------- the idea (design 2's story): six look-alike bottles take their labels one by one ---------- */
+.st-stage{display:flex;flex-direction:column;align-items:center;justify-content:center;gap:clamp(20px,4vh,48px);text-align:center;padding:var(--sec) var(--pad)}
+.st-heads{display:grid;width:100%}.st-heads>*{grid-area:1/1}
+.st-heads .h-l{font-size:clamp(34px,5.6vw,84px);text-wrap:balance}
+.st-q{margin:.5em auto 0;max-width:32em;font-size:clamp(19px,1.5vw,22px);color:rgb(var(--muted-rgb))}
+#st-a{display:none}
+.st-row{display:grid;grid-template-columns:repeat(6,minmax(0,1fr));gap:clamp(2px,1.6vw,28px);direction:ltr;width:min(100%,1080px)}
+.st-b{display:flex;flex-direction:column;align-items:center;gap:8px}
+.st-b .im{position:relative;width:100%;max-width:200px;will-change:transform;mix-blend-mode:multiply}
+.st-b .im img{width:100%;display:block}
+.st-b .im .lb{position:absolute;inset:0}
+.st-b .nm{font-size:clamp(14px,1.35vw,20px);direction:rtl;display:flex;align-items:center;gap:6px;white-space:nowrap}
+.st-b .nm::before{content:"";width:8px;height:8px;border-radius:50%;background:var(--d);flex:none}
+.st-end{margin:0;color:rgb(var(--muted-rgb));font-size:clamp(18px,1.5vw,22px)}
+[data-theme=dark] .st-b .im{mix-blend-mode:normal;background:#fff;border-radius:16px;overflow:hidden}
+html.st-on .story{height:300vh}
+html.st-on .st-stage{position:sticky;top:var(--nav);height:calc(100svh - var(--nav));padding-block:16px;overflow:hidden}
+html.st-on #st-a{display:block}
+html.st-on .st-b .im{max-width:min(200px,calc((100svh - var(--nav) - 290px)*.387))}
+</style>
+<style>
+/* ---------- header (redesign): wordmark, four links, one thin icon set ---------- */
+:root{--nav:64px}
+@media (max-width:820px){:root{--nav:56px}}
+.wmk{display:block;aspect-ratio:1568/460;background:currentColor;-webkit-mask:url(assets/img/wordmark.png) center/contain no-repeat;mask:url(assets/img/wordmark.png) center/contain no-repeat}
+.hd{position:sticky;top:0;z-index:30;height:var(--nav);color:rgb(var(--ink-rgb));background:transparent;transition:background .4s var(--ease),box-shadow .4s var(--ease),transform .5s var(--ease)}
+.hd.past{background:var(--navbg);-webkit-backdrop-filter:saturate(180%) blur(20px);backdrop-filter:saturate(180%) blur(20px);box-shadow:0 1px 0 var(--hair),0 10px 30px -18px rgba(0,0,0,.18)}
+.hd.away{transform:translateY(-100%)}
+.menu-open .hd{background:var(--bg);box-shadow:0 1px 0 var(--hair)}
+.hd-in{max-width:1240px;margin-inline:auto;height:100%;padding-inline:var(--pad);display:grid;grid-template-columns:1fr auto 1fr;align-items:center;gap:24px}
+.hd-brand{justify-self:start;display:block;padding:10px 0}
+.hd-brand .wmk{width:84px}
+.hd-links a{font-weight:400}
+.hd-links{display:flex;gap:clamp(24px,3vw,44px);font-size:18px;font-weight:400;color:rgb(var(--ink2-rgb))}
+.hd-tools{justify-self:end;display:flex;align-items:center;gap:4px}
+.hd-ic{position:relative;display:grid;place-items:center;width:44px;height:44px;border-radius:50%;color:rgb(var(--ink-rgb));transition:background .25s}
+.hd-ic:hover{background:rgb(var(--ink-rgb) / .06)}
+.hd-ic svg,.sh-btn svg,.sh-ic{width:22px;height:22px;fill:none;stroke:currentColor;stroke-width:1.25;stroke-linecap:round;stroke-linejoin:round}
+.hd-badge{position:absolute;top:6px;inset-inline-end:5px;min-width:17px;height:17px;padding:0 4px;border-radius:9px;background:rgb(var(--ink-rgb));color:rgb(var(--bg-rgb));font:500 10px/17px var(--sans);text-align:center}
+.hd-lang{display:inline-flex;align-items:center;gap:8px;min-height:44px;padding:0 10px;font:500 13px/1 var(--sans);letter-spacing:.04em;color:rgb(var(--muted-rgb));transition:color .25s}
+.hd-lang:hover{color:rgb(var(--ink-rgb))}
+/* Arabic labels in the sheet: Amiri, no tracking (brand type rules) */
+button.hd-lang{font-family:inherit;font-weight:400;font-size:16px;line-height:1;letter-spacing:0}
+/* Amiri needs room: Arabic body text at 1.8 line height */
+.leading-relaxed,p:not([class*="leading-"]){line-height:1.8}
+.hd-cta{margin-inline-start:10px;min-height:40px;padding-inline:18px}
+/* review 13 Dec: tap targets (44px rule) */
+details.q>summary{min-height:48px}
+#calc-open{min-height:40px;padding-block:8px}
+[data-cart-close]{width:44px!important;height:44px!important}
+.foot ul a,.foot li>a,.foot nav a{display:inline-flex;align-items:center;min-height:40px}
+.foot a:has(>svg){min-width:44px;min-height:44px;display:inline-grid;place-items:center}
+@media (max-width:379px){#hero-cta-m img{display:none}}
+.hd-menu{display:none}
+@media (max-width:999px){
+  .hd-in{grid-template-columns:auto 1fr;gap:8px}
+  .hd-links,.hd-cta{display:none}
+  .hd-menu{display:grid}
 }
-*{box-sizing:border-box}
-html{scroll-behavior:smooth;scroll-padding-top:76px}
-body{margin:0;background:var(--white);color:var(--graphite);font-family:Amiri,"Cormorant Garamond",serif;font-size:20px;line-height:1.8;-webkit-font-smoothing:antialiased}
-img{display:block;max-width:100%;height:auto}
-a{color:inherit}
-h1,h2,h3,p,ul,ol,figure{margin:0;padding:0}
-ul,ol{list-style:none}
-.lat{font-family:"Cormorant Garamond",serif;font-weight:500}
-.nb{white-space:nowrap}
-.wrap{max-width:var(--max);margin-inline:auto;padding-inline:var(--pad)}
-:focus-visible{outline:2px solid var(--ink);outline-offset:3px;border-radius:4px}
-.skip{position:absolute;inset-inline-start:12px;top:-60px;background:var(--ink);color:#fff;padding:8px 16px;border-radius:99px;z-index:20}
-.skip:focus{top:12px}
-
-/* bar */
-.bar{position:sticky;top:0;z-index:10;background:#fff;border-bottom:1px solid var(--line)}
-.bar .wrap{display:flex;align-items:center;justify-content:space-between;gap:16px;min-height:60px}
-.bar img{width:78px}
-.bar nav{display:flex;gap:clamp(10px,2.4vw,30px);font-size:17px}
-.bar nav a{text-decoration:none;color:var(--grey);padding:10px 2px;white-space:nowrap}
-.bar nav a:hover,.bar nav a[aria-current="true"]{color:var(--ink)}
-.bar nav a[aria-current="true"]{box-shadow:inset 0 -2px 0 var(--ink)}
-
-/* cover */
-.cover{padding-block:clamp(48px,9vw,120px) clamp(40px,6vw,80px)}
-.meta{color:var(--grey);font-size:17px;display:flex;justify-content:space-between;gap:16px;border-bottom:1px solid var(--ink);padding-bottom:10px;margin-bottom:clamp(28px,5vw,64px)}
-h1{font-weight:400;font-size:clamp(52px,10.5vw,156px);line-height:1.12;color:var(--ink)}
-.cover .lede{max-width:34em;font-size:clamp(20px,2.1vw,26px);color:var(--grey);margin-top:clamp(18px,2.5vw,32px)}
-.dots{display:flex;gap:14px;margin-top:clamp(24px,3vw,40px)}
-.dots i{width:22px;height:22px;border-radius:50%;display:block}
-@media (prefers-reduced-motion:no-preference){
-  .dots i{animation:drop .7s cubic-bezier(.2,.9,.3,1.2) both}
-  .dots i:nth-child(2){animation-delay:.08s}.dots i:nth-child(3){animation-delay:.16s}.dots i:nth-child(4){animation-delay:.24s}.dots i:nth-child(5){animation-delay:.32s}.dots i:nth-child(6){animation-delay:.4s}
-  @keyframes drop{from{transform:translateY(-36px);opacity:0}to{transform:none;opacity:1}}
+@media (max-width:820px){
+  .hd-brand .wmk{width:76px}
+  .hd-lang,.hd-acc{display:none}
 }
-
-/* index of three */
-.index{display:grid;grid-template-columns:repeat(3,1fr);gap:clamp(14px,2.4vw,32px);margin-top:clamp(40px,6vw,88px)}
-.index a{text-decoration:none;display:block}
-.index figure{border:1px solid var(--line);border-radius:10px;overflow:hidden;aspect-ratio:16/10;transition:border-color .2s}
-.index a:hover figure{border-color:var(--ink)}
-.index img{width:100%;height:100%;object-fit:cover;object-position:top}
-.index .n{display:flex;align-items:baseline;gap:12px;margin-top:12px;color:var(--ink);font-size:clamp(20px,2.2vw,28px);line-height:1.4}
-.index .n b{font-weight:400;font-size:1.5em}
-.index small{color:var(--grey);font-size:17px;display:block}
-
-/* constants */
-.same{border-top:1px solid var(--ink);margin-top:clamp(56px,8vw,112px);padding-top:clamp(28px,4vw,48px);display:grid;grid-template-columns:minmax(0,1fr) minmax(0,2fr);gap:clamp(24px,5vw,80px)}
-h2{font-weight:400;font-size:clamp(36px,5vw,68px);line-height:1.25;color:var(--ink)}
-.same ul{display:grid;grid-template-columns:1fr 1fr;gap:0 clamp(24px,4vw,56px)}
-.same li{padding-block:16px;border-bottom:1px solid var(--line)}
-.same li strong{display:block;font-weight:700;color:var(--ink)}
-.same li span{color:var(--grey);font-size:18px}
-
-/* direction */
-.dir{padding-block:clamp(64px,9vw,128px);border-top:1px solid var(--line)}
-.dir .grid{display:grid;grid-template-columns:minmax(0,5fr) minmax(0,7fr);gap:clamp(28px,5vw,80px);align-items:start}
-.dir.flip .txt{order:2}
-.num{font-size:clamp(120px,17vw,232px);line-height:.9;color:var(--ink);display:block;margin-top:-.08em}
-.dir h2{margin-top:8px}
-.tag{font-size:clamp(21px,2.1vw,26px);color:var(--grey);margin-top:6px}
-.story{margin-top:22px;max-width:30em}
-.moments{margin-top:26px;border-top:1px solid var(--ink)}
-.moments li{padding-block:12px;border-bottom:1px solid var(--line);display:flex;gap:14px;align-items:baseline}
-.moments li::before{content:"";flex:none;width:9px;height:9px;border-radius:50%;background:var(--c,var(--ink));transform:translateY(-1px)}
-.fit{margin-top:22px;color:var(--grey);font-size:19px}
-.fit strong{color:var(--ink);font-weight:700}
-.btn{display:inline-flex;align-items:center;gap:12px;background:var(--ink);color:#fff;text-decoration:none;border-radius:99px;padding:13px 30px;font-size:20px;line-height:1.4;margin-top:26px;min-height:52px;transition:transform .15s}
-.btn:hover{transform:scale(1.03)}
-.btn small{font-size:16px;opacity:.7;border-inline-start:1px solid rgba(255,255,255,.35);padding-inline-start:12px}
-
-.stage{position:relative;padding-bottom:clamp(40px,6vw,72px)}
-.browser{border:1px solid var(--line);border-radius:12px;overflow:hidden;background:#fff;box-shadow:0 30px 60px -30px rgba(0,0,0,.22)}
-.browser{position:relative;padding-top:28px}
-.browser img{border-top:1px solid var(--line)}
-.browser::before{content:"";position:absolute;top:10px;inset-inline-end:14px;width:8px;height:8px;border-radius:50%;background:var(--line);box-shadow:-14px 0 0 var(--line),-28px 0 0 var(--line)}
-.phone{position:absolute;bottom:0;inset-inline-end:clamp(-24px,-1.6vw,-8px);width:clamp(96px,12vw,160px);border:5px solid var(--ink);border-radius:clamp(16px,2vw,24px);overflow:hidden;background:#fff;box-shadow:0 24px 48px -20px rgba(0,0,0,.35)}
-.phone img{aspect-ratio:9/17;object-fit:cover;object-position:top;width:100%}
-.dir.flip .phone{inset-inline-end:auto;inset-inline-start:clamp(-24px,-1.6vw,-8px)}
-@media (min-width:861px){.stage{position:sticky;top:96px;padding-bottom:clamp(56px,8vw,120px)}}
-
-.strip{display:grid;grid-template-columns:repeat(3,1fr);gap:clamp(12px,2vw,28px);margin-top:clamp(36px,5vw,64px)}
-.strip figure img{border:1px solid var(--line);border-radius:8px;width:100%;aspect-ratio:16/10;object-fit:cover;object-position:top}
-.strip figcaption{font-size:17px;color:var(--grey);margin-top:8px;line-height:1.6}
-
-.video{margin-top:clamp(20px,3vw,36px);border:1px dashed #c4c4cc;border-radius:12px;aspect-ratio:16/5;display:grid;place-items:center;text-align:center;color:var(--grey);font-size:18px;padding:16px}
-.video video{width:100%;height:100%;object-fit:contain;border-radius:12px}
-.video.has{border:0;aspect-ratio:auto;padding:0}
-.play{width:46px;height:46px;border:1px solid #c4c4cc;border-radius:50%;margin:0 auto 8px;display:grid;place-items:center}
-.play::after{content:"";border-style:solid;border-width:8px 0 8px 13px;border-color:transparent transparent transparent #9a9aa2;margin-left:3px}
-
-/* compare */
-.sec{padding-block:clamp(64px,9vw,128px);border-top:1px solid var(--ink)}
-.sec .head{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.4fr);gap:clamp(20px,5vw,80px);align-items:end;margin-bottom:clamp(28px,4vw,56px)}
-.sec .head p{color:var(--grey)}
-.tablewrap{overflow-x:auto}
-table{width:100%;border-collapse:collapse;min-width:640px}
-th,td{text-align:start;vertical-align:top;padding:16px 0;padding-inline-end:24px;border-bottom:1px solid var(--line);font-weight:400}
-thead th{font-size:clamp(22px,2.4vw,30px);color:var(--ink);border-bottom:1px solid var(--ink);line-height:1.4}
-tbody th{color:var(--grey);font-size:18px;width:18%}
-.lvl{display:inline-flex;gap:5px;margin-inline-end:10px;vertical-align:middle}
-.lvl i{width:9px;height:9px;border-radius:50%;border:1px solid var(--ink)}
-.lvl i.on{background:var(--ink)}
-
-/* ux */
-.ux{display:grid;grid-template-columns:1fr 1fr;gap:0 clamp(28px,5vw,80px)}
-.ux li{padding-block:22px;border-bottom:1px solid var(--line)}
-.ux h3{font-weight:700;font-size:clamp(22px,2.3vw,28px);color:var(--ink);line-height:1.5}
-.ux p{margin-top:4px}
-.ux .was{color:var(--grey);font-size:18px}
-.note{display:inline-block;margin-top:8px;font-size:17px;color:var(--grey);border:1px solid var(--line);border-radius:99px;padding:2px 14px}
-.price{display:flex;align-items:baseline;gap:16px;margin-top:6px}
-.price b{font-weight:400;font-size:clamp(48px,6vw,76px);line-height:1;color:var(--ink)}
-.price s{color:var(--grey);font-size:26px}
-.kept{margin-top:clamp(36px,5vw,64px);display:grid;grid-template-columns:minmax(0,1fr) minmax(0,2.4fr);gap:clamp(20px,5vw,80px)}
-.kept h3{font-weight:400;font-size:clamp(26px,3vw,36px);color:var(--ink);line-height:1.4}
-.kept p{color:var(--grey)}
-
-/* next */
-.steps{display:grid;grid-template-columns:repeat(3,1fr);gap:clamp(20px,4vw,64px);counter-reset:s}
-.steps li{border-top:1px solid var(--ink);padding-top:14px}
-.steps b{display:block;font-weight:400;font-size:clamp(64px,8vw,104px);line-height:1;color:var(--ink)}
-.steps h3{font-weight:700;font-size:clamp(22px,2.3vw,28px);color:var(--ink);margin-top:10px;line-height:1.5}
-.steps p{color:var(--grey);font-size:19px;margin-top:4px}
-.pick{display:flex;flex-wrap:wrap;gap:12px;margin-top:clamp(36px,5vw,64px)}
-.pick .btn{margin-top:0}
-.pick .btn.ghost{background:#fff;color:var(--ink);border:1px solid var(--ink)}
-footer{border-top:1px solid var(--line);padding-block:36px 56px;color:var(--grey);font-size:17px}
-footer .wrap{display:flex;justify-content:space-between;align-items:center;gap:20px;flex-wrap:wrap}
-footer img{width:96px}
-
-@media (max-width:860px){
-  body{font-size:19px}
-  .bar nav a.opt{display:none}
-  .same,.dir .grid,.sec .head,.kept{grid-template-columns:1fr}
-  .dir.flip .txt{order:0}
-  .index,.steps{grid-template-columns:1fr}
-  .index a{display:grid;grid-template-columns:44% 1fr;gap:16px;align-items:center}
-  .index .n{margin-top:0;flex-direction:column;gap:0}
-  .same ul,.ux{grid-template-columns:1fr}
-  .strip{grid-template-columns:1fr 1fr}
-  .strip figure:last-child{display:none}
-  .video{aspect-ratio:16/8}
-  .phone{inset-inline-end:-6px}
-  .dir.flip .phone{inset-inline-start:-6px}
-  .btn{width:100%;justify-content:center}
-  .pick .btn{width:100%}
-}
-
-/* short version */
-.cover{padding-block:clamp(56px,10vw,140px) clamp(48px,7vw,96px)}
-.dhead{display:grid;grid-template-columns:auto 1fr auto;gap:clamp(16px,3vw,40px);align-items:end;margin-bottom:clamp(24px,4vw,48px)}
-.dhead .num{font-size:clamp(96px,13vw,180px);margin:0;line-height:.8}
-.dhead h2{margin:0}
-.dhead .btn{margin:0 0 8px}
-.dir .stage{position:relative;top:auto;max-width:1040px;margin-inline:auto;padding-bottom:clamp(28px,5vw,64px)}
-.dir .phone{width:clamp(96px,17vw,210px);inset-inline-end:clamp(-40px,-3vw,-8px);inset-inline-start:auto}
-.video[hidden]{display:none}
-.hl{display:grid;grid-template-columns:repeat(3,1fr);gap:clamp(20px,4vw,64px);margin-top:clamp(24px,4vw,48px)}
-.hl li{border-top:1px solid var(--ink);padding-top:16px}
-.hl h3{font-weight:400;font-size:clamp(30px,3.6vw,46px);color:var(--ink);line-height:1.3}
-.hl p{color:var(--grey);margin-top:6px}
-.nextline{font-size:clamp(22px,2.6vw,32px);color:var(--grey);margin-top:10px}
-@media (max-width:860px){
-  .dhead{grid-template-columns:auto 1fr}
-  .dhead .btn{grid-column:1/-1}
-  .hl{grid-template-columns:1fr}
-  .dir .phone{inset-inline-end:-6px}
-}
-
-/* videos */
-.vids{display:grid;grid-template-columns:256fr 81fr;gap:clamp(10px,1.6vw,24px);align-items:stretch}
-.vids video{display:block;width:100%;height:auto;border-radius:12px;border:1px solid var(--line);background:#f5f5f7}
-.vids .vd{aspect-ratio:16/9}.vids .vp{aspect-ratio:9/16}
-.vtog{display:none}
-@media (max-width:860px){
-  .vids{grid-template-columns:1fr}
-  .vtog{display:inline-flex;justify-self:start;border:1px solid var(--line);border-radius:99px;padding:3px}
-  .vtog button{font:inherit;font-size:17px;border:0;background:none;color:var(--grey);border-radius:99px;padding:4px 20px;min-height:40px;cursor:pointer}
-  .vtog button[aria-pressed="true"]{background:var(--ink);color:#fff}
-  .vids[data-show="desktop"] .vp,.vids[data-show="phone"] .vd{display:none}
-  .vids .vp{max-width:300px;margin-inline:auto}
-}
+/* menu sheet */
+.sh-in{height:100%;display:flex;flex-direction:column;justify-content:space-between;padding:8px var(--pad) calc(24px + env(safe-area-inset-bottom))}
+.sh-links{display:flex;flex-direction:column}
+.sh-links a{display:flex;align-items:center;min-height:64px;font-size:26px;color:rgb(var(--ink-rgb));border-bottom:1px solid var(--hair)}
+.sh-foot{display:grid;gap:12px}
+.sh-row{display:flex;gap:8px}
+.sh-btn{flex:1;display:flex;align-items:center;justify-content:center;gap:10px;height:52px;border-radius:999px;box-shadow:inset 0 0 0 1px var(--hair);font-size:17px;color:rgb(var(--ink-rgb))}
+.sh-sub{justify-content:space-between}
+.sh-sub .hd-lang{display:inline-flex;padding:0}
+.sh-ic{width:18px;height:18px}
 </style>
 </head>
 <body>
-<a class="skip" href="#d1">انتقل إلى الاتجاهات</a>
+<!--SPRITE--><svg width="0" height="0" style="position:absolute" aria-hidden="true"><symbol id="sar" viewBox="0 0 1124.14 1256.39"><path d="M699.62,1113.02h0c-20.06,44.48-33.32,92.75-38.4,143.37l424.51-90.24c20.06-44.47,33.31-92.75,38.4-143.37l-424.51,90.24Z"/><path d="M1085.73,895.8c20.06-44.47,33.32-92.75,38.4-143.37l-330.68,70.33v-135.2l292.27-62.11c20.06-44.47,33.32-92.75,38.4-143.37l-330.68,70.27V66.13c-50.67,28.45-95.67,66.32-132.25,110.99v403.35l-132.25,28.11V0c-50.67,28.44-95.67,66.32-132.25,110.99v525.69l-295.91,62.88c-20.06,44.47-33.33,92.75-38.42,143.37l334.33-71.05v170.26l-358.3,76.14c-20.06,44.47-33.32,92.75-38.4,143.37l375.04-79.7c30.53-6.35,56.77-24.4,73.83-49.24l68.78-101.97v-.02c7.14-10.55,11.3-23.27,11.3-36.97v-149.98l132.25-28.11v270.4l424.53-90.28Z"/></symbol><symbol id="bag" viewBox="0 0 24 24"><path d="M5.5 8.5h13l-1 12.5h-11z"/><path d="M9 8.5V7a3 3 0 0 1 6 0v1.5"/></symbol><symbol id="i-instagram" viewBox="0 0 24 24"><path d="M7.0301.084c-1.2768.0602-2.1487.264-2.911.5634-.7888.3075-1.4575.72-2.1228 1.3877-.6652.6677-1.075 1.3368-1.3802 2.127-.2954.7638-.4956 1.6365-.552 2.914-.0564 1.2775-.0689 1.6882-.0626 4.947.0062 3.2586.0206 3.6671.0825 4.9473.061 1.2765.264 2.1482.5635 2.9107.308.7889.72 1.4573 1.388 2.1228.6679.6655 1.3365 1.0743 2.1285 1.38.7632.295 1.6361.4961 2.9134.552 1.2773.056 1.6884.069 4.9462.0627 3.2578-.0062 3.668-.0207 4.9478-.0814 1.28-.0607 2.147-.2652 2.9098-.5633.7889-.3086 1.4578-.72 2.1228-1.3881.665-.6682 1.0745-1.3378 1.3795-2.1284.2957-.7632.4966-1.636.552-2.9124.056-1.2809.0692-1.6898.063-4.948-.0063-3.2583-.021-3.6668-.0817-4.9465-.0607-1.2797-.264-2.1487-.5633-2.9117-.3084-.7889-.72-1.4568-1.3876-2.1228C21.2982 1.33 20.628.9208 19.8378.6165 19.074.321 18.2017.1197 16.9244.0645 15.6471.0093 15.236-.005 11.977.0014 8.718.0076 8.31.0215 7.0301.0839m.1402 21.6932c-1.17-.0509-1.8053-.2453-2.2287-.408-.5606-.216-.96-.4771-1.3819-.895-.422-.4178-.6811-.8186-.9-1.378-.1644-.4234-.3624-1.058-.4171-2.228-.0595-1.2645-.072-1.6442-.079-4.848-.007-3.2037.0053-3.583.0607-4.848.05-1.169.2456-1.805.408-2.2282.216-.5613.4762-.96.895-1.3816.4188-.4217.8184-.6814 1.3783-.9003.423-.1651 1.0575-.3614 2.227-.4171 1.2655-.06 1.6447-.072 4.848-.079 3.2033-.007 3.5835.005 4.8495.0608 1.169.0508 1.8053.2445 2.228.408.5608.216.96.4754 1.3816.895.4217.4194.6816.8176.9005 1.3787.1653.4217.3617 1.056.4169 2.2263.0602 1.2655.0739 1.645.0796 4.848.0058 3.203-.0055 3.5834-.061 4.848-.051 1.17-.245 1.8055-.408 2.2294-.216.5604-.4763.96-.8954 1.3814-.419.4215-.8181.6811-1.3783.9-.4224.1649-1.0577.3617-2.2262.4174-1.2656.0595-1.6448.072-4.8493.079-3.2045.007-3.5825-.006-4.848-.0608M16.953 5.5864A1.44 1.44 0 1 0 18.39 4.144a1.44 1.44 0 0 0-1.437 1.4424M5.8385 12.012c.0067 3.4032 2.7706 6.1557 6.173 6.1493 3.4026-.0065 6.157-2.7701 6.1506-6.1733-.0065-3.4032-2.771-6.1565-6.174-6.1498-3.403.0067-6.156 2.771-6.1496 6.1738M8 12.0077a4 4 0 1 1 4.008 3.9921A3.9996 3.9996 0 0 1 8 12.0077"/></symbol><symbol id="i-x" viewBox="0 0 24 24"><path d="M18.901 1.153h3.68l-8.04 9.19L24 22.846h-7.406l-5.8-7.584-6.638 7.584H.474l8.6-9.83L0 1.154h7.594l5.243 6.932ZM17.61 20.644h2.039L6.486 3.24H4.298Z"/></symbol><symbol id="i-snapchat" viewBox="0 0 24 24"><path d="M12.206.793c.99 0 4.347.276 5.93 3.821.529 1.193.403 3.219.299 4.847l-.003.06c-.012.18-.022.345-.03.51.075.045.203.09.401.09.3-.016.659-.12 1.033-.301.165-.088.344-.104.464-.104.182 0 .359.029.509.09.45.149.734.479.734.838.015.449-.39.839-1.213 1.168-.089.029-.209.075-.344.119-.45.135-1.139.36-1.333.81-.09.224-.061.524.12.868l.015.015c.06.136 1.526 3.475 4.791 4.014.255.044.435.27.42.509 0 .075-.015.149-.045.225-.24.569-1.273.988-3.146 1.271-.059.091-.12.375-.164.57-.029.179-.074.36-.134.553-.076.271-.27.405-.555.405h-.03c-.135 0-.313-.031-.538-.074-.36-.075-.765-.135-1.273-.135-.3 0-.599.015-.913.074-.6.104-1.123.464-1.723.884-.853.599-1.826 1.288-3.294 1.288-.06 0-.119-.015-.18-.015h-.149c-1.468 0-2.427-.675-3.279-1.288-.599-.42-1.107-.779-1.707-.884-.314-.045-.629-.074-.928-.074-.54 0-.958.089-1.272.149-.211.043-.391.074-.54.074-.374 0-.523-.224-.583-.42-.061-.192-.09-.389-.135-.567-.046-.181-.105-.494-.166-.57-1.918-.222-2.95-.642-3.189-1.226-.031-.063-.052-.15-.055-.225-.015-.243.165-.465.42-.509 3.264-.54 4.73-3.879 4.791-4.02l.016-.029c.18-.345.224-.645.119-.869-.195-.434-.884-.658-1.332-.809-.121-.029-.24-.074-.346-.119-1.107-.435-1.257-.93-1.197-1.273.09-.479.674-.793 1.168-.793.146 0 .27.029.383.074.42.194.789.3 1.104.3.234 0 .384-.06.465-.105l-.046-.569c-.098-1.626-.225-3.651.307-4.837C7.392 1.077 10.739.807 11.727.807l.419-.015h.06z"/></symbol><symbol id="i-tiktok" viewBox="0 0 24 24"><path d="M12.525.02c1.31-.02 2.61-.01 3.91-.02.08 1.53.63 3.09 1.75 4.17 1.12 1.11 2.7 1.62 4.24 1.79v4.03c-1.44-.05-2.89-.35-4.2-.97-.57-.26-1.1-.59-1.62-.93-.01 2.92.01 5.84-.02 8.75-.08 1.4-.54 2.79-1.35 3.94-1.31 1.92-3.58 3.17-5.91 3.21-1.43.08-2.86-.31-4.08-1.03-2.02-1.19-3.44-3.37-3.65-5.71-.02-.5-.03-1-.01-1.49.18-1.9 1.12-3.72 2.58-4.96 1.66-1.44 3.98-2.13 6.15-1.72.02 1.48-.04 2.96-.04 4.44-.99-.32-2.15-.23-3.02.37-.63.41-1.11 1.04-1.36 1.75-.21.51-.15 1.07-.14 1.61.24 1.64 1.82 3.02 3.5 2.87 1.12-.01 2.19-.66 2.77-1.61.19-.33.4-.67.41-1.06.1-1.79.06-3.57.07-5.36.01-4.03-.01-8.05.02-12.07z"/></symbol><symbol id="i-facebook" viewBox="0 0 24 24"><path d="M9.101 23.691v-7.98H6.627v-3.667h2.474v-1.58c0-4.085 1.848-5.978 5.858-5.978.401 0 .955.042 1.468.103a8.68 8.68 0 0 1 1.141.195v3.325a8.623 8.623 0 0 0-.653-.036 26.805 26.805 0 0 0-.733-.009c-.707 0-1.259.096-1.675.309a1.686 1.686 0 0 0-.679.622c-.258.42-.374.995-.374 1.752v1.297h3.919l-.386 2.103-.287 1.564h-3.246v8.245C19.396 23.238 24 18.179 24 12.044c0-6.627-5.373-12-12-12s-12 5.373-12 12c0 5.628 3.874 10.35 9.101 11.647Z"/></symbol><symbol id="i-linkedin" viewBox="0 0 24 24"><path d="M20.447 20.452h-3.554v-5.569c0-1.328-.027-3.037-1.852-3.037-1.853 0-2.136 1.445-2.136 2.939v5.667H9.351V9h3.414v1.561h.046c.477-.948 1.637-1.85 3.37-1.85 3.601 0 4.267 2.37 4.267 5.455v6.286zM5.337 7.433c-1.144 0-2.063-.926-2.063-2.065 0-1.138.92-2.063 2.063-2.063 1.14 0 2.064.925 2.064 2.063 0 1.139-.925 2.065-2.064 2.065zm1.782 13.019H3.555V9h3.564v11.452zM22.225 0H1.771C.792 0 0 .774 0 1.729v20.542C0 23.227.792 24 1.771 24h20.451C23.2 24 24 23.227 24 22.271V1.729C24 .774 23.2 0 22.222 0h.003z"/></symbol><symbol id="i-account" viewBox="0 0 20 20"><circle cx="10" cy="7.1" r="3.35"/><path d="M3.5 17.1c.75-3.05 3.3-4.85 6.5-4.85s5.75 1.8 6.5 4.85"/></symbol><symbol id="i-theme" viewBox="0 0 20 20"><circle cx="10" cy="10" r="7.25" fill="none" stroke="currentColor" stroke-width="1.3"/><path d="M10 2.75a7.25 7.25 0 0 1 0 14.5z" fill="currentColor"/></symbol><symbol id="i-wa" viewBox="0 0 24 24"><path fill="currentColor" d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347m-5.421 7.403h-.004a9.87 9.87 0 01-5.031-1.378l-.361-.214-3.741.982.998-3.648-.235-.374a9.86 9.86 0 01-1.51-5.26c.001-5.45 4.436-9.884 9.888-9.884 2.64 0 5.122 1.03 6.988 2.898a9.825 9.825 0 012.893 6.994c-.003 5.45-4.437 9.884-9.885 9.884m8.413-18.297A11.815 11.815 0 0012.05 0C5.495 0 .16 5.335.157 11.892c0 2.096.547 4.142 1.588 5.945L.057 24l6.305-1.654a11.882 11.882 0 005.683 1.448h.005c6.554 0 11.89-5.335 11.893-11.893a11.821 11.821 0 00-3.48-8.413Z"/></symbol></svg><!--/SPRITE-->
 
-<header class="bar">
-  <div class="wrap">
-    <a href="#top" aria-label="ماين. بداية العرض"><img src="media/wordmark.png" alt="mine." width="78" height="23"></a>
-    <nav aria-label="أقسام العرض">
-      <a href="#d1">١ الغلاف</a>
-      <a href="#d2">٢ المشهد</a>
-      <a href="#d3">٣ الأسماء</a>
-      <a class="opt" href="#next">الخطوة التالية</a>
+<!-- the one-drop intro (once per visit; the client's pale.js runs it) -->
+<div class="intro" id="intro" hidden aria-hidden="true"><svg viewBox="0 0 200 200"><circle class="in-ring" cx="100" cy="100" r="96"/><circle class="in-ring" cx="100" cy="100" r="96"/><circle class="in-ring" cx="100" cy="100" r="96"/><circle class="in-drop" cx="100" cy="100" r="5"/><circle class="in-disc" cx="100" cy="100" r="30"/><text class="in-txt" x="100" y="104">mine.</text></svg></div>
+
+<!-- announcement -->
+<div class="relative z-[31] flex h-[34px] items-center justify-center gap-2 bg-ink px-4 text-center text-[14px] text-bg">
+  <span>التوصيل مجاني داخل الرياض،</span><span>أول التوصيلات ١٥ ديسمبر</span>
+</div>
+
+<!-- header. Salla: salla-menu (links), salla-user-menu (account), salla-cart-summary (bag + count). Clear over the hero, solid once the page moves, steps aside going down. -->
+<header class="hd" id="nav" data-autohide>
+  <div class="hd-in">
+    <a href="#top" class="hd-brand" aria-label="ماين.، الرئيسية"><span class="wmk" aria-hidden="true"></span></a>
+    <nav class="hd-links links" aria-label="القائمة">
+      <a href="#colours">المنتجات</a><a href="#order">اطلب</a><a href="#quality">عن ماين</a><a href="#faq">الأسئلة</a>
     </nav>
+    <div class="hd-tools">
+      <a href="#" lang="en" class="hd-lang" aria-label="English">EN</a>
+      <a href="#" class="hd-ic hd-acc" aria-label="حسابي"><svg viewBox="0 0 24 24"><use href="#ln-user"/></svg></a>
+      <button class="hd-ic" type="button" data-cart-open aria-label="السلة"><svg viewBox="0 0 24 24"><use href="#ln-bag"/></svg><span data-cart-count hidden class="hd-badge"></span></button>
+      <a class="pill sm hd-cta" href="#order" data-magnetic>اطلب<i class="sep"></i>١٩٩ <svg class="sar"><use href="#sar"/></svg></a>
+      <button class="hd-ic hd-menu" id="menu-btn" type="button" aria-label="القائمة" aria-expanded="false" aria-controls="sheet"><span class="burger" aria-hidden="true"><i></i><i></i></span></button>
+    </div>
   </div>
 </header>
+<!-- one line-icon set for the header and the menu: 24 grid, 1.25 stroke, round ends -->
+<svg width="0" height="0" style="position:absolute" aria-hidden="true">
+  <symbol id="ln-user" viewBox="0 0 24 24"><circle cx="12" cy="8.4" r="3.6"/><path d="M4.8 20.2c.9-3.7 3.7-5.6 7.2-5.6s6.3 1.9 7.2 5.6"/></symbol>
+  <symbol id="ln-bag" viewBox="0 0 24 24"><path d="M5.2 8.2h13.6l-1 11.1a1.2 1.2 0 0 1-1.2 1.1H7.4a1.2 1.2 0 0 1-1.2-1.1z"/><path d="M8.9 10.4V7.3a3.1 3.1 0 0 1 6.2 0v3.1"/></symbol>
+  <symbol id="ln-wa" viewBox="0 0 24 24"><path d="M4.6 19.4l1.1-3.6A7.9 7.9 0 1 1 8.6 18.6z"/><path d="M9.2 8.6c.2 2.9 2.4 5.6 5.8 6.1l1-1.3-1.7-1-.9.8c-1-.4-2-1.4-2.4-2.4l.8-.9-1-1.7z"/></symbol>
+  <symbol id="ln-moon" viewBox="0 0 24 24"><path d="M19.4 14.6A7.6 7.6 0 0 1 9.4 4.6a7.6 7.6 0 1 0 10 10z"/></symbol>
+</svg>
+<div class="sheet" id="sheet">
+  <div class="sh-in">
+    <nav class="sh-links" aria-label="القائمة">
+      <a class="si" style="--i:0" href="#colours">المنتجات</a><a class="si" style="--i:1" href="#order">اطلب</a><a class="si" style="--i:2" href="#quality">عن ماين</a><a class="si" style="--i:3" href="#moments">الصور</a><a class="si" style="--i:4" href="#limited">إصدار محدود</a><a class="si" style="--i:5" href="#faq">الأسئلة</a>
+    </nav>
+    <div class="si sh-foot" style="--i:6">
+      <div class="sh-row">
+        <a href="#" class="sh-btn"><svg viewBox="0 0 24 24"><use href="#ln-user"/></svg>حسابي</a>
+        <a href="#" class="sh-btn"><svg viewBox="0 0 24 24"><use href="#ln-wa"/></svg>واتساب</a>
+      </div>
+      <div class="sh-row sh-sub"><a href="#" lang="en" class="hd-lang">English</a><button type="button" data-theme-toggle class="hd-lang" aria-label="الوضع الداكن"><svg viewBox="0 0 24 24" class="sh-ic"><use href="#ln-moon"/></svg>الوضع الداكن</button></div>
+      <a class="pill lg w-full" href="#order">اطلب الآن<i class="sep"></i>١٩٩ <svg class="sar"><use href="#sar"/></svg></a>
+    </div>
+  </div>
+</div>
 
-<main id="top">
-<section class="cover wrap">
-  <h1>ثلاثة اتجاهات.<br>علامة واحدة.</h1>
-  <p class="lede">ثلاثة تصاميم للصفحة الرئيسية لمتجر ماين. جرّبوها، واختاروا ما يشبهكم.</p>
-  <div class="dots" role="img" aria-label="ألوان العلب الستة">
-    <i style="background:var(--burgundy)"></i><i style="background:var(--silver)"></i><i style="background:var(--pink)"></i><i style="background:var(--purple)"></i><i style="background:var(--teal)"></i><i style="background:var(--navy)"></i>
+<main>
+<!-- ===================== 1. hero: the water and the wordmark ===================== -->
+<section id="top" class="relative">
+  <div class="float" id="float" aria-label="ماين — مياه شرب بستة ألوان">
+    <canvas class="fl-2d" aria-hidden="true"></canvas><canvas class="fl-gl" aria-hidden="true"></canvas>
+    <div class="fl-ui"><div class="fl-line"><p class="m-0">مياه شرب معبأة بألوان مختلفة، لونك يميّز مويتك.</p>
+      <span class="fl-hues" aria-hidden="true"><i style="--c:#6d2737;--i:0"></i><i style="--c:#8a8d8f;--i:1"></i><i style="--c:#f57eb6;--i:2"></i><i style="--c:#7474c1;--i:3"></i><i style="--c:#5cb8b2;--i:4"></i><i style="--c:#1f2d4f;--i:5"></i></span></div></div>
+    <!-- desktop: the offer sits on the first screen -->
+    <div class="absolute inset-x-0 bottom-8 z-[3] hidden justify-center min-[821px]:flex" id="hero-cta">
+      <div class="flex items-center gap-6 rounded-full py-2 pe-2 ps-7 shadow-[0_18px_50px_rgba(0,0,0,.08),0_0_0_1px_var(--hair)] [background:var(--navbg)] [backdrop-filter:blur(18px)]">
+        <p class="text-[19px] leading-tight">٤٨٠ علبة<span class="text-muted">، ١٢ كرتون بالألوان الستة</span></p>
+        <p class="text-[15px] text-muted">التوصيل مجاني، شامل الضريبة</p>
+        <a href="#order" class="pill lg" data-magnetic>اطلب الآن<i class="sep"></i>١٩٩ <svg class="sar"><use href="#sar"/></svg></a>
+      </div>
+    </div>
+    <div class="pointer-events-none absolute bottom-8 start-[var(--pad)] z-[3] hidden flex-col items-center gap-2 text-[13px] text-muted min-[1100px]:flex"><span class="text-[15px]">انزل</span><i class="scroll-cue"></i></div>
+  </div>
+  <!-- phone: the offer card under the water -->
+  <div class="px-[var(--pad)] pb-2 min-[821px]:hidden" id="hero-cta-m">
+    <div class="flex items-center gap-4 rounded-[26px] bg-tile p-3 ps-3">
+      <img src="assets/img/tile-330.jpg" alt="" class="studio h-[92px] w-[92px] shrink-0 rounded-[18px] object-cover">
+      <div class="min-w-0 flex-1">
+        <p class="text-[22px] leading-tight">٤٨٠ علبة</p>
+        <p class="text-[14px] leading-snug text-muted">١٢ كرتون بالألوان الستة<br>التوصيل مجاني، شامل الضريبة</p>
+      </div>
+      <a href="#order" class="pill h-[52px] shrink-0 flex-col gap-0 px-5 text-[15px] leading-tight"><span>اطلب</span><span class="text-[15px]">١٩٩ <svg class="sar"><use href="#sar"/></svg></span></a>
+    </div>
   </div>
 </section>
 
-<section class="dir" id="d1">
-  <div class="wrap">
-    <div class="dhead">
-      <span class="num" aria-hidden="true">١</span>
-      <div><h2>الغلاف.</h2><p class="tag">هادئ وفاخر. الصفحة غلاف مجلة، والعلبة نجمتها.</p></div>
-      <a class="btn" href="design-1/">جرّب التصميم</a>
+<!-- ===================== 2. the idea: six bottles that look alike, then their labels (from design 2; pinned, scrubbed by the scroll) ===================== -->
+<section id="idea" class="story">
+  <div class="st-stage">
+    <div class="st-heads">
+      <div id="st-a"><h2 class="h-l">كل قوارير المويه تشبه بعض.</h2><p class="st-q">أيّ علبة حقّتك؟</p></div>
+      <div id="st-b"><h2 class="h-l">الحين كل واحد يعرف علبته.</h2><p class="st-q">عنابي، فضي، وردي، بنفسجي، تيفاني وكحلي.</p></div>
     </div>
-    <div class="vids" data-show="desktop">
-      <div class="vtog" role="group" aria-label="اختر العرض"><button type="button" data-v="desktop" aria-pressed="true">الحاسوب</button><button type="button" data-v="phone" aria-pressed="false">الجوال</button></div>
-      <video class="vd" controls muted playsinline preload="none" poster="media/d1-desktop.jpg" src="media/d1-desktop.mp4" aria-label="فيديو التصميم على الحاسوب"></video>
-      <video class="vp" controls muted playsinline preload="none" poster="media/d1-phoneposter.jpg" src="media/d1-phone.mp4" aria-label="فيديو التصميم على الجوال"></video>
+    <div class="st-row" id="st-row"><div class="st-b" style="--d:#6d2737"><span class="im"><img src="assets/img/p-burgundy.jpg" width="368" height="950" alt="" loading="lazy"><img class="lb" src="assets/img/b-burgundy.jpg" width="368" height="950" alt="علبة ماين. عنابي" loading="lazy"></span><span class="nm">عنابي</span></div><div class="st-b" style="--d:#8a8d8f"><span class="im"><img src="assets/img/p-silver.jpg" width="368" height="950" alt="" loading="lazy"><img class="lb" src="assets/img/b-silver.jpg" width="368" height="950" alt="علبة ماين. فضي" loading="lazy"></span><span class="nm">فضي</span></div><div class="st-b" style="--d:#f57eb6"><span class="im"><img src="assets/img/p-pink.jpg" width="368" height="950" alt="" loading="lazy"><img class="lb" src="assets/img/b-pink.jpg" width="368" height="950" alt="علبة ماين. وردي" loading="lazy"></span><span class="nm">وردي</span></div><div class="st-b" style="--d:#7474c1"><span class="im"><img src="assets/img/p-purple.jpg" width="368" height="950" alt="" loading="lazy"><img class="lb" src="assets/img/b-purple.jpg" width="368" height="950" alt="علبة ماين. بنفسجي" loading="lazy"></span><span class="nm">بنفسجي</span></div><div class="st-b" style="--d:#5cb8b2"><span class="im"><img src="assets/img/p-teal.jpg" width="368" height="950" alt="" loading="lazy"><img class="lb" src="assets/img/b-teal.jpg" width="368" height="950" alt="علبة ماين. تيفاني" loading="lazy"></span><span class="nm">تيفاني</span></div><div class="st-b" style="--d:#1f2d4f"><span class="im"><img src="assets/img/p-navy.jpg" width="368" height="950" alt="" loading="lazy"><img class="lb" src="assets/img/b-navy.jpg" width="368" height="950" alt="علبة ماين. كحلي" loading="lazy"></span><span class="nm">كحلي</span></div></div>
+    <p class="st-end" id="st-end">الألوان الستة مخلوطة في كل كرتون. ما تنباع بالون.</p>
+  </div>
+</section>
+
+<!-- ===================== 3. colours: the 3D bottle ===================== -->
+<section id="colours" class="relative overflow-hidden" style="--tint:#f57eb6">
+  <div class="mx-auto grid max-w-[1240px] grid-cols-1 items-center gap-6 px-[var(--pad)] py-[clamp(64px,10vh,120px)] min-[900px]:grid-cols-[1fr_1.1fr] min-[900px]:gap-12">
+    <div class="min-w-0 text-center min-[900px]:text-start">
+      <h2 class="h-l" data-split>لونك يميّز مويتك.</h2>
+      <p class="mt-6 text-[clamp(56px,7vw,104px)] leading-none"><span class="cname" id="cname">وردي</span><span class="text-muted">.</span></p>
+      <p class="mx-auto mt-6 max-w-[30ch] text-[19px] leading-relaxed text-ink2 min-[900px]:mx-0">كل واحد بالبيت يختار لونه، ويعرف علبته من بعيد. ما عاد في علب مفتوحة ومنسية.</p>
+      <div class="mt-8 flex flex-wrap justify-center gap-1 min-[900px]:justify-start" role="radiogroup" aria-label="اللون" id="discs">
+        <button class="disc" role="radio" aria-checked="false" style="--c:#6d2737" data-c="#6d2737" data-n="عنابي" aria-label="عنابي"><i></i></button>
+        <button class="disc" role="radio" aria-checked="false" style="--c:#8a8d8f" data-c="#8a8d8f" data-n="فضي" aria-label="فضي"><i></i></button>
+        <button class="disc" role="radio" aria-checked="true" style="--c:#f57eb6" data-c="#f57eb6" data-n="وردي" aria-label="وردي"><i></i></button>
+        <button class="disc" role="radio" aria-checked="false" style="--c:#7474c1" data-c="#7474c1" data-n="بنفسجي" aria-label="بنفسجي"><i></i></button>
+        <button class="disc" role="radio" aria-checked="false" style="--c:#5cb8b2" data-c="#5cb8b2" data-n="تيفاني" aria-label="تيفاني"><i></i></button>
+        <button class="disc" role="radio" aria-checked="false" style="--c:#1f2d4f" data-c="#1f2d4f" data-n="كحلي" aria-label="كحلي"><i></i></button>
+      </div>
+    </div>
+    <div class="stage relative order-first h-[min(58svh,560px)] min-[900px]:order-none min-[900px]:h-[min(84svh,760px)]" id="b3" data-cursor="اسحب">
+      <canvas id="b3-c" aria-label="علبة ماين ثلاثية الأبعاد، اسحبها لتقلّبها"></canvas>
+      <p class="pointer-events-none absolute inset-x-0 bottom-2 text-center text-[14px] text-muted">اسحب العلبة وقلّبها</p>
     </div>
   </div>
 </section>
 
-<section class="dir" id="d2">
-  <div class="wrap">
-    <div class="dhead">
-      <span class="num" aria-hidden="true">٢</span>
-      <div><h2>المشهد.</h2><p class="tag">جريء ومتحرك. القصة تُروى مع التمرير، والكرتون يُفتح أمامك.</p></div>
-      <a class="btn" href="design-2/">جرّب التصميم</a>
+<!-- ===================== 4. order ===================== -->
+<section id="order" class="px-[var(--pad)] py-[var(--sec)]" data-hide-bar>
+  <div class="mx-auto max-w-[1240px]">
+    <div class="mb-[clamp(36px,6vh,64px)] text-center">
+      <h2 class="h-l" data-split>طلبك بخطوتين.</h2>
+      <p class="mt-4 text-[19px] text-ink2">١٢ كرتون، ٤١ هللة للعلبة. السعر شامل الضريبة، والتوصيل مجاني.</p>
     </div>
-    <div class="vids" data-show="desktop">
-      <div class="vtog" role="group" aria-label="اختر العرض"><button type="button" data-v="desktop" aria-pressed="true">الحاسوب</button><button type="button" data-v="phone" aria-pressed="false">الجوال</button></div>
-      <video class="vd" controls muted playsinline preload="none" poster="media/d2-desktop.jpg" src="media/d2-desktop.mp4" aria-label="فيديو التصميم على الحاسوب"></video>
-      <video class="vp" controls muted playsinline preload="none" poster="media/d2-phoneposter.jpg" src="media/d2-phone.mp4" aria-label="فيديو التصميم على الجوال"></video>
+    <div class="grid grid-cols-1 gap-5 min-[1000px]:grid-cols-[1.05fr_1fr] min-[1000px]:gap-8">
+      <!-- the film -->
+      <div class="relative min-w-0 self-start overflow-hidden rounded-[32px] bg-tile min-[1000px]:sticky min-[1000px]:top-[76px] min-[1000px]:h-[calc(100svh-110px)] min-[1000px]:max-h-[760px]" data-clip>
+        <div class="topfilm aspect-[4/5] w-full min-[1000px]:aspect-auto min-[1000px]:h-full" id="build" data-state="idle" data-cursor="شغّل"
+          data-wide-light="assets/media/ar/light/build-tall.mp4" data-tall-light="assets/media/ar/light/build-tall.mp4"
+          data-wide-dark="assets/media/ar/build-tall.mp4" data-tall-dark="assets/media/ar/build-tall.mp4">
+          <picture class="td still"><img src="assets/media/ar/stack-tall.jpg" alt="اثنا عشر كرتون ماين فوق بعض"></picture>
+          <picture class="tl still"><img src="assets/media/ar/light/stack-tall.jpg" alt="اثنا عشر كرتون ماين فوق بعض"></picture>
+          <video id="build-v" muted playsinline preload="metadata" aria-hidden="true"></video>
+        </div>
+        <div class="absolute inset-x-4 bottom-4 flex items-center justify-between rounded-full px-5 py-3 text-[15px] [background:var(--navbg)] [backdrop-filter:blur(16px)]">
+          <span><b class="font-normal" data-bind="bottles">٤٨٠</b> علبة في طلبك</span><span class="text-muted"><span data-bind="hal">٤١</span> هللة للعلبة</span>
+        </div>
+      </div>
+      <!-- the configurator -->
+      <div class="min-w-0 space-y-4">
+        <div class="rounded-[28px] bg-tile p-5 min-[500px]:p-7">
+          <div class="mb-4 flex items-baseline justify-between"><h3 class="text-[24px]"><span class="me-2 text-[20px] text-muted">١</span>الحجم</h3><span class="text-[15px] text-muted">نفس السعر للحجمين</span></div>
+          <div class="grid grid-cols-2 gap-3" data-sizes role="radiogroup" aria-label="الحجم">
+            <button class="opt p-4 text-start" role="radio" aria-checked="true" tabindex="0" data-ml="330" data-per="40" data-price="199">
+              <img src="assets/img/b330-teal.jpg" alt="" class="studio mb-3 aspect-square w-full rounded-[14px] object-cover">
+              <p class="text-[22px] leading-tight">٣٣٠ مل</p><p class="mt-1 text-[15px] text-muted">٤٠ علبة بالكرتون، للبيت والمكتب</p></button>
+            <button class="opt p-4 text-start" role="radio" aria-checked="false" tabindex="-1" data-ml="200" data-per="48" data-price="199">
+              <img src="assets/img/b200-teal.jpg" alt="" class="studio mb-3 aspect-square w-full rounded-[14px] object-cover">
+              <p class="text-[22px] leading-tight">٢٠٠ مل</p><p class="mt-1 text-[15px] text-muted">٤٨ علبة بالكرتون، للعزايم والأطفال</p></button>
+          </div>
+        </div>
+        <div class="rounded-[28px] bg-tile p-5 min-[500px]:p-7">
+          <div class="mb-4 flex items-baseline justify-between"><h3 class="text-[24px]"><span class="me-2 text-[20px] text-muted">٢</span>الكمية</h3>
+            <button type="button" class="text-[15px] text-ink2 underline decoration-hair2 underline-offset-4" id="calc-open" aria-expanded="false" aria-controls="calc">كم أحتاج؟</button></div>
+          <div class="flex items-center justify-between gap-4 rounded-[20px] bg-bg p-3 ps-5">
+            <div><p class="text-[22px] leading-tight" id="q-orders">طلب واحد</p><p class="text-[15px] text-muted" id="q-cartons">١٢ كرتون، ٤٨٠ علبة</p></div>
+            <div class="flex items-center gap-1 rounded-full bg-tile p-1"><button type="button" class="step-btn" id="q-plus" aria-label="زيادة">+</button><span class="min-w-[2ch] text-center text-[19px]" id="q-n">١</span><button type="button" class="step-btn" id="q-minus" aria-label="نقص">−</button></div>
+          </div>
+          <div id="calc" hidden class="mt-3 rounded-[20px] bg-bg p-5">
+            <p class="text-[17px] text-ink2">احسبها: علبة لكل شخص في الساعة.</p>
+            <div class="mt-4 grid grid-cols-2 gap-4">
+              <label class="block"><span class="text-[15px] text-muted">عدد الأشخاص</span><input id="c-p" type="range" min="5" max="300" step="5" value="40" class="mt-2 w-full accent-[var(--ink)]"><b class="text-[17px] font-normal" id="c-pv">٤٠</b></label>
+              <label class="block"><span class="text-[15px] text-muted">كم ساعة</span><input id="c-h" type="range" min="1" max="12" value="4" class="mt-2 w-full accent-[var(--ink)]"><b class="text-[17px] font-normal" id="c-hv">٤</b></label>
+            </div>
+            <div class="mt-4 flex items-center justify-between gap-3 border-t border-hair pt-4"><p class="text-[17px]" id="c-out">تحتاج ١٦٠ علبة: طلب واحد يكفي.</p><button type="button" class="pill sm shrink-0" id="c-use">اعتمد</button></div>
+          </div>
+        </div>
+        <div class="ocard rounded-[28px] bg-ink p-5 text-bg min-[500px]:p-7" id="ocard" data-mode="once">
+          <div class="seg" role="radiogroup" aria-label="نوع الطلب" id="seg">
+            <i class="seg-thumb" aria-hidden="true"></i>
+            <button type="button" role="radio" aria-checked="true" data-m="once">مرة وحدة</button>
+            <button type="button" role="radio" aria-checked="false" data-m="sub">الطلب المتكرر<span class="seg-save" id="seg-save" hidden></span></button>
+          </div>
+          <div class="pt-7">
+            <div class="o-body" id="o-body">
+              <div class="flex items-start justify-between gap-3">
+                <p class="text-[22px] leading-tight" id="o-title">جرّبه مرة وحدة</p>
+                <span class="o-badge shrink-0" id="o-badge" hidden></span>
+              </div>
+              <p class="mt-3 flex items-baseline gap-3 leading-none"><span class="text-[clamp(48px,5.4vw,64px)]"><span id="sum-total">١٩٩</span> <svg class="sar"><use href="#sar"/></svg></span><s class="text-[22px] opacity-40" id="o-was" hidden></s><span class="ms-auto self-center text-[14px] opacity-60" id="o-per">مرة وحدة</span></p>
+              <p class="mt-2 text-[15px] opacity-60"><span id="sum-line">١٢ كرتون، ٣٣٠ مل</span>، <span id="o-unit">٤١ هللة للعلبة</span>، شامل الضريبة</p>
+              <div id="o-when" class="mt-5" hidden>
+                <p class="text-[15px] opacity-60">كل كم يوصلك؟</p>
+                <div class="mt-2 grid grid-cols-3 gap-2" role="radiogroup" aria-label="كل كم يوصلك" id="sub-when">
+                  <button type="button" class="tm" role="radio" aria-checked="false" data-v="w">كل أسبوع</button>
+                  <button type="button" class="tm" role="radio" aria-checked="true" data-v="m">كل شهر</button>
+                  <button type="button" class="tm" role="radio" aria-checked="false" data-v="q">كل ٣ شهور</button>
+                </div>
+              </div>
+              <ul class="mt-5 space-y-3 text-[17px]" id="o-perks"></ul>
+            </div>
+            <button type="button" class="mt-6 flex h-14 w-full items-center justify-center gap-3 rounded-full bg-bg text-[19px] text-ink transition-transform duration-500 ease-out hover:scale-[1.01] active:scale-[.99]" id="order-go">اطلب الآن</button>
+            <p class="mt-4 text-center text-[14px] opacity-60">الدفع الآمن عبر سلة، مدى، Apple Pay، البطاقات</p>
+          </div>
+        </div>
+      </div>
     </div>
   </div>
 </section>
 
-<section class="dir" id="d3">
-  <div class="wrap">
-    <div class="dhead">
-      <span class="num" aria-hidden="true">٣</span>
-      <div><h2>الأسماء.</h2><p class="tag">دافئ وقريب. لكل واحد في البيت لونه واسمه.</p></div>
-      <a class="btn" href="design-3/">جرّب التصميم</a>
+<!-- ===================== 5. the carton (tap to open) ===================== -->
+<section id="carton" class="overflow-hidden bg-tile">
+  <div class="mx-auto grid max-w-[1240px] grid-cols-1 items-center gap-4 px-[var(--pad)] py-[clamp(64px,10vh,120px)] min-[900px]:grid-cols-[1fr_1.15fr]">
+    <div class="min-w-0 text-center min-[900px]:text-start">
+      <h2 class="h-l" data-split>الألوان الستة في كل كرتون.</h2>
+      <p class="mx-auto mt-5 max-w-[32ch] text-[19px] leading-relaxed text-ink2 min-[900px]:mx-0">اضغط على الكرتون وافتحه. العلب تنزل وحدة وحدة، وكل لون له مكانه.</p>
+      <dl class="mt-10 grid grid-cols-3 gap-4 border-t border-hair pt-8 text-center min-[900px]:text-start">
+        <div><dt class="text-[15px] text-muted">في الطلب</dt><dd class="mt-1 text-[clamp(34px,4vw,52px)] leading-none"><span data-count="12">٠</span><small class="ms-1 text-[16px] text-muted">كرتون</small></dd></div>
+        <div><dt class="text-[15px] text-muted">في الكرتون</dt><dd class="mt-1 text-[clamp(34px,4vw,52px)] leading-none"><span data-count="40">٠</span><small class="ms-1 text-[16px] text-muted">علبة</small></dd></div>
+        <div><dt class="text-[15px] text-muted">سعر العلبة</dt><dd class="mt-1 text-[clamp(34px,4vw,52px)] leading-none"><span data-count="41">٠</span><small class="ms-1 text-[16px] text-muted">هللة</small></dd></div>
+      </dl>
     </div>
-    <div class="vids" data-show="desktop">
-      <div class="vtog" role="group" aria-label="اختر العرض"><button type="button" data-v="desktop" aria-pressed="true">الحاسوب</button><button type="button" data-v="phone" aria-pressed="false">الجوال</button></div>
-      <video class="vd" controls muted playsinline preload="none" poster="media/d3-desktop.jpg" src="media/d3-desktop.mp4" aria-label="فيديو التصميم على الحاسوب"></video>
-      <video class="vp" controls muted playsinline preload="none" poster="media/d3-phoneposter.jpg" src="media/d3-phone.mp4" aria-label="فيديو التصميم على الجوال"></video>
+    <div class="stage relative h-[min(64svh,560px)] min-[900px]:h-[min(78svh,700px)]" id="ct" style="--stage:var(--tile)" data-cursor="افتح">
+      <canvas id="ct-c" aria-label="كرتون ماين ثلاثي الأبعاد، اضغط لتفتحه"></canvas>
     </div>
   </div>
 </section>
 
-<section class="sec" id="ux">
-  <div class="wrap">
-    <h2>في الثلاثة.</h2>
-    <ul class="hl">
-      <li><h3>اطلب بضغطة</h3><p>الحجم والسعر في أول شاشة: «اطلب الآن ١٩٩ ريال».</p></li>
-      <li><h3>اشترك ووفّر</h3><p>كل أسبوع أو كل شهر، بـ١٧٩ بدل ١٩٩.</p><span class="note">مقترح، والرقم بانتظار تأكيدكم</span></li>
-      <li><h3>جميل على الجوال</h3><p>زر الطلب حاضر في أسفل الشاشة دائمًا.</p></li>
-    </ul>
+<!-- ===================== 6. cold, to your door ===================== -->
+<section id="delivery" class="px-[var(--pad)] py-[var(--sec)]">
+  <div class="mx-auto max-w-[1240px]">
+    <div class="mb-[clamp(36px,6vh,64px)] grid grid-cols-1 items-end gap-6 min-[900px]:grid-cols-2">
+      <div><h2 class="h-l" data-split>توصلك باردة لين بابك.</h2></div>
+      <p class="text-[19px] leading-relaxed text-ink2 min-[900px]:max-w-[38ch] min-[900px]:justify-self-end">شاحناتنا مبرّدة من المستودع لين باب بيتك أو مكتبك. التوصيل داخل الرياض فقط، وتختار اليوم وأنت تطلب.</p>
+    </div>
+    <div class="grid grid-cols-1 gap-4 min-[900px]:grid-cols-[1.35fr_1fr]">
+      <div class="relative overflow-hidden rounded-[32px] bg-[#0b0c0e]" data-clip>
+        <video id="truck-v" class="block aspect-[4/5] w-full object-cover min-[900px]:aspect-[16/11]" muted playsinline preload="none" poster="assets/media/hl/ar/truck-w.jpg" aria-label="شاحنة ماين المبرّدة تنفتح على اثني عشر كرتون"></video>
+        <div class="pointer-events-none absolute inset-x-0 top-0 h-1/3 bg-gradient-to-b from-black/50 to-transparent"></div>
+        <p class="absolute start-6 top-6 text-[19px] text-white/90">مبرّدة طول الطريق</p>
+      </div>
+      <div class="relative min-h-[420px] overflow-hidden rounded-[32px]" id="cold" data-clip>
+        <canvas id="cold-c" class="absolute inset-0 block h-full w-full" aria-hidden="true"></canvas>
+        <p class="pointer-events-none absolute inset-x-0 bottom-6 text-center text-[17px] text-white/90">باردة من أول رشفة</p>
+      </div>
+    </div>
+    <ol class="relative mt-[clamp(48px,8vh,88px)] grid grid-cols-1 gap-10 min-[900px]:grid-cols-3 min-[900px]:gap-8">
+      <i class="absolute start-[5px] top-[5px] hidden h-px w-[calc(100%-10px)] bg-ink min-[900px]:block" data-draw aria-hidden="true"></i>
+      <li class="relative flex gap-5 min-[900px]:block"><i class="stp-dot relative z-[1] mt-2 block shrink-0 min-[900px]:mb-6 min-[900px]:mt-0"></i><div><p class="text-[19px] leading-none text-muted">١</p><h3 class="mt-1 text-[26px]">تطلب من هنا</h3><p class="mt-2 text-[17px] leading-relaxed text-ink2">تختار الحجم والكمية، مرة وحدة أو اشتراك شهري، وتدفع عبر سلة.</p></div></li>
+      <li class="relative flex gap-5 min-[900px]:block"><i class="stp-dot relative z-[1] mt-2 block shrink-0 min-[900px]:mb-6 min-[900px]:mt-0"></i><div><p class="text-[19px] leading-none text-muted">٢</p><h3 class="mt-1 text-[26px]">نجهّز طلبك</h3><p class="mt-2 text-[17px] leading-relaxed text-ink2">يوصلك تأكيد بالموعد، وتقدر تتابع طلبك من حسابك.</p></div></li>
+      <li class="relative flex gap-5 min-[900px]:block"><i class="stp-dot relative z-[1] mt-2 block shrink-0 min-[900px]:mb-6 min-[900px]:mt-0"></i><div><p class="text-[19px] leading-none text-muted">٣</p><h3 class="mt-1 text-[26px]">يوصلك بارد</h3><p class="mt-2 text-[17px] leading-relaxed text-ink2">١٢ كرتون عند بابك، والتوصيل مجاني.</p></div></li>
+    </ol>
   </div>
 </section>
 
-<section class="sec" id="next">
-  <div class="wrap">
-    <h2>الخطوة التالية.</h2>
-    <p class="nextline">اختاروا اتجاهًا، أو امزجوا بينها، ونبدأ بناء المتجر.</p>
-    <div class="pick">
-      <a class="btn" href="design-1/">جرّب ١ الغلاف</a>
-      <a class="btn" href="design-2/">جرّب ٢ المشهد</a>
-      <a class="btn" href="design-3/">جرّب ٣ الأسماء</a>
+<!-- ===================== 7. what's in the water ===================== -->
+<section id="quality" class="bg-tile px-[var(--pad)] py-[var(--sec)]">
+  <div class="mx-auto max-w-[1240px]">
+    <div class="grid grid-cols-1 gap-10 min-[900px]:grid-cols-[1fr_1.2fr] min-[900px]:gap-16">
+      <div class="min-w-0">
+        <h2 class="h-l" data-split>وش في مويتك؟</h2>
+        <p class="mt-6 max-w-[38ch] text-[19px] leading-relaxed text-ink2">ماين مياه شرب معبأة في مصنع العنوان الأول للمياه بالخرج، لصالح شركة ديجيتال أوبورتونيتيز. معالجة بالأوزون، ومضاف إليها فلورايد، وصالحة لمدة سنة.</p>
+        <ul class="mt-8 flex flex-wrap gap-2 text-[15px]"><li class="rounded-full bg-bg px-4 py-2">معالجة بالأوزون</li><li class="rounded-full bg-bg px-4 py-2">مضاف إليها فلورايد</li><li class="rounded-full bg-bg px-4 py-2">صالحة لمدة سنة</li><li class="rounded-full bg-bg px-4 py-2">صنع في السعودية</li></ul>
+      </div>
+      <div class="min-w-0 rounded-[32px] bg-bg p-6 min-[500px]:p-9">
+        <div class="grid grid-cols-3 divide-x divide-x-reverse divide-hair text-center">
+          <div class="px-2"><p class="text-[clamp(44px,6vw,84px)] leading-none" data-count="7.2" data-dec="1">٠</p><p class="mt-3 text-[15px] text-muted">الرقم الهيدروجيني</p></div>
+          <div class="px-2"><p class="text-[clamp(44px,6vw,84px)] leading-none" data-count="120">٠</p><p class="mt-3 text-[15px] text-muted">الأملاح الذائبة<br><span class="font-sans text-[12px]">mg/L</span></p></div>
+          <div class="px-2"><p class="text-[clamp(44px,6vw,84px)] leading-none" data-count="1">٠</p><p class="mt-3 text-[15px] text-muted">الصوديوم<br><span class="font-sans text-[12px]">mg/L</span></p></div>
+        </div>
+        <details class="q mt-8 border-t border-hair pt-5">
+          <summary class="flex items-center justify-between text-[19px]">التحليل الكامل<span class="pm grid h-8 w-8 place-items-center rounded-full bg-tile text-[20px] leading-none">+</span></summary>
+          <div class="grid grid-cols-1 gap-x-10 pt-5 text-[16px] min-[500px]:grid-cols-2">
+            <dl class="divide-y divide-hair"><dt class="pb-2 text-[14px] text-muted">كاتيونات</dt>
+              <div class="flex justify-between py-2"><span>صوديوم</span><b class="font-sans text-[14px] font-medium">1</b></div><div class="flex justify-between py-2"><span>بوتاسيوم</span><b class="font-sans text-[14px] font-medium">&lt;10</b></div><div class="flex justify-between py-2"><span>كالسيوم</span><b class="font-sans text-[14px] font-medium">28</b></div><div class="flex justify-between py-2"><span>مغنيسيوم</span><b class="font-sans text-[14px] font-medium">0.8</b></div><div class="flex justify-between py-2"><span>حديد</span><b class="font-sans text-[14px] font-medium">&lt;0.04</b></div></dl>
+            <dl class="divide-y divide-hair"><dt class="pb-2 text-[14px] text-muted">أنيونات وخصائص</dt>
+              <div class="flex justify-between py-2"><span>بيكربونات</span><b class="font-sans text-[14px] font-medium">10</b></div><div class="flex justify-between py-2"><span>كلوريدات</span><b class="font-sans text-[14px] font-medium">54</b></div><div class="flex justify-between py-2"><span>فلوريدات</span><b class="font-sans text-[14px] font-medium">0.9</b></div><div class="flex justify-between py-2"><span>العسر الكلي</span><b class="font-sans text-[14px] font-medium">76</b></div><div class="flex justify-between py-2"><span>برومات، ppb</span><b class="font-sans text-[14px] font-medium">&lt;5</b></div></dl>
+          </div>
+          <p class="pt-3 text-[14px] text-muted">بالجزء في المليون ما لم يُذكر غير ذلك.</p>
+        </details>
+      </div>
     </div>
   </div>
+</section>
+
+<!-- ===================== 8. moments ===================== -->
+<section id="moments" class="overflow-hidden py-[var(--sec)]">
+  <h2 class="px-[var(--pad)] text-center text-[clamp(40px,6.4vw,96px)] leading-[1.3]">طلب واحد يكفي<br><span class="say-w" data-words="العزيمة|المكتب|الاستراحة|الكشتة|العرس|الشاليه">العزيمة</span>.</h2>
+  <div class="mt-[clamp(40px,7vh,80px)] space-y-4" dir="ltr">
+    <div data-marquee data-dir="-1" data-speed="34"><div>
+      <img src="assets/img/g-majlis.jpg" alt="ماين في المجلس" class="h-[clamp(220px,30vw,380px)] w-auto rounded-[24px] object-cover"><img src="assets/img/g-office.jpg" alt="ماين في المكتب" class="h-[clamp(220px,30vw,380px)] w-auto rounded-[24px] object-cover"><img src="assets/img/g-desert.jpg" alt="ماين في الكشتة" class="h-[clamp(220px,30vw,380px)] w-auto rounded-[24px] object-cover"><img src="assets/img/g-padel.jpg" alt="ماين في البادل" class="h-[clamp(220px,30vw,380px)] w-auto rounded-[24px] object-cover"><img src="assets/img/g-chalet.jpg" alt="ماين في الشاليه" class="h-[clamp(220px,30vw,380px)] w-auto rounded-[24px] object-cover">
+    </div></div>
+    <div data-marquee data-dir="1" data-speed="28"><div>
+      <img src="assets/img/g-fridge.jpg" alt="ماين في الثلاجة" class="h-[clamp(180px,24vw,300px)] w-auto rounded-[24px] object-cover"><img src="assets/img/g-rooftop.jpg" alt="ماين على السطح" class="h-[clamp(180px,24vw,300px)] w-auto rounded-[24px] object-cover"><img src="assets/img/g-car.jpg" alt="ماين في السيارة" class="h-[clamp(180px,24vw,300px)] w-auto rounded-[24px] object-cover"><img src="assets/img/g-ice.jpg" alt="ماين على الثلج" class="h-[clamp(180px,24vw,300px)] w-auto rounded-[24px] object-cover"><img src="assets/img/g-pink-drops.jpg" alt="علبة ماين وردي" class="h-[clamp(180px,24vw,300px)] w-auto rounded-[24px] object-cover">
+    </div></div>
+  </div>
+</section>
+
+<!-- ===================== 8b. what they said ===================== -->
+<section id="voices" class="overflow-hidden bg-tile py-[var(--sec)]" aria-labelledby="voices-h">
+  <div class="mx-auto flex max-w-[1240px] flex-col items-center gap-6 px-[var(--pad)] text-center min-[900px]:flex-row min-[900px]:items-end min-[900px]:justify-between min-[900px]:text-start">
+    <div><h2 id="voices-h" class="h-l" data-split>وش قالوا.</h2></div>
+    <p class="rounded-full px-[18px] py-[6px] text-[16px] leading-relaxed text-ink2 shadow-[inset_0_0_0_1px_var(--hair2)]">نماذج للعرض فقط. بعد الإطلاق تنعرض هنا تقييمات سلة الحقيقية.</p>
+  </div>
+  <div class="voices-fade mt-[clamp(36px,6vh,64px)] space-y-4" dir="ltr">
+    <div data-marquee data-dir="-1" data-speed="30"><div class="!gap-4"><figure class="vc" dir="rtl"><div><p class="st" aria-label="٥ من ٥">★★★★★</p><blockquote class="mt-3"><q>صار كل واحد بالبيت يعرف علبته، وخلصنا من العلب النص مشروبة.</q></blockquote></div><figcaption class="who"><span class="av" style="--c:#f57eb6" aria-hidden="true">ف</span><span><span class="block text-[17px]">أم فيصل</span><span class="text-[14px] text-muted">حي الملقا، لونه وردي</span></span></figcaption></figure><figure class="vc" dir="rtl"><div><p class="st" aria-label="٥ من ٥">★★★★★</p><blockquote class="mt-3"><q>طلبناها للمكتب، والشباب صاروا يتسابقون على الكحلي.</q></blockquote></div><figcaption class="who"><span class="av" style="--c:#1f2d4f" aria-hidden="true">ع</span><span><span class="block text-[17px]">عبدالله</span><span class="text-[14px] text-muted">حي العليا، لونه كحلي</span></span></figcaption></figure><figure class="vc" dir="rtl"><div><p class="st" aria-label="٥ من ٥">★★★★★</p><blockquote class="mt-3"><q>وصلت باردة ومرتبة، والمندوب اتصل قبل يوصل.</q></blockquote></div><figcaption class="who"><span class="av" style="--c:#5cb8b2" aria-hidden="true">ن</span><span><span class="block text-[17px]">نورة</span><span class="text-[14px] text-muted">حي الياسمين، لونه تيفاني</span></span></figcaption></figure><figure class="vc" dir="rtl"><div><p class="st" aria-label="٥ من ٥">★★★★★</p><blockquote class="mt-3"><q>حطيناها في العزيمة وصارت سالفة المجلس.</q></blockquote></div><figcaption class="who"><span class="av" style="--c:#6d2737" aria-hidden="true">س</span><span><span class="block text-[17px]">سارة</span><span class="text-[14px] text-muted">حي النرجس، لونه عنابي</span></span></figcaption></figure><figure class="vc" dir="rtl"><div><p class="st" aria-label="٥ من ٥">★★★★★</p><blockquote class="mt-3"><q>١٢ كرتون بـ١٩٩ والتوصيل مجاني؟ ما توقعتها.</q></blockquote></div><figcaption class="who"><span class="av" style="--c:#8a8d8f" aria-hidden="true">خ</span><span><span class="block text-[17px]">خالد</span><span class="text-[14px] text-muted">حي قرطبة، لونه فضي</span></span></figcaption></figure></div></div>
+    <div data-marquee data-dir="1" data-speed="24"><div class="!gap-4"><figure class="vc" dir="rtl"><div><p class="st" aria-label="٥ من ٥">★★★★★</p><blockquote class="mt-3"><q>عيالي صاروا يشربون مويه أكثر، كل واحد يبي لونه.</q></blockquote></div><figcaption class="who"><span class="av" style="--c:#7474c1" aria-hidden="true">ر</span><span><span class="block text-[17px]">أبو ريان</span><span class="text-[14px] text-muted">حي الصحافة، لونه بنفسجي</span></span></figcaption></figure><figure class="vc" dir="rtl"><div><p class="st" aria-label="٥ من ٥">★★★★★</p><blockquote class="mt-3"><q>أخذتها للكشتة، وحجم ٢٠٠ مل عملي مرة.</q></blockquote></div><figcaption class="who"><span class="av" style="--c:#5cb8b2" aria-hidden="true">ف</span><span><span class="block text-[17px]">فهد</span><span class="text-[14px] text-muted">حي حطين، لونه تيفاني</span></span></figcaption></figure><figure class="vc" dir="rtl"><div><p class="st" aria-label="٥ من ٥">★★★★★</p><blockquote class="mt-3"><q>شكلها في الثلاجة يفتح النفس.</q></blockquote></div><figcaption class="who"><span class="av" style="--c:#f57eb6" aria-hidden="true">ر</span><span><span class="block text-[17px]">ريم</span><span class="text-[14px] text-muted">حي الربيع، لونه وردي</span></span></figcaption></figure><figure class="vc" dir="rtl"><div><p class="st" aria-label="٥ من ٥">★★★★★</p><blockquote class="mt-3"><q>طلبت للعرس، وكل طاولة صار لها لون.</q></blockquote></div><figcaption class="who"><span class="av" style="--c:#6d2737" aria-hidden="true">م</span><span><span class="block text-[17px]">منيرة</span><span class="text-[14px] text-muted">حي الندى، لونه عنابي</span></span></figcaption></figure><figure class="vc" dir="rtl"><div><p class="st" aria-label="٥ من ٥">★★★★★</p><blockquote class="mt-3"><q>الطلب من الموقع سهل، خلصت في دقيقة.</q></blockquote></div><figcaption class="who"><span class="av" style="--c:#1f2d4f" aria-hidden="true">م</span><span><span class="block text-[17px]">ماجد</span><span class="text-[14px] text-muted">حي الرمال، لونه كحلي</span></span></figcaption></figure></div></div>
+  </div>
+</section>
+
+<!-- ===================== 9. limited (by invitation) ===================== -->
+<section id="limited" class="limited overflow-hidden px-[var(--pad)] py-[var(--sec)]">
+  <div class="mx-auto grid max-w-[1240px] grid-cols-1 items-center gap-10 min-[900px]:grid-cols-2">
+    <div class="min-w-0">
+      <p class="text-[17px] text-white/50">إصدار محدود</p>
+      <h2 class="h-l mt-5" data-split>بالدعوة فقط.</h2>
+      <p class="mt-6 max-w-[34ch] text-[19px] leading-relaxed text-white/70">علبة بملصق أسود، وقطع ما تنباع. تنرسل للي يوصلهم الدور.</p>
+      <form class="mt-8 flex max-w-[440px] gap-2 rounded-full bg-white/10 p-1.5" onsubmit="event.preventDefault();Mine.say('وصلنا. بنكلمك إذا جاك الدور.');this.reset()">
+        <label class="sr" for="inv">رقم الجوال</label><input id="inv" required inputmode="tel" placeholder="رقم جوالك" class="min-w-0 flex-1 bg-transparent px-4 text-[17px] text-white placeholder:text-white/40 focus:outline-none">
+        <button class="h-12 shrink-0 rounded-full bg-white px-6 text-[17px] text-black">اطلب دعوة</button></form>
+    </div>
+    <div class="grid grid-cols-2 gap-3">
+      <img src="assets/img/l-water.jpg" alt="علبة ماين بملصق أسود" class="aspect-[4/5] w-full rounded-[24px] object-cover" data-speed="0.12">
+      <img src="assets/img/l-tee.jpg" alt="تيشيرت ماين" class="mt-12 aspect-[4/5] w-full rounded-[24px] object-cover" data-speed="0.25">
+    </div>
+  </div>
+</section>
+
+<!-- ===================== 10. questions ===================== -->
+<section id="faq" class="px-[var(--pad)] py-[var(--sec)]">
+  <div class="mx-auto grid max-w-[1240px] grid-cols-1 gap-10 min-[900px]:grid-cols-[1fr_1.6fr]">
+    <div><h2 class="h-l" data-split>قبل تطلب.</h2>
+      <a href="#" class="mt-8 inline-flex items-center gap-3 rounded-full bg-tile py-2 pe-5 ps-2 text-[17px]"><span class="grid h-10 w-10 place-items-center rounded-full bg-[#25d366] text-white"><svg class="h-5 w-5"><use href="#i-wa"/></svg></span>عندك سؤال ثاني؟ كلّمنا واتساب</a></div>
+    <div class="divide-y divide-hair border-y border-hair">
+      <details class="q py-5"><summary class="flex items-center justify-between gap-4 text-[21px]">وين توصّلون؟<span class="pm grid h-8 w-8 shrink-0 place-items-center rounded-full bg-tile text-[20px]">+</span></summary><p class="pt-3 text-[18px] leading-relaxed text-ink2">داخل الرياض فقط حاليًا، والتوصيل مجاني.</p></details>
+      <details class="q py-5"><summary class="flex items-center justify-between gap-4 text-[21px]">كم أقل طلب؟<span class="pm grid h-8 w-8 shrink-0 place-items-center rounded-full bg-tile text-[20px]">+</span></summary><p class="pt-3 text-[18px] leading-relaxed text-ink2">الطلب الواحد ١٢ كرتون بـ١٩٩ ريال، شامل الضريبة والتوصيل.</p></details>
+      <details class="q py-5"><summary class="flex items-center justify-between gap-4 text-[21px]">أقدر أختار لون واحد بس؟<span class="pm grid h-8 w-8 shrink-0 place-items-center rounded-full bg-tile text-[20px]">+</span></summary><p class="pt-3 text-[18px] leading-relaxed text-ink2">كل كرتون فيه الألوان الستة، عشان كل واحد بالبيت أو المكتب يكون له لونه.</p></details>
+      <details class="q py-5"><summary class="flex items-center justify-between gap-4 text-[21px]">وش الفرق بين ٣٣٠ و٢٠٠ مل؟<span class="pm grid h-8 w-8 shrink-0 place-items-center rounded-full bg-tile text-[20px]">+</span></summary><p class="pt-3 text-[18px] leading-relaxed text-ink2">نفس السعر. كرتون ٣٣٠ مل فيه ٤٠ علبة، وكرتون ٢٠٠ مل فيه ٤٨ علبة أصغر، تناسب العزايم والأطفال.</p></details>
+      <details class="q py-5"><summary class="flex items-center justify-between gap-4 text-[21px]">كيف أدفع؟<span class="pm grid h-8 w-8 shrink-0 place-items-center rounded-full bg-tile text-[20px]">+</span></summary><p class="pt-3 text-[18px] leading-relaxed text-ink2">الدفع آمن عبر سلة بمدى أو Apple Pay أو البطاقات.</p></details>
+      <details class="q py-5"><summary class="flex items-center justify-between gap-4 text-[21px]">كم مدة الصلاحية؟<span class="pm grid h-8 w-8 shrink-0 place-items-center rounded-full bg-tile text-[20px]">+</span></summary><p class="pt-3 text-[18px] leading-relaxed text-ink2">سنة من تاريخ التعبئة.</p></details>
+    </div>
+  </div>
+</section>
+
+<!-- big closing call -->
+<section class="px-[var(--pad)] pb-[var(--sec)]">
+  <a href="#order" class="group relative mx-auto flex max-w-[1240px] flex-col items-center justify-center overflow-hidden rounded-[36px] bg-tile px-6 py-[clamp(56px,10vh,110px)] text-center">
+    <p class="text-[clamp(44px,8vw,120px)] leading-[1.15] transition-transform duration-700 ease-out group-hover:scale-[1.03]">اطلب مويتك.</p>
+    <p class="mt-4 text-[19px] text-ink2">١٢ كرتون، ١٩٩ ريال، التوصيل مجاني</p>
+    <span class="pill lg mt-8" data-magnetic>ابدأ الطلب</span>
+  </a>
 </section>
 </main>
 
-<footer>
-  <div class="wrap"><img src="media/wordmark.png" alt="mine." width="96" height="28"><span>عرض تصميم · ديسمبر ٢٠٢٦</span></div>
+<footer class="foot bg-pale px-[var(--pad)] pb-[calc(110px+env(safe-area-inset-bottom))] pt-[clamp(48px,7vh,80px)] min-[821px]:pb-12">
+  <div class="mx-auto max-w-[1240px]">
+    <div class="grid grid-cols-2 gap-x-6 gap-y-10 min-[821px]:grid-cols-[1.4fr_1fr_1fr_1fr]">
+      <div class="col-span-2 min-[821px]:col-span-1"><a href="#top" class="inline-block py-2" aria-label="ماين.، الرئيسية"><span class="wmk" style="width:118px" aria-hidden="true"></span></a><p class="mt-3 max-w-[28ch] text-[17px] leading-relaxed text-ink2">مياه شرب معبأة بألوان مختلفة، لونك يميّز مويتك.</p></div>
+      <div><h2 class="text-[16px] text-muted">المتجر</h2><ul class="mt-4 space-y-2.5 text-[17px] text-ink2"><li><a href="#top">الرئيسية</a></li><li><a href="#order">اطلب</a></li><li><a href="#colours">المنتجات</a></li></ul></div>
+      <div><h2 class="text-[16px] text-muted">المساعدة</h2><ul class="mt-4 space-y-2.5 text-[17px] text-ink2"><li><a href="#faq">الأسئلة</a></li><li><a href="#">طلباتي</a></li><li><a href="#">السياسات</a></li><li><a href="#">الاستفسارات والشكاوى</a></li></ul></div>
+      <div><h2 class="text-[16px] text-muted">المزيد</h2><ul class="mt-4 space-y-2.5 text-[17px] text-ink2"><li><a href="#moments">الصور</a></li><li><a href="#">المدونة</a></li><li><a href="#limited">إصدار محدود</a></li><li><a href="#">توظيف</a></li></ul></div>
+    </div>
+    <div class="mt-12 flex flex-wrap items-center justify-between gap-6">
+      <ul class="flex gap-5 text-ink2"><li><a href="#" aria-label="Instagram"><svg class="h-[18px] w-[18px]" fill="currentColor"><use href="#i-instagram"/></svg></a></li><li><a href="#" aria-label="X"><svg class="h-[18px] w-[18px]" fill="currentColor"><use href="#i-x"/></svg></a></li><li><a href="#" aria-label="Snapchat"><svg class="h-[18px] w-[18px]" fill="currentColor"><use href="#i-snapchat"/></svg></a></li><li><a href="#" aria-label="TikTok"><svg class="h-[18px] w-[18px]" fill="currentColor"><use href="#i-tiktok"/></svg></a></li><li><a href="#" aria-label="LinkedIn"><svg class="h-[18px] w-[18px]" fill="currentColor"><use href="#i-linkedin"/></svg></a></li></ul>
+      <a href="#" class="inline-flex items-center gap-2 text-[16px] text-ink2"><svg class="h-5 w-5 text-[#25d366]"><use href="#i-wa"/></svg>واتساب</a>
+    </div>
+    <div class="mt-8 flex flex-col gap-5 border-t border-hair pt-8 min-[821px]:flex-row min-[821px]:items-center min-[821px]:justify-between">
+      <div class="flex items-center gap-4"><img src="assets/img/qr-cr.svg" alt="" class="h-[46px] w-[46px] shrink-0"><img src="assets/img/mark-cr.png" alt="" class="h-[46px] w-[46px] shrink-0">
+        <p class="text-[14px] leading-relaxed text-muted">شركة ديجيتال أوبورتونيتيز، شركة ذات مسؤولية محدودة<br>السجل التجاري ٧٠٥٤٧١٢٨٦٩، <span dir="ltr" class="font-sans text-[12px]">hello@mine.sa</span></p></div>
+      <span class="text-[15px] text-muted">© ٢٠٢٦ ماين، <span dir="ltr" class="font-sans text-[13px]">mine.sa</span></span>
+    </div>
+  </div>
 </footer>
 
+<!-- phone buy pill -->
+<div class="buybar fixed inset-x-3 bottom-[calc(12px+env(safe-area-inset-bottom))] z-[25] rounded-full py-[7px] pe-[7px] ps-[22px] shadow-[0_10px_34px_rgba(0,0,0,.12),0_0_0_.5px_var(--hair2)] [-webkit-backdrop-filter:saturate(180%)_blur(22px)] [backdrop-filter:saturate(180%)_blur(22px)] [background:var(--navbg)]" id="buybar" data-watch="hero-cta-m" inert>
+  <div class="flex items-center justify-between gap-3"><div class="min-w-0"><b class="block text-[17px] font-normal leading-tight">٤٨٠ علبة، ١٢ كرتون</b><span class="block text-[14px] text-muted">التوصيل مجاني، شامل الضريبة</span></div><a href="#order" class="pill h-11 shrink-0 px-[18px] text-[16px]">اطلب<i class="sep"></i>١٩٩ <svg class="sar"><use href="#sar"/></svg></a></div>
+</div>
+<div class="toast flex items-center gap-4 rounded-full bg-ink py-2.5 pe-2.5 ps-5 text-bg shadow-xl" id="toast" role="status" aria-live="polite"><span id="toast-text" class="text-[16px]"></span><button id="toast-view" type="button" class="rounded-full bg-bg/15 px-3 py-1.5 text-[15px]">عرض السلة</button></div>
+<div class="scrim" id="scrim"></div>
+<aside class="drawer shadow-2xl" id="drawer" aria-labelledby="drawer-title" aria-hidden="true" tabindex="-1">
+  <div class="flex items-center justify-between border-b border-hair px-6 py-5"><h2 id="drawer-title" class="text-[24px]">السلة</h2><button type="button" data-cart-close class="grid h-9 w-9 place-items-center rounded-full bg-tile text-xl" aria-label="إغلاق">×</button></div>
+  <div class="flex-1 overflow-auto px-6" id="lines"></div>
+  <div class="border-t border-hair p-6"><div class="mb-1 flex justify-between text-[19px]"><span>المجموع</span><b class="font-normal" data-cart-total></b></div><p class="mb-4 text-[14px] text-muted" id="drawer-day"></p><button type="button" data-checkout class="pill lg w-full">إتمام الطلب</button></div>
+</aside>
+
+<script src="assets/motion/site.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/gsap@3.12.5/dist/gsap.min.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/gsap@3.12.5/dist/ScrollTrigger.min.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/lenis@1.1.13/dist/lenis.min.js"></script>
+<script src="assets/motion/fx.js"></script>
+<script src="assets/motion/kit.js"></script>
+<script src="assets/motion/pale.js" defer></script>
 <script>
-document.querySelectorAll('.vids').forEach(function(box){
-  box.querySelectorAll('.vtog button').forEach(function(b){
-    b.addEventListener('click',function(){
-      box.dataset.show=b.dataset.v;
-      box.querySelectorAll('.vtog button').forEach(function(x){x.setAttribute('aria-pressed',x===b?'true':'false')});
-      box.querySelectorAll('video').forEach(function(v){v.pause()});
-    });
-  });
-});
-/* highlight current section in the bar */
-var links = [].slice.call(document.querySelectorAll('.bar nav a'));
-if('IntersectionObserver' in window){
-  var io = new IntersectionObserver(function(es){
-    es.forEach(function(e){
-      if(e.isIntersecting) links.forEach(function(a){ a.getAttribute('href')==='#'+e.target.id ? a.setAttribute('aria-current','true') : a.removeAttribute('aria-current'); });
-    });
-  },{rootMargin:'-45% 0px -50% 0px'});
-  ['d1','d2','d3','next'].forEach(function(id){ io.observe(document.getElementById(id)); });
+(function(){
+'use strict';
+var D=document,$=function(i){return D.getElementById(i)},ar=Mine.ar,G=window.gsap,K=window.MineKit;
+var pl=function(n,one,two,few,many){var r=n%100;return n===1?one:n===2?two:(r>=3&&r<=10)?ar(n)+' '+few:ar(n)+' '+many;};
+
+/* ---------- the idea: design 2's story, scrubbed by the scroll ---------- */
+(function(){
+  var ST=window.ScrollTrigger,rm=matchMedia('(prefers-reduced-motion: reduce)').matches;
+  if(!G||!ST||rm)return;   /* static: the second headline and all six labels */
+  D.documentElement.classList.add('st-on');
+  var cl=function(v){return Math.min(1,Math.max(0,v));},ez=function(t){return t<.5?4*t*t*t:1-Math.pow(-2*t+2,3)/2;};
+  var A=$('st-a'),B=$('st-b'),E=$('st-end'),sb=[].slice.call(D.querySelectorAll('#st-row .st-b')).map(function(el){return {im:el.firstElementChild,lb:el.querySelector('.lb'),nm:el.lastElementChild};});
+  function fn(p){
+    var a=1-cl((p-.22)/.1),b=cl((p-.36)/.12);
+    A.style.opacity=a;A.style.transform='translateY('+(a-1)*30+'px)';
+    B.style.opacity=b;B.style.transform='translateY('+(1-b)*30+'px)';
+    var inn=ez(cl(p/.16));
+    sb.forEach(function(o,i){var t=cl((p-.3-i*.075)/.11);o.lb.style.opacity=t;o.nm.style.opacity=t;
+      o.im.style.transform='translate('+(1-inn)*(i-2.5)*26+'px,'+(-Math.sin(t*Math.PI)*22)+'px)';});
+    E.style.opacity=cl((p-.84)/.1);
+  }
+  fn(0);
+  var nav=function(){return parseFloat(getComputedStyle(D.documentElement).getPropertyValue('--nav'))||52;};
+  ST.create({trigger:'#idea',start:function(){return 'top top+='+nav();},end:'bottom bottom',onUpdate:function(s){fn(s.progress);},onRefresh:function(s){fn(s.progress);}});
+})();
+
+/* ---------- colours: the 3D bottle, the name, the tint ---------- */
+var sec=$('colours'),discs=[].slice.call(D.querySelectorAll('#discs .disc')),cname=$('cname'),b3=null,cold=null,cur=2,auto=null,touched=false;
+function pick(i,user){cur=(i+discs.length)%discs.length;var d=discs[cur];
+  discs.forEach(function(x,j){x.setAttribute('aria-checked',j===cur);x.tabIndex=j===cur?0:-1;});
+  tint(d.dataset.c);
+  cname.classList.add('out');setTimeout(function(){cname.textContent=d.dataset.n;cname.classList.remove('out');},240);
+  if(b3)setTimeout(function(){b3.colour(d.dataset.c,d.dataset.n);},40);
+  if(user){touched=true;clearInterval(auto);auto=null;}}
+/* the section takes 7% of the colour; the 3D stage clears to the very same colour every frame of the change */
+function hx(h){var n=parseInt(h.slice(1),16);return [n>>16&255,n>>8&255,n&255];}
+function toHex(c){return '#'+c.map(function(v){return ('0'+Math.round(v).toString(16)).slice(-2);}).join('');}
+var tFrom=null,tAnim=0;
+function tint(hex){var dark=D.documentElement.getAttribute('data-theme')==='dark',bg=dark?[0,0,0]:[255,255,255],c=hx(hex),k=dark?.16:.07;
+  var to=[0,1,2].map(function(j){return bg[j]+(c[j]-bg[j])*k;}),from=tFrom||to,t0=performance.now();cancelAnimationFrame(tAnim);
+  (function f(t){var q=Math.min(1,(t-t0)/700),e=1-Math.pow(1-q,3),cur=[0,1,2].map(function(j){return from[j]+(to[j]-from[j])*e;}),h=toHex(cur);
+    sec.style.background=h;$('b3').style.setProperty('--stage',h);if(window.__mineTheme)__mineTheme();tFrom=cur;if(q<1)tAnim=requestAnimationFrame(f);})(t0);}
+Mine.onTheme(function(){tFrom=null;tint(discs[cur].dataset.c);});
+tint(discs[cur].dataset.c);
+discs.forEach(function(d,i){d.addEventListener('click',function(){pick(i,true);});});
+$('discs').addEventListener('keydown',function(e){var k={ArrowLeft:1,ArrowRight:-1}[e.key];if(!k)return;e.preventDefault();pick(cur+k,true);discs[cur].focus();});
+/* scroll smoothness: build each WebGL piece in a quiet moment after load (one per idle slot), not mid-scroll when it comes near */
+var soonQ=[];function soon(el,fn){var done=false,run=function(){if(!done){done=true;fn();}};K.whenNear(el,run);soonQ.push(run);}
+addEventListener('load',function(){var ric=window.requestIdleCallback||function(f){return setTimeout(f,200);};
+  (function next(){var f=soonQ.shift();if(!f)return;ric(function(){f();setTimeout(next,600);},{timeout:3000});})();});
+soon($('b3'),function(){K.loadThree(function(){b3=K.bottle3d($('b3'),$('b3-c'),discs[cur].dataset.c,discs[cur].dataset.n);},function(){});});
+new IntersectionObserver(function(es){if(es[0].isIntersecting){if(!touched&&!auto)auto=setInterval(function(){pick(cur+1);},4200);}else{clearInterval(auto);auto=null;}},{threshold:.4}).observe(sec);
+
+/* ---------- the carton toy, the cold label ---------- */
+soon($('ct'),function(){K.loadThree(function(){K.carton3d($('ct'),$('ct-c'));},function(){});});
+soon($('cold'),function(){cold=K.coldMacro($('cold'),$('cold-c'),'#5cb8b2');});
+var coldI=4;setInterval(function(){if(cold&&!D.hidden){coldI=(coldI+1)%6;cold.colour(discs[coldI].dataset.c);}},5200);
+
+/* ---------- the truck: plays when it is on screen, then rests on its last frame ---------- */
+var tv=$('truck-v'),wide=matchMedia('(min-width:900px)');
+if(!wide.matches)tv.poster='assets/media/hl/ar/truck-t.jpg';
+new IntersectionObserver(function(es){if(es[0].isIntersecting){if(!tv.src)tv.src='assets/media/hl/ar/'+(wide.matches?'truck-w.mp4':'truck-t.mp4');var p=tv.play();if(p&&p.catch)p.catch(function(){});}else tv.pause();},{threshold:.5}).observe(tv);
+tv.addEventListener('ended',function(){tv.poster='assets/media/hl/ar/'+(wide.matches?'truck-w-end.jpg':'truck-t-end.jpg');});
+
+/* ---------- the order ---------- */
+var n=1,size=Mine.size||'330',when='m',mode='once';
+/* how often a subscription delivers: label for the price, the card title and the cart line */
+var FREQ={w:{per:'أسبوعيًا',title:'اشتراك أسبوعي'},m:{per:'شهريًا',title:'اشتراك شهري'},q:{per:'كل ٣ شهور',title:'اشتراك كل ٣ شهور'}};
+/* the monthly price per order. Keep 199 until the client agrees a subscriber price; set it lower and the saving shows up by itself. */
+var ONCE=199,SUB=199;
+var IC={pause:'<path d="M7 5v14M17 5v14"/>',bell:'<path d="M6 16V11a6 6 0 0 1 12 0v5l1.5 2h-15zM10 20.5a2 2 0 0 0 4 0"/>',truck:'<path d="M3 6h11v10H3zM14 9.5h4l3 3.5v3h-7"/><circle cx="7" cy="17.5" r="1.6"/><circle cx="17.5" cy="17.5" r="1.6"/>',box:'<path d="M4 8 12 4l8 4v8l-8 4-8-4zM4 8l8 4 8-4M12 12v8"/>',loop:'<path d="M19 9a7.5 7.5 0 0 0-13.5-1.5M5 15a7.5 7.5 0 0 0 13.5 1.5"/><path d="M5 4v4h4M19 20v-4h-4"/>'};
+function perks(list){$('o-perks').innerHTML=list.map(function(p){return '<li class="perk"><i aria-hidden="true"><svg viewBox="0 0 24 24">'+IC[p[0]]+'</svg></i>'+p[1]+'</li>';}).join('');}
+function paint(){
+  var per=size==='200'?48:40,bottles=per*12*n,unit=mode==='sub'?SUB:ONCE,total=unit*n,save=(ONCE-SUB)*n;
+  $('q-n').textContent=ar(n);$('q-orders').textContent=pl(n,'طلب واحد','طلبين','طلبات','طلبًا');
+  $('q-cartons').textContent=ar(12*n)+' كرتون، '+ar(bottles)+' علبة';
+  var b=D.querySelector('#order [data-bind=bottles]');if(b){var a=+(b.dataset.v||bottles);Mine.tween(a,bottles,600,function(v){b.textContent=ar(Math.round(v));});b.dataset.v=bottles;}
+  var s=$('sum-total'),a2=+(s.dataset.v||total);Mine.tween(a2,total,600,function(v){s.textContent=ar(Math.round(v));});s.dataset.v=total;
+  $('sum-line').textContent=ar(12*n)+' كرتون، '+ar(size)+' مل';
+  $('o-unit').textContent=ar(Math.round(unit/(per*12)*100))+' هللة للعلبة';
+  var sub=mode==='sub',off=SUB<ONCE;
+  $('seg-save').hidden=!off;if(off)$('seg-save').textContent='وفّر '+ar(save);
+  $('o-was').hidden=!(sub&&off);if(sub&&off)$('o-was').innerHTML=ar(ONCE*n)+' '+Mine.SAR;
+  $('o-badge').hidden=!(sub&&off);if(sub&&off)$('o-badge').innerHTML='خصم '+ar(save)+' '+Mine.SAR;
+  $('o-per').textContent=sub?FREQ[when].per:'مرة وحدة';
+  $('o-title').textContent=sub?FREQ[when].title+'، بدون التزام':'جرّبه مرة وحدة';
+  $('o-when').hidden=!sub;
+  perks(sub?[['pause','توقفه أو تأجّله متى ما تبي'],['bell','نذكّرك برسالة قبل كل توصيل بيومين'],['truck','التوصيل مجاني مع كل طلب']]
+           :[['box',ar(bottles)+' علبة بالألوان الستة'],['truck','التوصيل مجاني داخل الرياض'],['loop','تقدر تحوّله اشتراك بعدين']]);
+  $('order-go').textContent=sub?'اشترك الآن':'اطلب الآن';
 }
+$('seg').addEventListener('click',function(e){var b=e.target.closest('[data-m]');if(!b||b.dataset.m===mode)return;mode=b.dataset.m;$('ocard').dataset.mode=mode;
+  [].forEach.call(this.querySelectorAll('[data-m]'),function(x){x.setAttribute('aria-checked',x===b);});
+  var ob=$('o-body');ob.classList.remove('swap');void ob.offsetWidth;ob.classList.add('swap');paint();if(window.MineFX)MineFX.refresh();});
+D.addEventListener('mine:size',function(e){size=e.detail.ml;paint();calcRun();});
+$('q-plus').onclick=function(){n=Math.min(20,n+1);paint();};
+$('q-minus').onclick=function(){n=Math.max(1,n-1);paint();};
+$('sub-when').addEventListener('click',function(e){var b=e.target.closest('.tm');if(!b)return;when=b.dataset.v;[].forEach.call(this.children,function(c){c.setAttribute('aria-checked',c===b);});paint();});
+$('order-go').onclick=function(){$('drawer-day').textContent=mode==='sub'?FREQ[when].title+'، توقفه متى ما تبي':'مرة وحدة، التوصيل مجاني داخل الرياض';Mine.add(size,n);setTimeout(function(){Mine.openCart(true);},300);};
+/* how many do I need */
+var co=$('calc-open'),calc=$('calc');
+co.onclick=function(){var o=calc.hidden;calc.hidden=!o;co.setAttribute('aria-expanded',o);if(window.MineFX)MineFX.refresh();};
+function calcRun(){var p=+$('c-p').value,h=+$('c-h').value,need=p*h,per=(size==='200'?48:40)*12,k=Math.max(1,Math.ceil(need/per));
+  $('c-pv').textContent=ar(p);$('c-hv').textContent=ar(h);
+  $('c-out').textContent='تحتاج '+ar(need)+' علبة: '+(k===1?'طلب واحد يكفي.':pl(k,'طلب واحد','طلبين','طلبات','طلبًا')+' تكفي.');return k;}
+$('c-p').oninput=$('c-h').oninput=calcRun;
+$('c-use').onclick=function(){n=calcRun();paint();Mine.say('اعتمدنا '+pl(n,'طلب واحد','طلبين','طلبات','طلبًا'));};
+calcRun();paint();
+
+/* ---------- the header link of the section on screen ---------- */
+var links=[].slice.call(D.querySelectorAll('.links a'));
+links.forEach(function(a){var s=D.querySelector(a.getAttribute('href'));if(!s)return;new IntersectionObserver(function(es){if(es[0].isIntersecting){links.forEach(function(x){x.classList.toggle('on',x===a);});}},{rootMargin:'-45% 0px -50% 0px'}).observe(s);});
+/* review: no link is marked while the first screen or a section without a link is in the middle */
+['top','idea','carton','delivery','moments','voices','limited'].forEach(function(id){var s=$(id);if(s)new IntersectionObserver(function(es){if(es[0].isIntersecting)links.forEach(function(x){x.classList.remove('on');});},{rootMargin:'-45% 0px -50% 0px'}).observe(s);});
+Mine.onTheme(function(){if(window.MineFX)setTimeout(MineFX.refresh,100);});
+})();
+</script>
+<script>
+/* demo: links that have no page yet say so instead of jumping to the top */
+document.addEventListener('click',function(e){var a=e.target.closest('a[href="#"]');if(!a)return;e.preventDefault();
+  var t=document.getElementById('toast'),v=document.getElementById('toast-view');if(!t)return;
+  document.getElementById('toast-text').textContent=a.lang==='en'?'النسخة الإنجليزية تجهز مع الإطلاق.':'تفتح مع إطلاق المتجر.';
+  v.hidden=true;t.classList.add('on');clearTimeout(window.__pt);window.__pt=setTimeout(function(){t.classList.remove('on');v.hidden=false;},2400);});
 </script>
 </body>
 </html>
