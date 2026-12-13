@@ -18,12 +18,13 @@ var themeCbs=[];
 Mine.onTheme=function(f){themeCbs.push(f);};
 function setTheme(t){
   var go=function(){root.setAttribute('data-theme',t);try{localStorage.setItem('mine.theme',t);}catch(e){}
-    $$('[data-theme-toggle]').forEach(function(b){b.setAttribute('aria-label',t==='dark'?'الوضع الفاتح':'الوضع الداكن');b.setAttribute('aria-pressed',t==='dark');});
+    $$('[data-theme-toggle]').forEach(function(b){b.setAttribute('aria-label',t==='dark'?'الوضع الفاتح':'الوضع الداكن');b.setAttribute('aria-pressed',t==='dark');var tt=b.querySelector('.tt');if(tt)tt.textContent=t==='dark'?'الوضع الفاتح':'الوضع الداكن';});
     if(window.__mineTheme)window.__mineTheme();themeCbs.forEach(function(f){f(t);});};
   root.classList.add('no-tr');
   var done=function(){requestAnimationFrame(function(){requestAnimationFrame(function(){root.classList.remove('no-tr');});});};
   if(D.startViewTransition){var v=D.startViewTransition(go);v.finished.then(done,done);}else{go();done();}
 }
+(function(t){$$('[data-theme-toggle]').forEach(function(b){b.setAttribute('aria-label',t==='dark'?'الوضع الفاتح':'الوضع الداكن');b.setAttribute('aria-pressed',t==='dark');var tt=b.querySelector('.tt');if(tt)tt.textContent=t==='dark'?'الوضع الفاتح':'الوضع الداكن';});})(root.getAttribute('data-theme'));
 $$('[data-theme-toggle]').forEach(function(b){b.addEventListener('click',function(){setTheme(root.getAttribute('data-theme')==='dark'?'light':'dark');});});
 
 /* ---------- header: a hairline once the page moves ---------- */
@@ -33,7 +34,7 @@ if(nav){var past=function(){nav.classList.toggle('past',scrollY>4);};addEventLis
 /* ---------- phone menu ---------- */
 var mb=$('menu-btn'),sheet=$('sheet');
 if(mb&&sheet){
-  var setM=function(o){sheet.classList.toggle('open',o);root.classList.toggle('menu-open',o);mb.setAttribute('aria-expanded',o);D.body.style.overflow=o?'hidden':'';};
+  var setM=function(o){if(o&&nav)sheet.style.top=Math.max(0,nav.getBoundingClientRect().bottom)+'px';sheet.classList.toggle('open',o);root.classList.toggle('menu-open',o);mb.setAttribute('aria-expanded',o);D.body.style.overflow=o?'hidden':'';};
   mb.addEventListener('click',function(){setM(!sheet.classList.contains('open'));});
   $$('a',sheet).forEach(function(a){a.addEventListener('click',function(){setM(false);});});
   addEventListener('keydown',function(e){if(e.key==='Escape')setM(false);});

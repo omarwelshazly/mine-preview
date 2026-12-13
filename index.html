@@ -42,6 +42,12 @@
   .cname.out{opacity:0;filter:blur(10px);transform:translateY(8px)}
   #colours{background:#fef4f9}
   #b3{--stage:#fef4f9}
+  [data-theme=dark] .ann{background:#1d1d1f;color:#f5f5f7}
+  .drawer:focus{outline:none}
+  [data-theme=dark] .disc i{box-shadow:inset 0 0 0 1px rgba(255,255,255,.28)}
+  /* dark mode: the bottle keeps its white studio tile, as the brand shows it */
+  [data-theme=dark] #b3{border-radius:32px;overflow:hidden}
+  [data-theme=dark] #b3 p{color:#6e6e73}
   .stage canvas{width:100%;height:100%;display:block;touch-action:pan-y}
 
   /* order */
@@ -132,6 +138,7 @@ html.st-on .st-b .im{max-width:min(200px,calc((100svh - var(--nav) - 290px)*.387
 .hd-tools{justify-self:end;display:flex;align-items:center;gap:4px}
 .hd-ic{position:relative;display:grid;place-items:center;width:44px;height:44px;border-radius:50%;color:rgb(var(--ink-rgb));transition:background .25s}
 .hd-ic:hover{background:rgb(var(--ink-rgb) / .06)}
+.hd-theme .i-sun,[data-theme=dark] .hd-theme .i-moon{display:none}[data-theme=dark] .hd-theme .i-sun{display:block}
 .hd-ic svg,.sh-btn svg,.sh-ic{width:22px;height:22px;fill:none;stroke:currentColor;stroke-width:1.25;stroke-linecap:round;stroke-linejoin:round}
 .hd-badge{position:absolute;top:6px;inset-inline-end:5px;min-width:17px;height:17px;padding:0 4px;border-radius:9px;background:rgb(var(--ink-rgb));color:rgb(var(--bg-rgb));font:500 10px/17px var(--sans);text-align:center}
 .hd-lang{display:inline-flex;align-items:center;gap:8px;min-height:44px;padding:0 10px;font:500 13px/1 var(--sans);letter-spacing:.04em;color:rgb(var(--muted-rgb));transition:color .25s}
@@ -156,7 +163,7 @@ details.q>summary{min-height:48px}
 }
 @media (max-width:820px){
   .hd-brand .wmk{width:76px}
-  .hd-lang,.hd-acc{display:none}
+  .hd-lang,.hd-acc,.hd-theme{display:none}
 }
 /* menu sheet */
 .sh-in{height:100%;display:flex;flex-direction:column;justify-content:space-between;padding:8px var(--pad) calc(24px + env(safe-area-inset-bottom))}
@@ -177,7 +184,7 @@ details.q>summary{min-height:48px}
 <div class="intro" id="intro" hidden aria-hidden="true"><svg viewBox="0 0 200 200"><circle class="in-ring" cx="100" cy="100" r="96"/><circle class="in-ring" cx="100" cy="100" r="96"/><circle class="in-ring" cx="100" cy="100" r="96"/><circle class="in-drop" cx="100" cy="100" r="5"/><circle class="in-disc" cx="100" cy="100" r="30"/><text class="in-txt" x="100" y="104">mine.</text></svg></div>
 
 <!-- announcement -->
-<div class="relative z-[31] flex h-[34px] items-center justify-center gap-2 bg-ink px-4 text-center text-[14px] text-bg">
+<div class="ann relative z-[31] flex h-[34px] items-center justify-center gap-2 bg-ink px-4 text-center text-[14px] text-bg">
   <span>التوصيل مجاني داخل الرياض،</span><span>أول التوصيلات ١٥ ديسمبر</span>
 </div>
 
@@ -190,6 +197,7 @@ details.q>summary{min-height:48px}
     </nav>
     <div class="hd-tools">
       <a href="#" lang="en" class="hd-lang" aria-label="English">EN</a>
+      <button type="button" class="hd-ic hd-theme" data-theme-toggle aria-label="الوضع الداكن"><svg viewBox="0 0 24 24" class="i-moon"><use href="#ln-moon"/></svg><svg viewBox="0 0 24 24" class="i-sun"><use href="#ln-sun"/></svg></button>
       <a href="#" class="hd-ic hd-acc" aria-label="حسابي"><svg viewBox="0 0 24 24"><use href="#ln-user"/></svg></a>
       <button class="hd-ic" type="button" data-cart-open aria-label="السلة"><svg viewBox="0 0 24 24"><use href="#ln-bag"/></svg><span data-cart-count hidden class="hd-badge"></span></button>
       <a class="pill sm hd-cta" href="#order" data-magnetic>اطلب<i class="sep"></i>١٩٩ <svg class="sar"><use href="#sar"/></svg></a>
@@ -203,6 +211,7 @@ details.q>summary{min-height:48px}
   <symbol id="ln-bag" viewBox="0 0 24 24"><path d="M5.2 8.2h13.6l-1 11.1a1.2 1.2 0 0 1-1.2 1.1H7.4a1.2 1.2 0 0 1-1.2-1.1z"/><path d="M8.9 10.4V7.3a3.1 3.1 0 0 1 6.2 0v3.1"/></symbol>
   <symbol id="ln-wa" viewBox="0 0 24 24"><path d="M4.6 19.4l1.1-3.6A7.9 7.9 0 1 1 8.6 18.6z"/><path d="M9.2 8.6c.2 2.9 2.4 5.6 5.8 6.1l1-1.3-1.7-1-.9.8c-1-.4-2-1.4-2.4-2.4l.8-.9-1-1.7z"/></symbol>
   <symbol id="ln-moon" viewBox="0 0 24 24"><path d="M19.4 14.6A7.6 7.6 0 0 1 9.4 4.6a7.6 7.6 0 1 0 10 10z"/></symbol>
+  <symbol id="ln-sun" viewBox="0 0 24 24"><circle cx="12" cy="12" r="4.2"/><path d="M12 2.8v2.1M12 19.1v2.1M2.8 12h2.1M19.1 12h2.1M5.5 5.5 7 7M17 17l1.5 1.5M5.5 18.5 7 17M17 7l1.5-1.5"/></symbol>
 </svg>
 <div class="sheet" id="sheet">
   <div class="sh-in">
@@ -214,7 +223,7 @@ details.q>summary{min-height:48px}
         <a href="#" class="sh-btn"><svg viewBox="0 0 24 24"><use href="#ln-user"/></svg>حسابي</a>
         <a href="#" class="sh-btn"><svg viewBox="0 0 24 24"><use href="#ln-wa"/></svg>واتساب</a>
       </div>
-      <div class="sh-row sh-sub"><a href="#" lang="en" class="hd-lang">English</a><button type="button" data-theme-toggle class="hd-lang" aria-label="الوضع الداكن"><svg viewBox="0 0 24 24" class="sh-ic"><use href="#ln-moon"/></svg>الوضع الداكن</button></div>
+      <div class="sh-row sh-sub"><a href="#" lang="en" class="hd-lang">English</a><button type="button" data-theme-toggle class="hd-lang" aria-label="الوضع الداكن"><svg viewBox="0 0 24 24" class="sh-ic"><use href="#ln-moon"/></svg><span class="tt">الوضع الداكن</span></button></div>
       <a class="pill lg w-full" href="#order">اطلب الآن<i class="sep"></i>١٩٩ <svg class="sar"><use href="#sar"/></svg></a>
     </div>
   </div>
@@ -278,7 +287,7 @@ details.q>summary{min-height:48px}
         <button class="disc" role="radio" aria-checked="false" style="--c:#1f2d4f" data-c="#1f2d4f" data-n="كحلي" aria-label="كحلي"><i></i></button>
       </div>
     </div>
-    <div class="stage relative order-first h-[min(58svh,560px)] min-[900px]:order-none min-[900px]:h-[min(84svh,760px)]" id="b3" data-cursor="اسحب">
+    <div class="stage relative order-first h-[min(58svh,560px)] min-[900px]:order-none min-[900px]:h-[min(84svh,760px)]" id="b3" data-light data-cursor="اسحب">
       <canvas id="b3-c" aria-label="علبة ماين ثلاثية الأبعاد، اسحبها لتقلّبها"></canvas>
       <p class="pointer-events-none absolute inset-x-0 bottom-2 text-center text-[14px] text-muted">اسحب العلبة وقلّبها</p>
     </div>
@@ -472,7 +481,6 @@ details.q>summary{min-height:48px}
 <section id="limited" class="limited overflow-hidden px-[var(--pad)] py-[var(--sec)]">
   <div class="mx-auto grid max-w-[1240px] grid-cols-1 items-center gap-10 min-[900px]:grid-cols-2">
     <div class="min-w-0">
-      <p class="text-[17px] text-white/50">إصدار محدود</p>
       <h2 class="h-l mt-5" data-split>بالدعوة فقط.</h2>
       <p class="mt-6 max-w-[34ch] text-[19px] leading-relaxed text-white/70">علبة بملصق أسود، وقطع ما تنباع. تنرسل للي يوصلهم الدور.</p>
       <form class="mt-8 flex max-w-[440px] gap-2 rounded-full bg-white/10 p-1.5" onsubmit="event.preventDefault();Mine.say('وصلنا. بنكلمك إذا جاك الدور.');this.reset()">
@@ -593,7 +601,7 @@ var tFrom=null,tAnim=0;
 function tint(hex){var dark=D.documentElement.getAttribute('data-theme')==='dark',bg=dark?[0,0,0]:[255,255,255],c=hx(hex),k=dark?.16:.07;
   var to=[0,1,2].map(function(j){return bg[j]+(c[j]-bg[j])*k;}),from=tFrom||to,t0=performance.now();cancelAnimationFrame(tAnim);
   (function f(t){var q=Math.min(1,(t-t0)/700),e=1-Math.pow(1-q,3),cur=[0,1,2].map(function(j){return from[j]+(to[j]-from[j])*e;}),h=toHex(cur);
-    sec.style.background=h;$('b3').style.setProperty('--stage',h);if(window.__mineTheme)__mineTheme();tFrom=cur;if(q<1)tAnim=requestAnimationFrame(f);})(t0);}
+    sec.style.background=h;$('b3').style.setProperty('--stage',dark?toHex([0,1,2].map(function(j){return 255+(c[j]-255)*.07;})):h);if(window.__mineTheme)__mineTheme();tFrom=cur;if(q<1)tAnim=requestAnimationFrame(f);})(t0);}
 Mine.onTheme(function(){tFrom=null;tint(discs[cur].dataset.c);});
 tint(discs[cur].dataset.c);
 discs.forEach(function(d,i){d.addEventListener('click',function(){pick(i,true);});});

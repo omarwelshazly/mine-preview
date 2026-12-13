@@ -480,7 +480,7 @@ function whenNear(el,fn){if(!IO){fn();return;}var o=new IntersectionObserver(fun
       return moved;}
     function render(){
       if(!ok){renderer.render(scene,camera);return;}
-      var lt=root.dataset.theme==='light'?1:0;if(lt!==envLite){envLite=lt;studio(lt);}U.lite.value=lt;
+      var lt=(root.dataset.theme==='light'||renderer.domElement.closest('[data-light]'))?1:0;if(lt!==envLite){envLite=lt;studio(lt);}U.lite.value=lt;
       renderer.getDrawingBufferSize(fbSize);
       if(!fb||fb.image.width!==fbSize.x||fb.image.height!==fbSize.y){if(fb)fb.dispose();fb=new T.FramebufferTexture(fbSize.x,fbSize.y);fb.format=T.RGBAFormat;
         fb.minFilter=fb.magFilter=T.LinearFilter;U.bg.value=fb;U.res.value.copy(fbSize);}
@@ -526,7 +526,7 @@ function whenNear(el,fn){if(!IO){fn();return;}var o=new IntersectionObserver(fun
     var mirror=bottle.clone();mirror.scale.y=-1;mirror.traverse(function(o){if(o.isMesh&&!o.material.transparent&&!o.material.transmission){o.material=o.material.clone();o.material.transparent=true;}});scene.add(mirror);
     var wet=wetBottle(T,renderer,scene,camera,bottle,cfg);
 
-    function theme(){var light=root.dataset.theme==='light',tile=stageCol(box,light);
+    function theme(){var light=root.dataset.theme==='light'||box.hasAttribute('data-light'),tile=stageCol(box,light);
       renderer.setClearColor(new T.Color(tile),1);floorMat.color.set(tile).convertSRGBToLinear();
       rimMat.uniforms.tint.value.set(light?0x1a1a1a:0xffffff);rimMat.uniforms.strength.value=light?0.26:0.16;dirty=true;}
     var cur={hex:hex,word:arWord},dirty=true;
