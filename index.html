@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8"><meta name="robots" content="noindex,nofollow">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-<title>ماين | النسخة A، الهادئة</title>
+<title>ماين. | مويتك بلونك</title>
 <meta name="claude:search" content="Arabic right-to-left home page prototype for mine., a bottled water brand sold in 12-carton orders where every carton holds six bottle colours. Opens with a drop-and-ripple intro and a large wordmark on moving water, then a 3D bottle in six colours, a two-step order block with a quantity calculator and one-time or recurring order switch, a 3D carton that opens as bottles drop in, a fogged cold label you can wipe, sample customer reviews, a black limited edition, questions and footer. Calm white storefront.">
 <script>try{var t=localStorage.getItem('mine.theme');document.documentElement.setAttribute('data-theme',t==='dark'?'dark':'light')}catch(e){}</script>
 <link rel="icon" href="assets/img/favicon.svg">
@@ -42,6 +42,31 @@
   .cname.out{opacity:0;filter:blur(10px);transform:translateY(8px)}
   #colours{background:#fef4f9}
   #b3{--stage:#fef4f9}
+/* footer: columns on desktop, tidy accordions on the phone */
+.fgrid{display:grid;grid-template-columns:1.4fr 1fr 1fr 1fr;gap:24px}
+.fgrp summary{list-style:none;display:flex;align-items:center;justify-content:space-between;cursor:default;pointer-events:none}
+.fgrp summary::-webkit-details-marker{display:none}
+.fgrp h2{font-size:16px;color:rgb(var(--muted-rgb))}
+.fgrp summary svg{display:none;width:18px;height:18px;fill:none;stroke:currentColor;stroke-width:1.5;stroke-linecap:round;stroke-linejoin:round;transition:transform .35s var(--ease)}
+.fgrp ul{margin-top:16px;display:grid;gap:10px;font-size:17px;color:rgb(var(--ink2-rgb))}
+.fsoc{margin-top:48px;display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:16px}
+.fwa{display:inline-flex;align-items:center;gap:10px;min-height:44px;padding:0 18px 0 14px;border-radius:999px;background:var(--bg);box-shadow:0 0 0 1px var(--hair);font-size:16px;color:rgb(var(--ink-rgb))}
+@media (max-width:820px){
+  .fgrid{grid-template-columns:1fr;gap:0}
+  .fbrand{padding-bottom:28px}
+  .fgrp{border-top:1px solid var(--hair)}
+  .fgrp:last-of-type{border-bottom:1px solid var(--hair)}
+  .fgrp summary{pointer-events:auto;cursor:pointer;min-height:56px}
+  .fgrp h2{font-size:18px;color:rgb(var(--ink-rgb))}
+  .fgrp summary svg{display:block;color:rgb(var(--muted-rgb))}
+  .fgrp[open] summary svg{transform:rotate(180deg)}
+  .fgrp ul{margin:0 0 18px;gap:0}
+  .fgrp ul a{display:flex;align-items:center;min-height:44px}
+  .fsoc{margin-top:28px;flex-direction:column;align-items:stretch}
+  .fwa{justify-content:center;min-height:52px}
+  .fsoc ul{justify-content:space-between}
+}
+
   [data-theme=dark] .ann{background:#1d1d1f;color:#f5f5f7}
   .drawer:focus{outline:none}
   [data-theme=dark] .disc i{box-shadow:inset 0 0 0 1px rgba(255,255,255,.28)}
@@ -154,6 +179,7 @@ details.q>summary{min-height:48px}
 [data-cart-close]{width:44px!important;height:44px!important}
 .foot ul a,.foot li>a,.foot nav a{display:inline-flex;align-items:center;min-height:40px}
 .foot a:has(>svg){min-width:44px;min-height:44px;display:inline-grid;place-items:center}
+.foot .fwa{display:inline-flex}
 @media (max-width:379px){#hero-cta-m img{display:none}}
 .hd-menu{display:none}
 @media (max-width:999px){
@@ -522,19 +548,19 @@ details.q>summary{min-height:48px}
 
 <footer class="foot bg-pale px-[var(--pad)] pb-[calc(110px+env(safe-area-inset-bottom))] pt-[clamp(48px,7vh,80px)] min-[821px]:pb-12">
   <div class="mx-auto max-w-[1240px]">
-    <div class="grid grid-cols-2 gap-x-6 gap-y-10 min-[821px]:grid-cols-[1.4fr_1fr_1fr_1fr]">
-      <div class="col-span-2 min-[821px]:col-span-1"><a href="#top" class="inline-block py-2" aria-label="ماين.، الرئيسية"><span class="wmk" style="width:118px" aria-hidden="true"></span></a><p class="mt-3 max-w-[28ch] text-[17px] leading-relaxed text-ink2">مياه شرب معبأة بألوان مختلفة، لونك يميّز مويتك.</p></div>
-      <div><h2 class="text-[16px] text-muted">المتجر</h2><ul class="mt-4 space-y-2.5 text-[17px] text-ink2"><li><a href="#top">الرئيسية</a></li><li><a href="#order">اطلب</a></li><li><a href="#colours">المنتجات</a></li></ul></div>
-      <div><h2 class="text-[16px] text-muted">المساعدة</h2><ul class="mt-4 space-y-2.5 text-[17px] text-ink2"><li><a href="#faq">الأسئلة</a></li><li><a href="#">طلباتي</a></li><li><a href="#">السياسات</a></li><li><a href="#">الاستفسارات والشكاوى</a></li></ul></div>
-      <div><h2 class="text-[16px] text-muted">المزيد</h2><ul class="mt-4 space-y-2.5 text-[17px] text-ink2"><li><a href="#moments">الصور</a></li><li><a href="#">المدونة</a></li><li><a href="#limited">إصدار محدود</a></li><li><a href="#">توظيف</a></li></ul></div>
+    <div class="fgrid">
+      <div class="fbrand"><a href="#top" class="inline-block py-2" aria-label="ماين.، الرئيسية"><span class="wmk" style="width:108px" aria-hidden="true"></span></a><p class="mt-2 max-w-[30ch] text-[17px] text-ink2">مياه شرب معبأة بألوان مختلفة، لونك يميّز مويتك.</p></div>
+      <details class="fgrp"><summary><h2>المتجر</h2><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 9l6 6 6-6"/></svg></summary><ul><li><a href="#top">الرئيسية</a></li><li><a href="#order">اطلب</a></li><li><a href="#colours">المنتجات</a></li></ul></details>
+      <details class="fgrp"><summary><h2>المساعدة</h2><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 9l6 6 6-6"/></svg></summary><ul><li><a href="#faq">الأسئلة</a></li><li><a href="#">طلباتي</a></li><li><a href="#">السياسات</a></li><li><a href="#">الاستفسارات والشكاوى</a></li></ul></details>
+      <details class="fgrp"><summary><h2>المزيد</h2><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 9l6 6 6-6"/></svg></summary><ul><li><a href="#moments">الصور</a></li><li><a href="#">المدونة</a></li><li><a href="#limited">إصدار محدود</a></li><li><a href="#">توظيف</a></li></ul></details>
     </div>
-    <div class="mt-12 flex flex-wrap items-center justify-between gap-6">
-      <ul class="flex gap-5 text-ink2"><li><a href="#" aria-label="Instagram"><svg class="h-[18px] w-[18px]" fill="currentColor"><use href="#i-instagram"/></svg></a></li><li><a href="#" aria-label="X"><svg class="h-[18px] w-[18px]" fill="currentColor"><use href="#i-x"/></svg></a></li><li><a href="#" aria-label="Snapchat"><svg class="h-[18px] w-[18px]" fill="currentColor"><use href="#i-snapchat"/></svg></a></li><li><a href="#" aria-label="TikTok"><svg class="h-[18px] w-[18px]" fill="currentColor"><use href="#i-tiktok"/></svg></a></li><li><a href="#" aria-label="LinkedIn"><svg class="h-[18px] w-[18px]" fill="currentColor"><use href="#i-linkedin"/></svg></a></li></ul>
-      <a href="#" class="inline-flex items-center gap-2 text-[16px] text-ink2"><svg class="h-5 w-5 text-[#25d366]"><use href="#i-wa"/></svg>واتساب</a>
+    <div class="fsoc">
+      <a href="#" class="fwa"><svg class="h-5 w-5 text-[#25d366]"><use href="#i-wa"/></svg>كلّمنا واتساب</a>
+      <ul class="flex text-ink2"><li><a href="#" aria-label="Instagram"><svg class="h-[18px] w-[18px]" fill="currentColor"><use href="#i-instagram"/></svg></a></li><li><a href="#" aria-label="X"><svg class="h-[18px] w-[18px]" fill="currentColor"><use href="#i-x"/></svg></a></li><li><a href="#" aria-label="Snapchat"><svg class="h-[18px] w-[18px]" fill="currentColor"><use href="#i-snapchat"/></svg></a></li><li><a href="#" aria-label="TikTok"><svg class="h-[18px] w-[18px]" fill="currentColor"><use href="#i-tiktok"/></svg></a></li><li><a href="#" aria-label="LinkedIn"><svg class="h-[18px] w-[18px]" fill="currentColor"><use href="#i-linkedin"/></svg></a></li></ul>
     </div>
     <div class="mt-8 flex flex-col gap-5 border-t border-hair pt-8 min-[821px]:flex-row min-[821px]:items-center min-[821px]:justify-between">
       <div class="flex items-center gap-4"><img src="assets/img/qr-cr.svg" alt="" class="h-[46px] w-[46px] shrink-0"><img src="assets/img/mark-cr.png" alt="" class="h-[46px] w-[46px] shrink-0">
-        <p class="text-[14px] leading-relaxed text-muted">شركة ديجيتال أوبورتونيتيز، شركة ذات مسؤولية محدودة<br>السجل التجاري ٧٠٥٤٧١٢٨٦٩، <span dir="ltr" class="font-sans text-[12px]">hello@mine.sa</span></p></div>
+        <p class="text-[14px] leading-relaxed text-muted">شركة ديجيتال أوبورتونيتيز، شركة ذات مسؤولية محدودة<br>السجل التجاري ٧٠٥٤٧١٢٨٦٩، <span dir="ltr" class="font-sans text-[13px]">hello@mine.sa</span></p></div>
       <span class="text-[15px] text-muted">© ٢٠٢٦ ماين، <span dir="ltr" class="font-sans text-[13px]">mine.sa</span></span>
     </div>
   </div>
@@ -683,6 +709,11 @@ document.addEventListener('click',function(e){var a=e.target.closest('a[href="#"
   var t=document.getElementById('toast'),v=document.getElementById('toast-view');if(!t)return;
   document.getElementById('toast-text').textContent=a.lang==='en'?'النسخة الإنجليزية تجهز مع الإطلاق.':'تفتح مع إطلاق المتجر.';
   v.hidden=true;t.classList.add('on');clearTimeout(window.__pt);window.__pt=setTimeout(function(){t.classList.remove('on');v.hidden=false;},2400);});
+</script>
+<script>
+/* footer groups: always open on desktop, closed accordions on the phone */
+(function(){var mq=matchMedia('(min-width:821px)'),g=[].slice.call(document.querySelectorAll('.fgrp'));
+function set(){g.forEach(function(d){if(mq.matches)d.open=true;else d.open=false;});}set();(mq.addEventListener?mq.addEventListener('change',set):mq.addListener(set));})();
 </script>
 </body>
 </html>

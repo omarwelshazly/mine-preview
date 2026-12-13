@@ -115,7 +115,7 @@ function paint(){
 Mine.add=function(size,packs){size=size||Mine.size||'330';cart[size]=(cart[size]||0)+12*(packs||1);paint();say('أُضيفت '+ar(12*(packs||1))+' كرتون للسلة');};
 function say(t){if(!toast)return;$('toast-text').textContent=t;toast.classList.add('on');clearTimeout(say.t);say.t=setTimeout(function(){toast.classList.remove('on');},2600);}
 Mine.say=say;
-function openCart(o){if(!drawer)return;drawer.classList.toggle('on',o);scrim.classList.toggle('on',o);drawer.setAttribute('aria-hidden',!o);D.body.style.overflow=o?'hidden':'';if(o)drawer.focus();}
+function openCart(o){if(!drawer)return;drawer.classList.toggle('on',o);scrim.classList.toggle('on',o);drawer.setAttribute('aria-hidden',!o);D.body.style.overflow=o?'hidden':'';if(o){drawer.focus();if(toast)toast.classList.remove('on');}}
 Mine.openCart=openCart;
 D.addEventListener('click',function(e){
   var a=e.target.closest('[data-add]');if(a){Mine.add(a.dataset.size,+(a.dataset.packs||1));if(a.dataset.buy)setTimeout(function(){openCart(true);},250);return;}
