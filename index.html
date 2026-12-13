@@ -1,0 +1,321 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8"><meta name="robots" content="noindex,nofollow">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>ماين. ثلاثة اتجاهات للصفحة الرئيسية</title>
+<meta name="claude:search" content="An Arabic, right-to-left design presentation page for the mine. bottled water store. It introduces three home page design directions (editorial cover, cinematic scroll, name tags) with a short desktop and phone video of each, one line on each, a button to try each live prototype, three ordering highlights, and the next step. White, minimal, serif typography.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Amiri:wght@400;700&family=Cormorant+Garamond:wght@500&display=swap" rel="stylesheet">
+<style>
+:root{
+  --ink:#0b0b0b;--graphite:#1d1d1f;--grey:#6e6e73;--line:#e3e3e8;--white:#fff;
+  --burgundy:#6d2737;--silver:#8a8d8f;--pink:#f57eb6;--purple:#7474c1;--teal:#5cb8b2;--navy:#1f2d4f;
+  --pad:clamp(20px,5vw,72px);--max:1240px;
+}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth;scroll-padding-top:76px}
+body{margin:0;background:var(--white);color:var(--graphite);font-family:Amiri,"Cormorant Garamond",serif;font-size:20px;line-height:1.8;-webkit-font-smoothing:antialiased}
+img{display:block;max-width:100%;height:auto}
+a{color:inherit}
+h1,h2,h3,p,ul,ol,figure{margin:0;padding:0}
+ul,ol{list-style:none}
+.lat{font-family:"Cormorant Garamond",serif;font-weight:500}
+.nb{white-space:nowrap}
+.wrap{max-width:var(--max);margin-inline:auto;padding-inline:var(--pad)}
+:focus-visible{outline:2px solid var(--ink);outline-offset:3px;border-radius:4px}
+.skip{position:absolute;inset-inline-start:12px;top:-60px;background:var(--ink);color:#fff;padding:8px 16px;border-radius:99px;z-index:20}
+.skip:focus{top:12px}
+
+/* bar */
+.bar{position:sticky;top:0;z-index:10;background:#fff;border-bottom:1px solid var(--line)}
+.bar .wrap{display:flex;align-items:center;justify-content:space-between;gap:16px;min-height:60px}
+.bar img{width:78px}
+.bar nav{display:flex;gap:clamp(10px,2.4vw,30px);font-size:17px}
+.bar nav a{text-decoration:none;color:var(--grey);padding:10px 2px;white-space:nowrap}
+.bar nav a:hover,.bar nav a[aria-current="true"]{color:var(--ink)}
+.bar nav a[aria-current="true"]{box-shadow:inset 0 -2px 0 var(--ink)}
+
+/* cover */
+.cover{padding-block:clamp(48px,9vw,120px) clamp(40px,6vw,80px)}
+.meta{color:var(--grey);font-size:17px;display:flex;justify-content:space-between;gap:16px;border-bottom:1px solid var(--ink);padding-bottom:10px;margin-bottom:clamp(28px,5vw,64px)}
+h1{font-weight:400;font-size:clamp(52px,10.5vw,156px);line-height:1.12;color:var(--ink)}
+.cover .lede{max-width:34em;font-size:clamp(20px,2.1vw,26px);color:var(--grey);margin-top:clamp(18px,2.5vw,32px)}
+.dots{display:flex;gap:14px;margin-top:clamp(24px,3vw,40px)}
+.dots i{width:22px;height:22px;border-radius:50%;display:block}
+@media (prefers-reduced-motion:no-preference){
+  .dots i{animation:drop .7s cubic-bezier(.2,.9,.3,1.2) both}
+  .dots i:nth-child(2){animation-delay:.08s}.dots i:nth-child(3){animation-delay:.16s}.dots i:nth-child(4){animation-delay:.24s}.dots i:nth-child(5){animation-delay:.32s}.dots i:nth-child(6){animation-delay:.4s}
+  @keyframes drop{from{transform:translateY(-36px);opacity:0}to{transform:none;opacity:1}}
+}
+
+/* index of three */
+.index{display:grid;grid-template-columns:repeat(3,1fr);gap:clamp(14px,2.4vw,32px);margin-top:clamp(40px,6vw,88px)}
+.index a{text-decoration:none;display:block}
+.index figure{border:1px solid var(--line);border-radius:10px;overflow:hidden;aspect-ratio:16/10;transition:border-color .2s}
+.index a:hover figure{border-color:var(--ink)}
+.index img{width:100%;height:100%;object-fit:cover;object-position:top}
+.index .n{display:flex;align-items:baseline;gap:12px;margin-top:12px;color:var(--ink);font-size:clamp(20px,2.2vw,28px);line-height:1.4}
+.index .n b{font-weight:400;font-size:1.5em}
+.index small{color:var(--grey);font-size:17px;display:block}
+
+/* constants */
+.same{border-top:1px solid var(--ink);margin-top:clamp(56px,8vw,112px);padding-top:clamp(28px,4vw,48px);display:grid;grid-template-columns:minmax(0,1fr) minmax(0,2fr);gap:clamp(24px,5vw,80px)}
+h2{font-weight:400;font-size:clamp(36px,5vw,68px);line-height:1.25;color:var(--ink)}
+.same ul{display:grid;grid-template-columns:1fr 1fr;gap:0 clamp(24px,4vw,56px)}
+.same li{padding-block:16px;border-bottom:1px solid var(--line)}
+.same li strong{display:block;font-weight:700;color:var(--ink)}
+.same li span{color:var(--grey);font-size:18px}
+
+/* direction */
+.dir{padding-block:clamp(64px,9vw,128px);border-top:1px solid var(--line)}
+.dir .grid{display:grid;grid-template-columns:minmax(0,5fr) minmax(0,7fr);gap:clamp(28px,5vw,80px);align-items:start}
+.dir.flip .txt{order:2}
+.num{font-size:clamp(120px,17vw,232px);line-height:.9;color:var(--ink);display:block;margin-top:-.08em}
+.dir h2{margin-top:8px}
+.tag{font-size:clamp(21px,2.1vw,26px);color:var(--grey);margin-top:6px}
+.story{margin-top:22px;max-width:30em}
+.moments{margin-top:26px;border-top:1px solid var(--ink)}
+.moments li{padding-block:12px;border-bottom:1px solid var(--line);display:flex;gap:14px;align-items:baseline}
+.moments li::before{content:"";flex:none;width:9px;height:9px;border-radius:50%;background:var(--c,var(--ink));transform:translateY(-1px)}
+.fit{margin-top:22px;color:var(--grey);font-size:19px}
+.fit strong{color:var(--ink);font-weight:700}
+.btn{display:inline-flex;align-items:center;gap:12px;background:var(--ink);color:#fff;text-decoration:none;border-radius:99px;padding:13px 30px;font-size:20px;line-height:1.4;margin-top:26px;min-height:52px;transition:transform .15s}
+.btn:hover{transform:scale(1.03)}
+.btn small{font-size:16px;opacity:.7;border-inline-start:1px solid rgba(255,255,255,.35);padding-inline-start:12px}
+
+.stage{position:relative;padding-bottom:clamp(40px,6vw,72px)}
+.browser{border:1px solid var(--line);border-radius:12px;overflow:hidden;background:#fff;box-shadow:0 30px 60px -30px rgba(0,0,0,.22)}
+.browser{position:relative;padding-top:28px}
+.browser img{border-top:1px solid var(--line)}
+.browser::before{content:"";position:absolute;top:10px;inset-inline-end:14px;width:8px;height:8px;border-radius:50%;background:var(--line);box-shadow:-14px 0 0 var(--line),-28px 0 0 var(--line)}
+.phone{position:absolute;bottom:0;inset-inline-end:clamp(-24px,-1.6vw,-8px);width:clamp(96px,12vw,160px);border:5px solid var(--ink);border-radius:clamp(16px,2vw,24px);overflow:hidden;background:#fff;box-shadow:0 24px 48px -20px rgba(0,0,0,.35)}
+.phone img{aspect-ratio:9/17;object-fit:cover;object-position:top;width:100%}
+.dir.flip .phone{inset-inline-end:auto;inset-inline-start:clamp(-24px,-1.6vw,-8px)}
+@media (min-width:861px){.stage{position:sticky;top:96px;padding-bottom:clamp(56px,8vw,120px)}}
+
+.strip{display:grid;grid-template-columns:repeat(3,1fr);gap:clamp(12px,2vw,28px);margin-top:clamp(36px,5vw,64px)}
+.strip figure img{border:1px solid var(--line);border-radius:8px;width:100%;aspect-ratio:16/10;object-fit:cover;object-position:top}
+.strip figcaption{font-size:17px;color:var(--grey);margin-top:8px;line-height:1.6}
+
+.video{margin-top:clamp(20px,3vw,36px);border:1px dashed #c4c4cc;border-radius:12px;aspect-ratio:16/5;display:grid;place-items:center;text-align:center;color:var(--grey);font-size:18px;padding:16px}
+.video video{width:100%;height:100%;object-fit:contain;border-radius:12px}
+.video.has{border:0;aspect-ratio:auto;padding:0}
+.play{width:46px;height:46px;border:1px solid #c4c4cc;border-radius:50%;margin:0 auto 8px;display:grid;place-items:center}
+.play::after{content:"";border-style:solid;border-width:8px 0 8px 13px;border-color:transparent transparent transparent #9a9aa2;margin-left:3px}
+
+/* compare */
+.sec{padding-block:clamp(64px,9vw,128px);border-top:1px solid var(--ink)}
+.sec .head{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.4fr);gap:clamp(20px,5vw,80px);align-items:end;margin-bottom:clamp(28px,4vw,56px)}
+.sec .head p{color:var(--grey)}
+.tablewrap{overflow-x:auto}
+table{width:100%;border-collapse:collapse;min-width:640px}
+th,td{text-align:start;vertical-align:top;padding:16px 0;padding-inline-end:24px;border-bottom:1px solid var(--line);font-weight:400}
+thead th{font-size:clamp(22px,2.4vw,30px);color:var(--ink);border-bottom:1px solid var(--ink);line-height:1.4}
+tbody th{color:var(--grey);font-size:18px;width:18%}
+.lvl{display:inline-flex;gap:5px;margin-inline-end:10px;vertical-align:middle}
+.lvl i{width:9px;height:9px;border-radius:50%;border:1px solid var(--ink)}
+.lvl i.on{background:var(--ink)}
+
+/* ux */
+.ux{display:grid;grid-template-columns:1fr 1fr;gap:0 clamp(28px,5vw,80px)}
+.ux li{padding-block:22px;border-bottom:1px solid var(--line)}
+.ux h3{font-weight:700;font-size:clamp(22px,2.3vw,28px);color:var(--ink);line-height:1.5}
+.ux p{margin-top:4px}
+.ux .was{color:var(--grey);font-size:18px}
+.note{display:inline-block;margin-top:8px;font-size:17px;color:var(--grey);border:1px solid var(--line);border-radius:99px;padding:2px 14px}
+.price{display:flex;align-items:baseline;gap:16px;margin-top:6px}
+.price b{font-weight:400;font-size:clamp(48px,6vw,76px);line-height:1;color:var(--ink)}
+.price s{color:var(--grey);font-size:26px}
+.kept{margin-top:clamp(36px,5vw,64px);display:grid;grid-template-columns:minmax(0,1fr) minmax(0,2.4fr);gap:clamp(20px,5vw,80px)}
+.kept h3{font-weight:400;font-size:clamp(26px,3vw,36px);color:var(--ink);line-height:1.4}
+.kept p{color:var(--grey)}
+
+/* next */
+.steps{display:grid;grid-template-columns:repeat(3,1fr);gap:clamp(20px,4vw,64px);counter-reset:s}
+.steps li{border-top:1px solid var(--ink);padding-top:14px}
+.steps b{display:block;font-weight:400;font-size:clamp(64px,8vw,104px);line-height:1;color:var(--ink)}
+.steps h3{font-weight:700;font-size:clamp(22px,2.3vw,28px);color:var(--ink);margin-top:10px;line-height:1.5}
+.steps p{color:var(--grey);font-size:19px;margin-top:4px}
+.pick{display:flex;flex-wrap:wrap;gap:12px;margin-top:clamp(36px,5vw,64px)}
+.pick .btn{margin-top:0}
+.pick .btn.ghost{background:#fff;color:var(--ink);border:1px solid var(--ink)}
+footer{border-top:1px solid var(--line);padding-block:36px 56px;color:var(--grey);font-size:17px}
+footer .wrap{display:flex;justify-content:space-between;align-items:center;gap:20px;flex-wrap:wrap}
+footer img{width:96px}
+
+@media (max-width:860px){
+  body{font-size:19px}
+  .bar nav a.opt{display:none}
+  .same,.dir .grid,.sec .head,.kept{grid-template-columns:1fr}
+  .dir.flip .txt{order:0}
+  .index,.steps{grid-template-columns:1fr}
+  .index a{display:grid;grid-template-columns:44% 1fr;gap:16px;align-items:center}
+  .index .n{margin-top:0;flex-direction:column;gap:0}
+  .same ul,.ux{grid-template-columns:1fr}
+  .strip{grid-template-columns:1fr 1fr}
+  .strip figure:last-child{display:none}
+  .video{aspect-ratio:16/8}
+  .phone{inset-inline-end:-6px}
+  .dir.flip .phone{inset-inline-start:-6px}
+  .btn{width:100%;justify-content:center}
+  .pick .btn{width:100%}
+}
+
+/* short version */
+.cover{padding-block:clamp(56px,10vw,140px) clamp(48px,7vw,96px)}
+.dhead{display:grid;grid-template-columns:auto 1fr auto;gap:clamp(16px,3vw,40px);align-items:end;margin-bottom:clamp(24px,4vw,48px)}
+.dhead .num{font-size:clamp(96px,13vw,180px);margin:0;line-height:.8}
+.dhead h2{margin:0}
+.dhead .btn{margin:0 0 8px}
+.dir .stage{position:relative;top:auto;max-width:1040px;margin-inline:auto;padding-bottom:clamp(28px,5vw,64px)}
+.dir .phone{width:clamp(96px,17vw,210px);inset-inline-end:clamp(-40px,-3vw,-8px);inset-inline-start:auto}
+.video[hidden]{display:none}
+.hl{display:grid;grid-template-columns:repeat(3,1fr);gap:clamp(20px,4vw,64px);margin-top:clamp(24px,4vw,48px)}
+.hl li{border-top:1px solid var(--ink);padding-top:16px}
+.hl h3{font-weight:400;font-size:clamp(30px,3.6vw,46px);color:var(--ink);line-height:1.3}
+.hl p{color:var(--grey);margin-top:6px}
+.nextline{font-size:clamp(22px,2.6vw,32px);color:var(--grey);margin-top:10px}
+@media (max-width:860px){
+  .dhead{grid-template-columns:auto 1fr}
+  .dhead .btn{grid-column:1/-1}
+  .hl{grid-template-columns:1fr}
+  .dir .phone{inset-inline-end:-6px}
+}
+
+/* videos */
+.vids{display:grid;grid-template-columns:256fr 81fr;gap:clamp(10px,1.6vw,24px);align-items:stretch}
+.vids video{display:block;width:100%;height:auto;border-radius:12px;border:1px solid var(--line);background:#f5f5f7}
+.vids .vd{aspect-ratio:16/9}.vids .vp{aspect-ratio:9/16}
+.vtog{display:none}
+@media (max-width:860px){
+  .vids{grid-template-columns:1fr}
+  .vtog{display:inline-flex;justify-self:start;border:1px solid var(--line);border-radius:99px;padding:3px}
+  .vtog button{font:inherit;font-size:17px;border:0;background:none;color:var(--grey);border-radius:99px;padding:4px 20px;min-height:40px;cursor:pointer}
+  .vtog button[aria-pressed="true"]{background:var(--ink);color:#fff}
+  .vids[data-show="desktop"] .vp,.vids[data-show="phone"] .vd{display:none}
+  .vids .vp{max-width:300px;margin-inline:auto}
+}
+</style>
+</head>
+<body>
+<a class="skip" href="#d1">انتقل إلى الاتجاهات</a>
+
+<header class="bar">
+  <div class="wrap">
+    <a href="#top" aria-label="ماين. بداية العرض"><img src="media/wordmark.png" alt="mine." width="78" height="23"></a>
+    <nav aria-label="أقسام العرض">
+      <a href="#d1">١ الغلاف</a>
+      <a href="#d2">٢ المشهد</a>
+      <a href="#d3">٣ الأسماء</a>
+      <a class="opt" href="#next">الخطوة التالية</a>
+    </nav>
+  </div>
+</header>
+
+<main id="top">
+<section class="cover wrap">
+  <h1>ثلاثة اتجاهات.<br>علامة واحدة.</h1>
+  <p class="lede">ثلاثة تصاميم للصفحة الرئيسية لمتجر ماين. جرّبوها، واختاروا ما يشبهكم.</p>
+  <div class="dots" role="img" aria-label="ألوان العلب الستة">
+    <i style="background:var(--burgundy)"></i><i style="background:var(--silver)"></i><i style="background:var(--pink)"></i><i style="background:var(--purple)"></i><i style="background:var(--teal)"></i><i style="background:var(--navy)"></i>
+  </div>
+</section>
+
+<section class="dir" id="d1">
+  <div class="wrap">
+    <div class="dhead">
+      <span class="num" aria-hidden="true">١</span>
+      <div><h2>الغلاف.</h2><p class="tag">هادئ وفاخر. الصفحة غلاف مجلة، والعلبة نجمتها.</p></div>
+      <a class="btn" href="design-1/">جرّب التصميم</a>
+    </div>
+    <div class="vids" data-show="desktop">
+      <div class="vtog" role="group" aria-label="اختر العرض"><button type="button" data-v="desktop" aria-pressed="true">الحاسوب</button><button type="button" data-v="phone" aria-pressed="false">الجوال</button></div>
+      <video class="vd" controls muted playsinline preload="none" poster="media/d1-desktop.jpg" src="media/d1-desktop.mp4" aria-label="فيديو التصميم على الحاسوب"></video>
+      <video class="vp" controls muted playsinline preload="none" poster="media/d1-phoneposter.jpg" src="media/d1-phone.mp4" aria-label="فيديو التصميم على الجوال"></video>
+    </div>
+  </div>
+</section>
+
+<section class="dir" id="d2">
+  <div class="wrap">
+    <div class="dhead">
+      <span class="num" aria-hidden="true">٢</span>
+      <div><h2>المشهد.</h2><p class="tag">جريء ومتحرك. القصة تُروى مع التمرير، والكرتون يُفتح أمامك.</p></div>
+      <a class="btn" href="design-2/">جرّب التصميم</a>
+    </div>
+    <div class="vids" data-show="desktop">
+      <div class="vtog" role="group" aria-label="اختر العرض"><button type="button" data-v="desktop" aria-pressed="true">الحاسوب</button><button type="button" data-v="phone" aria-pressed="false">الجوال</button></div>
+      <video class="vd" controls muted playsinline preload="none" poster="media/d2-desktop.jpg" src="media/d2-desktop.mp4" aria-label="فيديو التصميم على الحاسوب"></video>
+      <video class="vp" controls muted playsinline preload="none" poster="media/d2-phoneposter.jpg" src="media/d2-phone.mp4" aria-label="فيديو التصميم على الجوال"></video>
+    </div>
+  </div>
+</section>
+
+<section class="dir" id="d3">
+  <div class="wrap">
+    <div class="dhead">
+      <span class="num" aria-hidden="true">٣</span>
+      <div><h2>الأسماء.</h2><p class="tag">دافئ وقريب. لكل واحد في البيت لونه واسمه.</p></div>
+      <a class="btn" href="design-3/">جرّب التصميم</a>
+    </div>
+    <div class="vids" data-show="desktop">
+      <div class="vtog" role="group" aria-label="اختر العرض"><button type="button" data-v="desktop" aria-pressed="true">الحاسوب</button><button type="button" data-v="phone" aria-pressed="false">الجوال</button></div>
+      <video class="vd" controls muted playsinline preload="none" poster="media/d3-desktop.jpg" src="media/d3-desktop.mp4" aria-label="فيديو التصميم على الحاسوب"></video>
+      <video class="vp" controls muted playsinline preload="none" poster="media/d3-phoneposter.jpg" src="media/d3-phone.mp4" aria-label="فيديو التصميم على الجوال"></video>
+    </div>
+  </div>
+</section>
+
+<section class="sec" id="ux">
+  <div class="wrap">
+    <h2>في الثلاثة.</h2>
+    <ul class="hl">
+      <li><h3>اطلب بضغطة</h3><p>الحجم والسعر في أول شاشة: «اطلب الآن ١٩٩ ريال».</p></li>
+      <li><h3>اشترك ووفّر</h3><p>كل أسبوع أو كل شهر، بـ١٧٩ بدل ١٩٩.</p><span class="note">مقترح، والرقم بانتظار تأكيدكم</span></li>
+      <li><h3>جميل على الجوال</h3><p>زر الطلب حاضر في أسفل الشاشة دائمًا.</p></li>
+    </ul>
+  </div>
+</section>
+
+<section class="sec" id="next">
+  <div class="wrap">
+    <h2>الخطوة التالية.</h2>
+    <p class="nextline">اختاروا اتجاهًا، أو امزجوا بينها، ونبدأ بناء المتجر.</p>
+    <div class="pick">
+      <a class="btn" href="design-1/">جرّب ١ الغلاف</a>
+      <a class="btn" href="design-2/">جرّب ٢ المشهد</a>
+      <a class="btn" href="design-3/">جرّب ٣ الأسماء</a>
+    </div>
+  </div>
+</section>
+</main>
+
+<footer>
+  <div class="wrap"><img src="media/wordmark.png" alt="mine." width="96" height="28"><span>عرض تصميم · ديسمبر ٢٠٢٦</span></div>
+</footer>
+
+<script>
+document.querySelectorAll('.vids').forEach(function(box){
+  box.querySelectorAll('.vtog button').forEach(function(b){
+    b.addEventListener('click',function(){
+      box.dataset.show=b.dataset.v;
+      box.querySelectorAll('.vtog button').forEach(function(x){x.setAttribute('aria-pressed',x===b?'true':'false')});
+      box.querySelectorAll('video').forEach(function(v){v.pause()});
+    });
+  });
+});
+/* highlight current section in the bar */
+var links = [].slice.call(document.querySelectorAll('.bar nav a'));
+if('IntersectionObserver' in window){
+  var io = new IntersectionObserver(function(es){
+    es.forEach(function(e){
+      if(e.isIntersecting) links.forEach(function(a){ a.getAttribute('href')==='#'+e.target.id ? a.setAttribute('aria-current','true') : a.removeAttribute('aria-current'); });
+    });
+  },{rootMargin:'-45% 0px -50% 0px'});
+  ['d1','d2','d3','next'].forEach(function(id){ io.observe(document.getElementById(id)); });
+}
+</script>
+</body>
+</html>
