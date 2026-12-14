@@ -105,10 +105,14 @@ if(bb&&IO){
 
 /* ---------- cart: cartons by size; the drawer ---------- */
 var cart={},PRICE=199,PER={'330':40,'200':48};
+try{var saved=JSON.parse(localStorage.getItem('mine.cart')||'{}');for(var sk in saved)if(PER[sk]&&saved[sk]>0)cart[sk]=saved[sk];}catch(e){}   /* the cart follows the visitor from page to page */
+Mine.cart=cart;Mine.PRICE=PRICE;Mine.PER=PER;
 var drawer=$('drawer'),scrim=$('scrim'),lines=$('lines'),toast=$('toast');
 function count(){var n=0;for(var k in cart)n+=cart[k];return n;}
 function total(){var n=0;for(var k in cart)n+=cart[k]/12*PRICE;return n;}
 function paint(){
+  try{localStorage.setItem('mine.cart',JSON.stringify(cart));}catch(e){}
+  D.dispatchEvent(new CustomEvent('mine:cart'));
   $$('[data-cart-count]').forEach(function(el){var n=count();el.textContent=ar(n);el.hidden=!n;});
   if(!lines)return;var ks=Object.keys(cart).filter(function(k){return cart[k]>0;});
   lines.innerHTML=ks.length?ks.map(function(k){var packs=cart[k]/12;return '<div class="flex items-center gap-4 py-4 border-b border-hair"><img src="assets/img/cartons-'+k+'.jpg" alt="" class="w-16 h-16 rounded-xl object-cover bg-tile"><div class="flex-1 min-w-0"><p class="text-[19px] leading-tight">'+ar(cart[k])+' كرتون، '+ar(k)+' مل</p><p class="text-[15px] text-muted mt-1">'+ar(cart[k]*PER[k])+' علبة بالألوان الستة</p></div><div class="flex items-center gap-1 rounded-full bg-tile p-1"><button class="w-8 h-8 rounded-full grid place-items-center text-lg" data-step="'+k+'" data-d="1" aria-label="أكثر">+</button><span class="min-w-[1.5em] text-center text-[15px]">'+ar(packs)+'</span><button class="w-8 h-8 rounded-full grid place-items-center text-lg" data-step="'+k+'" data-d="-1" aria-label="أقل">−</button></div></div>';}).join(''):'<p class="py-16 text-center text-muted text-[19px]">سلتك فاضية.</p>';
@@ -116,7 +120,7 @@ function paint(){
 }
 Mine.add=function(size,packs){size=size||Mine.size||'330';cart[size]=(cart[size]||0)+12*(packs||1);paint();say('أُضيفت '+ar(12*(packs||1))+' كرتون للسلة');};
 function say(t){if(!toast)return;$('toast-text').textContent=t;toast.classList.add('on');clearTimeout(say.t);say.t=setTimeout(function(){toast.classList.remove('on');},2600);}
-Mine.say=say;
+Mine.say=say;Mine.paint=paint;Mine.count=count;Mine.total=total;
 function openCart(o){if(!drawer)return;drawer.classList.toggle('on',o);scrim.classList.toggle('on',o);drawer.setAttribute('aria-hidden',!o);D.body.style.overflow=o?'hidden':'';if(o){drawer.focus();if(toast)toast.classList.remove('on');}}
 Mine.openCart=openCart;
 D.addEventListener('click',function(e){
@@ -124,7 +128,7 @@ D.addEventListener('click',function(e){
   var s=e.target.closest('[data-step]');if(s){var k=s.dataset.step;cart[k]=Math.max(0,(cart[k]||0)+12*(+s.dataset.d));paint();return;}
   if(e.target.closest('[data-cart-open]')){openCart(true);return;}
   if(e.target.closest('[data-cart-close]')||e.target===scrim){openCart(false);return;}
-  if(e.target.closest('[data-checkout]')){openCart(false);say('ننقلك لصفحة الدفع الآمنة في سلة…');}
+  if(e.target.closest('[data-checkout]')){if(!count()){say('سلتك فاضية.');return;}openCart(false);say('ننقلك لصفحة الدفع الآمنة في سلة…');setTimeout(function(){location.href='checkout.html';},700);}
   if(e.target.closest('#toast-view')){openCart(true);}
 });
 addEventListener('keydown',function(e){if(e.key==='Escape')openCart(false);});
