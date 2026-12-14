@@ -8,16 +8,15 @@
 <tr><th>Page</th><th>Salla route</th><th>What Salla supplies</th><th>Notes</th></tr>
 <tr><td><a href="index.html">Home</a></td><td><code>/</code></td><td>Home blocks registered in <code>twilight.json</code></td><td>Links now go to the new pages. A search icon was added to the header.</td></tr>
 <tr><td><a href="products.html">Products</a></td><td><code>/products</code>, category, search, tag</td><td>Product list, sort, product card (<code>product:card</code>), filters when the store has them</td><td>Same page serves category, search results and tags. The comparison table is static theme content. No filters shown: two products.</td></tr>
-<tr><td><a href="product-330.html">Product 330</a><br><a href="product-200.html">Product 200</a></td><td><code>/{slug}/p{id}</code></td><td>Gallery, name, subtitle, promotion title, rating, sold count, price, quantity, add to cart, quick buy, wishlist, share, description, custom fields, reviews, related products</td><td>Two products, one order (12 cartons) each. Quantity 1 = 12 cartons. Trust points are a theme setting, as in Asas.</td></tr>
+<tr><td><a href="product-330.html">Product 330</a><br><a href="product-200.html">Product 200</a></td><td><code>/{slug}/p{id}</code></td><td>Gallery, name, subtitle, promotion title, rating, sold count, price, quantity, add to cart, quick buy (Salla's own button, jumps straight to Salla checkout), share, description, custom fields, reviews, related products</td><td>Two products, one order (12 cartons) each. Quantity 1 = 12 cartons. Trust points are a theme setting, as in Asas.</td></tr>
 <tr><td><a href="cart.html">Cart</a></td><td><code>/cart</code></td><td>Items, quantity, remove, coupon, summary with VAT, checkout button</td><td>Demo coupon: <code>MINE10</code>. The side cart on every page is theme code, as in Asas.</td></tr>
 <tr><td><a href="checkout.html">Checkout</a></td><td>Salla checkout</td><td>Everything</td><td>Placeholder only. Salla hosts checkout and a theme cannot restyle it.</td></tr>
 <tr><td><a href="thank-you.html">Thank you</a></td><td><code>/thankyou/{orderId}</code></td><td><code>salla-thank-you-header</code>, <code>salla-order-shipments</code>, <code>salla-order-payment</code>, <code>salla-contacts</code></td><td>Built from Salla web components: we control colours and type, the inner layout is Salla's.</td></tr>
 <tr><td><a href="account-orders.html">Orders</a></td><td><code>/account/orders</code></td><td><code>salla-orders</code></td><td>Web component, same limit as above.</td></tr>
 <tr><td><a href="account-order.html">Order details</a></td><td><code>/account/orders/{id}</code></td><td>Status, items, shipment and tracking link, totals card, reorder, cancel, print invoice, rating modal</td><td>Tracking steps come from the order status. Cancel shows only while Salla allows it.</td></tr>
 <tr><td><a href="account-profile.html">Profile</a></td><td><code>/account/profile</code></td><td><code>salla-user-profile</code>, <code>salla-user-settings</code></td><td>Fields are Salla's (name, mobile, email, birthday, gender) plus any custom fields the merchant adds.</td></tr>
-<tr><td><a href="account-wishlist.html">Wishlist</a></td><td><code>/account/wishlist</code></td><td>Product cards, share list</td><td>Salla asks guests to sign in before saving.</td></tr>
 <tr><td><a href="account-notifications.html">Notifications</a></td><td><code>/account/notifications</code></td><td>Notification list</td><td></td></tr>
-<tr><td>Sign in (pop-up)</td><td><code>salla-login-modal</code></td><td>Mobile or email, then a code</td><td>Open it from the account icon. Web component.</td></tr>
+<tr><td>Sign in (not in the prototype)</td><td><code>salla-login-modal</code></td><td>Mobile or email, then a code</td><td>The prototype opens the account directly. On the real store, a guest who taps the account icon gets Salla's own sign-in pop-up. A theme cannot remove or redesign that step.</td></tr>
 <tr><td>Search (pop-up)</td><td><code>salla-search</code></td><td>Live product results</td><td>Open it from the header.</td></tr>
 <tr><td><a href="blog.html">Blog</a></td><td><code>/blog</code>, category, tag, author</td><td>Articles, categories</td><td>Salla has no "reading time" field, so it is not shown.</td></tr>
 <tr><td><a href="blog-post.html">Article</a></td><td><code>/blog/{slug}/a-{id}</code></td><td>Title, date, image, body, tags, related, comments</td><td>Comments left out.</td></tr>
@@ -28,10 +27,11 @@
 
 <h2>Home page items Salla cannot do as designed</h2>
 <ul>
-<li><b>Recurring order switch (weekly, monthly, with a saving).</b> Salla themes have no subscription or recurring order. It needs a Salla subscription app, or the switch comes out.</li>
+<li><b>Recurring order switch (home order card and product page).</b> Salla themes have no subscription or recurring order. It needs a subscription app from the Salla App Store, for example Lemoscribe. The app puts its own subscribe option on the product page, so the final look is the app's, and our switch shows where it sits. Renewal is an order created automatically with a payment link sent to the customer before each cycle, not a silent card charge. Customers manage or cancel from the app's subscriber portal, not from the account pages. Pausing is not documented.</li>
 <li><b>"Choose the delivery day while ordering".</b> A theme cannot add a date picker to checkout. It only exists if the delivery option set up in Salla offers it.</li>
 <li><b>Limited edition "request an invite" form.</b> Salla has no endpoint for it. It needs an outside form target (Asas already posts its newsletter form to a Google Sheet) or a WhatsApp link.</li>
-<li><b>Checkout.</b> Hosted by Salla, not themeable.</li>
+<li><b>Checkout.</b> Hosted by Salla, not themeable. We control the cart only. Quick buy and the cart button both hand over to Salla checkout, so address, delivery option, payment methods and the order of those steps are Salla's.</li>
+<li><b>Wishlist.</b> Removed from the design on request. Salla has it, so it can come back at no cost.</li>
 <li><b>Dark mode.</b> Salla has no dark mode, so it is theme CSS. It works for our own markup. Salla web components (sign in, orders, thank you, profile, product options) need colour overrides one by one, and checkout stays light.</li>
 <li><b>Home reviews.</b> Real ones come from Salla's reviews after launch.</li>
 <li><b>Cart badge.</b> The prototype counts cartons. Salla counts items.</li>

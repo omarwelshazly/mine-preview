@@ -113,7 +113,7 @@ function total(){var n=0;for(var k in cart)n+=cart[k]/12*PRICE;return n;}
 function paint(){
   try{localStorage.setItem('mine.cart',JSON.stringify(cart));}catch(e){}
   D.dispatchEvent(new CustomEvent('mine:cart'));
-  $$('[data-cart-count]').forEach(function(el){var n=count();el.textContent=ar(n);el.hidden=!n;});
+  $$('[data-cart-count]').forEach(function(el){var n=count()/12;   /* one order (12 cartons) is one cart item in Salla */el.textContent=ar(n);el.hidden=!n;});
   if(!lines)return;var ks=Object.keys(cart).filter(function(k){return cart[k]>0;});
   lines.innerHTML=ks.length?ks.map(function(k){var packs=cart[k]/12;return '<div class="flex items-center gap-4 py-4 border-b border-hair"><img src="assets/img/cartons-'+k+'.jpg" alt="" class="w-16 h-16 rounded-xl object-cover bg-tile"><div class="flex-1 min-w-0"><p class="text-[19px] leading-tight">'+ar(cart[k])+' كرتون، '+ar(k)+' مل</p><p class="text-[15px] text-muted mt-1">'+ar(cart[k]*PER[k])+' علبة بالألوان الستة</p></div><div class="flex items-center gap-1 rounded-full bg-tile p-1"><button class="w-8 h-8 rounded-full grid place-items-center text-lg" data-step="'+k+'" data-d="1" aria-label="أكثر">+</button><span class="min-w-[1.5em] text-center text-[15px]">'+ar(packs)+'</span><button class="w-8 h-8 rounded-full grid place-items-center text-lg" data-step="'+k+'" data-d="-1" aria-label="أقل">−</button></div></div>';}).join(''):'<p class="py-16 text-center text-muted text-[19px]">سلتك فاضية.</p>';
   $$('[data-cart-total]').forEach(function(el){el.innerHTML='<span>'+ar(total())+'</span> '+SAR;});

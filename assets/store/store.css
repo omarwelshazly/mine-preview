@@ -358,3 +358,28 @@
 /* the closed cart drawer is really hidden (no stray focus, no ghost under long pages) */
 .drawer{visibility:hidden;transition:transform .6s var(--ease),visibility 0s .6s}
 .drawer.on{visibility:visible;transition:transform .6s var(--ease)}
+
+/* product page: once or recurring (same switch as the home order card; the recurring side needs a Salla subscription app) */
+.pseg{position:relative;display:grid;grid-template-columns:1fr 1fr;height:52px;padding:5px;border-radius:999px;background:var(--bg);margin-bottom:22px}
+.pseg button{position:relative;z-index:1;border-radius:999px;font-size:17px;color:var(--muted);transition:color .3s .1s}
+.pseg button[aria-checked=true]{color:var(--pill-ink)}
+.pseg-thumb{position:absolute;top:5px;bottom:5px;inset-inline-start:5px;width:calc(50% - 5px);border-radius:999px;background:var(--pill);transition:transform .55s cubic-bezier(.65,0,.2,1.15)}
+[data-mode=sub] .pseg-thumb{transform:translateX(-100%)}
+[dir=ltr] [data-mode=sub] .pseg-thumb{transform:translateX(100%)}
+.pd-when{margin-top:18px}
+.pd-freq{display:grid;grid-template-columns:repeat(3,1fr);gap:8px;margin-top:8px}
+.pd-freq button{height:46px;border-radius:14px;font-size:16px;background:var(--bg);box-shadow:inset 0 0 0 1px var(--hair);transition:all .35s var(--ease)}
+.pd-freq button[aria-checked=true]{background:var(--pill);color:var(--pill-ink);box-shadow:none}
+[data-mode=sub] .pd-cta{grid-template-columns:1fr}
+[data-mode=sub] [data-pd-buy]{display:none}
+@media (prefers-reduced-motion:reduce){.pseg-thumb{transition:none}}
+
+/* review fixes */
+.bc .im,.bfeat .im,.pc-im{display:block}
+.acc-nav .n{margin-inline-start:6px}
+.tabs button:focus-visible{outline-offset:-2px}
+@media (max-width:900px){
+  .pd>*,.pd-g>*{min-width:0}
+  .pd-g{grid-template-columns:minmax(0,1fr)}
+  .pd-th button{flex:1 1 0;width:auto;max-width:64px;min-width:0}
+}

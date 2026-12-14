@@ -1,5 +1,5 @@
 /* mine. store pages: prototype behaviour for the parts Salla supplies in the real theme
-   (cart page, product form, wishlist, login, search, order rating). Needs assets/motion/site.js (window.Mine). */
+   (cart page, product form, recurring orders, search, order rating). Needs assets/motion/site.js (window.Mine). */
 (function(){
 'use strict';
 var D=document,M=window.Mine;if(!M)return;
@@ -10,6 +10,13 @@ function money(n){var r=Math.round(n*100)/100;return ar(r%1?r.toFixed(2):String(
 function get(k,d){try{var v=JSON.parse(localStorage.getItem(k));return v==null?d:v;}catch(e){return d;}}
 function set(k,v){try{localStorage.setItem(k,JSON.stringify(v));}catch(e){}}
 var NAME={'330':'ماين ٣٣٠ مل','200':'ماين ٢٠٠ مل'};
+/* recurring orders: which sizes were added as a subscription, and how often (prototype of a Salla subscription app) */
+var FREQ={w:'اشتراك أسبوعي',m:'اشتراك شهري',q:'اشتراك كل ٣ شهور'},PER_T={w:'أسبوعيًا',m:'شهريًا',q:'كل ٣ شهور'};
+var subs=get('mine.sub',{});
+function subLabel(k){return cart[k]>0&&subs[k]&&FREQ[subs[k]]?FREQ[subs[k]]:'';}
+/* the home order card: remember the choice made there */
+var og=D.getElementById('order-go');
+if(og)og.addEventListener('click',function(){var oc=D.getElementById('ocard'),w=$('#sub-when [aria-checked=true]'),k=M.size||'330';if(oc&&oc.dataset.mode==='sub')subs[k]=w?w.dataset.v:'m';else delete subs[k];set('mine.sub',subs);M.paint();},true);
 
 /* a few icons for the pages that do not carry the store icon set (the home page) */
 if(!D.getElementById('x-x')){
@@ -35,32 +42,6 @@ function openModal(m){last=D.activeElement;m.offsetWidth;m.classList.add('on');D
 function closeModal(m){m.classList.remove('on');D.body.style.overflow='';if(last&&last.focus)last.focus();}
 addEventListener('keydown',function(e){if(e.key==='Escape')$$('.modal.on').forEach(closeModal);});
 
-/* ---------- login (salla-login-modal): mobile number, then the code ---------- */
-function login(next){
-  var m=modal('m-login','',
-    '<div data-step="1"><h2 class="h-s">تسجيل الدخول</h2><p class="muted mt-s" style="font-size:17px">اكتب رقم جوالك، ونرسل لك رمز التحقق.</p>'+
-    '<form class="mt-m" data-f1><label class="field"><span>رقم الجوال</span><input dir="ltr" inputmode="tel" autocomplete="tel" placeholder="05X XXX XXXX" required></label>'+
-    '<button class="pill lg wide mt-m">أرسل الرمز</button></form>'+
-    '<button type="button" class="tlink mt-s" data-mail>الدخول بالبريد الإلكتروني</button></div>'+
-    '<div data-step="2" hidden><h2 class="h-s">رمز التحقق</h2><p class="muted mt-s" style="font-size:17px">أرسلنا رمز من ٤ أرقام على جوالك.</p>'+
-    '<form class="mt-m" data-f2><div class="otp"><input inputmode="numeric" maxlength="1" aria-label="الرقم ١"><input inputmode="numeric" maxlength="1" aria-label="الرقم ٢"><input inputmode="numeric" maxlength="1" aria-label="الرقم ٣"><input inputmode="numeric" maxlength="1" aria-label="الرقم ٤"></div>'+
-    '<button class="pill lg wide mt-m">تحقق</button></form>'+
-    '<button type="button" class="tlink mt-s" data-back>غيّر الرقم</button></div>');
-  if(!m.dataset.ready){m.dataset.ready=1;
-    var s1=$('[data-step="1"]',m),s2=$('[data-step="2"]',m),os=$$('.otp input',m);
-    $('[data-f1]',m).addEventListener('submit',function(e){e.preventDefault();s1.hidden=true;s2.hidden=false;os[0].focus();});
-    $('[data-back]',m).addEventListener('click',function(){s2.hidden=true;s1.hidden=false;});
-    $('[data-mail]',m).addEventListener('click',function(){var i=$('[data-f1] input',m),l=$('[data-f1] .field span',m),mail=i.type!=='email';i.type=mail?'email':'text';i.inputMode=mail?'email':'tel';i.placeholder=mail?'you@example.com':'05X XXX XXXX';l.textContent=mail?'البريد الإلكتروني':'رقم الجوال';this.textContent=mail?'الدخول برقم الجوال':'الدخول بالبريد الإلكتروني';i.focus();});
-    os.forEach(function(o,i){o.addEventListener('input',function(){o.value=o.value.replace(/\D/g,'').slice(0,1);if(o.value&&os[i+1])os[i+1].focus();});
-      o.addEventListener('keydown',function(e){if(e.key==='Backspace'&&!o.value&&os[i-1])os[i-1].focus();});});
-    $('[data-f2]',m).addEventListener('submit',function(e){e.preventDefault();try{sessionStorage.setItem('mine.user','1');}catch(x){}location.href=m.dataset.next||'account-orders.html';});
-  }
-  m.dataset.next=next||'account-orders.html';
-  $('[data-step="1"]',m).hidden=false;$('[data-step="2"]',m).hidden=true;
-  openModal(m);
-}
-function signedIn(){try{return !!sessionStorage.getItem('mine.user');}catch(e){return false;}}
-
 /* ---------- search (salla-search) ---------- */
 function search(){
   var m=modal('m-search','top',
@@ -83,24 +64,10 @@ function rating(){
   openModal(m);
 }
 
-/* ---------- wishlist (salla.wishlist.toggle; guests are asked to sign in on Salla) ---------- */
-var wish=get('mine.wish',null);
-if(!wish){wish=D.body.dataset.page==='wishlist'?['330','200']:[];}
-function paintWish(){
-  $$('[data-wish]').forEach(function(b){var on=wish.indexOf(b.dataset.wish)>-1;b.setAttribute('aria-pressed',on);b.setAttribute('aria-label',on?'احذف من المفضلة':'أضف للمفضلة');});
-  var list=$('[data-wish-list]');
-  if(list){var n=0;$$('[data-wish-item]',list).forEach(function(el){var on=wish.indexOf(el.dataset.wishItem)>-1;el.hidden=!on;if(on)n++;});
-    list.hidden=!n;$('[data-wish-empty]').hidden=!!n;$$('[data-wish-has]').forEach(function(el){el.hidden=!n;});}
-}
-paintWish();
-
 /* ---------- clicks ---------- */
 D.addEventListener('click',function(e){
   var t=e.target,b;
-  if((b=t.closest('[data-account]'))){if(!signedIn()){e.preventDefault();login(b.getAttribute('href'));}return;}
-  if(t.closest('[data-logout]')){try{sessionStorage.removeItem('mine.user');}catch(x){}return;}
   if(t.closest('[data-search-open]')){search();return;}
-  if((b=t.closest('[data-wish]'))){var k=b.dataset.wish,i=wish.indexOf(k);if(i>-1)wish.splice(i,1);else wish.push(k);set('mine.wish',wish);paintWish();M.say(i>-1?'انحذف من المفضلة':'انضاف للمفضلة');return;}
   if(t.closest('[data-share]')){if(navigator.share){navigator.share({title:D.title,url:location.href}).catch(function(){});}else{if(navigator.clipboard)navigator.clipboard.writeText(location.href);M.say('انسخ الرابط');}return;}
   if((b=t.closest('[data-copy]'))){if(navigator.clipboard)navigator.clipboard.writeText(b.dataset.copy);M.say('انسخ رقم الطلب');return;}
   if((b=t.closest('[data-say]'))){M.say(b.dataset.say);return;}
@@ -128,10 +95,19 @@ if(pd){
     $('[data-pd-orders]',pd).textContent=n===1?'طلب واحد':n===2?'طلبين':ar(n)+' طلبات';
     $('[data-pd-cartons]',pd).textContent=ar(n*12)+' كرتون، '+ar(n*12*PER[size])+' علبة';};
   $('[data-qty]',pd).addEventListener('click',function(e){var b=e.target.closest('button');if(!b)return;n=Math.min(10,Math.max(1,n+(+b.dataset.d)));paintPd();});
-  $$('[data-pd-add]').forEach(function(b){b.addEventListener('click',function(){M.add(size,n);setTimeout(function(){M.openCart(true);},300);});});
-  $('[data-pd-buy]',pd).addEventListener('click',function(){M.add(size,n);setTimeout(function(){location.href='checkout.html';},350);});
+  var mode='once',when='m',buyT=$('.pd-buy',pd);
+  var paintMode=function(){buyT.dataset.mode=mode;$$('[data-pd-mode] [data-m]',pd).forEach(function(x){x.setAttribute('aria-checked',x.dataset.m===mode);});
+    $$('.pd-freq [data-v]',pd).forEach(function(x){x.setAttribute('aria-checked',x.dataset.v===when);});
+    $('[data-pd-when]',pd).hidden=mode!=='sub';$('[data-pd-per]',pd).textContent=mode==='sub'?PER_T[when]:'مرة وحدة';
+    $$('[data-pd-add-t]').forEach(function(x){x.textContent=mode==='sub'?'اشترك الآن':'أضف للسلة';});};
+  $('[data-pd-mode]',pd).addEventListener('click',function(e){var b=e.target.closest('[data-m]');if(!b)return;mode=b.dataset.m;paintMode();});
+  $('.pd-freq',pd).addEventListener('click',function(e){var b=e.target.closest('[data-v]');if(!b)return;when=b.dataset.v;paintMode();});
+  var keep=function(){if(mode==='sub')subs[size]=when;else delete subs[size];set('mine.sub',subs);};
+  $$('[data-pd-add]').forEach(function(b){b.addEventListener('click',function(){keep();M.add(size,n);setTimeout(function(){M.openCart(true);},300);});});
+  $('[data-pd-buy]',pd).addEventListener('click',function(){keep();M.add(size,n);setTimeout(function(){location.href='checkout.html';},350);});
   var tabs=$$('[role=tab]',pd);
   tabs.forEach(function(tb){tb.addEventListener('click',function(){tabs.forEach(function(x){var on=x===tb;x.setAttribute('aria-selected',on);D.getElementById(x.getAttribute('aria-controls')).hidden=!on;});});});
+  $('.tabs',pd).addEventListener('keydown',function(e){var d={ArrowLeft:1,ArrowRight:-1}[e.key];if(!d)return;e.preventDefault();var i=tabs.indexOf(D.activeElement),nx=tabs[(i+d+tabs.length)%tabs.length];nx.focus();nx.click();});
   var bar=$('[data-pbar]'),buy=$('.pd-cta',pd);
   if(bar&&buy&&'IntersectionObserver' in window){new IntersectionObserver(function(es){var on=!es[0].isIntersecting&&es[0].boundingClientRect.top<0;bar.classList.toggle('on',on);if(on)bar.removeAttribute('inert');else bar.setAttribute('inert','');}).observe(buy);}
   paintPd();
@@ -144,7 +120,7 @@ function paintCart(){
   var ks=keys(),total=M.total(),orders=0;ks.forEach(function(k){orders+=cart[k]/12;});
   if(items){
     items.innerHTML=ks.map(function(k){var q=cart[k]/12;return '<div class="ci"><a class="ci-im studio-b" href="product-'+k+'.html"><img src="assets/img/cartons-'+k+'.jpg" alt=""></a>'+
-      '<div><p class="ci-n"><a href="product-'+k+'.html">'+NAME[k]+'</a></p><p class="ci-s">'+ar(cart[k])+' كرتون، '+ar(cart[k]*PER[k])+' علبة بالألوان الستة</p><p class="ci-s nowrap">'+ar(PRICE)+' '+SAR+' للطلب</p></div>'+
+      '<div><p class="ci-n"><a href="product-'+k+'.html">'+NAME[k]+'</a></p><p class="ci-s">'+ar(cart[k])+' كرتون، '+ar(cart[k]*PER[k])+' علبة بالألوان الستة</p><p class="ci-s nowrap">'+ar(PRICE)+' '+SAR+' للطلب'+(subLabel(k)?'، '+subLabel(k):'')+'</p></div>'+
       '<div class="ci-e"><p class="ci-t">'+ar(q*PRICE)+' '+SAR+'</p><div class="ci-r"><div class="qty sm"><button type="button" data-step="'+k+'" data-d="1" aria-label="زيادة">+</button><output>'+ar(q)+'</output><button type="button" data-step="'+k+'" data-d="-1" aria-label="نقص">−</button></div>'+
       '<button type="button" class="icb" data-rm="'+k+'" aria-label="احذف '+NAME[k]+'"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><use href="#x-trash"/></svg></button></div></div></div>';}).join('');
     $$('[data-cart-has]').forEach(function(el){el.hidden=!ks.length;});
@@ -152,7 +128,7 @@ function paintCart(){
     var cn=$('[data-cart-n]');if(cn)cn.textContent=ks.length?'('+ar(orders)+')':'';
   }
   if(coLines){
-    coLines.innerHTML=ks.length?ks.map(function(k){return '<div class="kv"><span>'+NAME[k]+'<span class="k" style="display:block;font-size:15px">'+ar(cart[k])+' كرتون</span></span><span class="v nowrap">'+ar(cart[k]/12*PRICE)+' '+SAR+'</span></div>';}).join(''):'<div class="kv"><span class="k">سلتك فاضية.</span></div>';
+    coLines.innerHTML=ks.length?ks.map(function(k){return '<div class="kv"><span>'+NAME[k]+'<span class="k" style="display:block;font-size:15px">'+ar(cart[k])+' كرتون'+(subLabel(k)?'، '+subLabel(k):'')+'</span></span><span class="v nowrap">'+ar(cart[k]/12*PRICE)+' '+SAR+'</span></div>';}).join(''):'<div class="kv"><span class="k">سلتك فاضية.</span></div>';
     var pay=$('[data-pay]');if(pay&&!ks.length){pay.setAttribute('href','products.html');pay.textContent='شوف المنتجات';}
   }
   var d=total*disc,t=total-d,sub=t/1.15;

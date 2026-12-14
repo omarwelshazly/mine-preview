@@ -109,24 +109,37 @@
           <h1 class="pd-n">ماين ٢٠٠ مل</h1></div>
         <div class="nowrap" style="display:flex;gap:4px">
           <button type="button" class="icb ring" data-share aria-label="مشاركة"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><use href="#x-share"/></svg></button>
-          <button type="button" class="icb ring" data-wish="200" aria-pressed="false" aria-label="أضف للمفضلة"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><use href="#x-heart"/></svg></button>
         </div>
       </div>
       <p class="pd-sub">١٢ كرتون، ٥٧٦ علبة بالألوان الستة.</p>
       <div class="pd-meta"><a href="#reviews" class="stars"><svg class="ic fill" viewBox="0 0 24 24" aria-hidden="true"><use href="#x-star"/></svg> ٤٫٨ <span class="muted">(٢١ تقييم)</span></a><span>انباع ١٢٦ مرة</span></div>
 
-      <div class="tile pd-buy">
-        <p class="pd-price"><b class="nowrap"><span data-pd-total>١٩٩</span> <svg class="sar" viewBox="0 0 1124.14 1256.39" aria-label="ريال"><use href="#sar"/></svg></b><span class="muted">شامل الضريبة، ٣٥ هللة للعلبة</span></p>
+      <div class="tile pd-buy" data-mode="once">
+        <div class="pseg" role="radiogroup" aria-label="نوع الطلب" data-pd-mode>
+          <i class="pseg-thumb" aria-hidden="true"></i>
+          <button type="button" role="radio" aria-checked="true" data-m="once">مرة وحدة</button>
+          <button type="button" role="radio" aria-checked="false" data-m="sub">الطلب المتكرر</button>
+        </div>
+        <p class="pd-price"><b class="nowrap"><span data-pd-total>١٩٩</span> <svg class="sar" viewBox="0 0 1124.14 1256.39" aria-label="ريال"><use href="#sar"/></svg></b><span class="muted"><span data-pd-per>مرة وحدة</span>، شامل الضريبة، ٣٥ هللة للعلبة</span></p>
         <div class="pd-row">
           <div><p class="h-x" data-pd-orders>طلب واحد</p><p class="muted" style="font-size:15px" data-pd-cartons>١٢ كرتون، ٥٧٦ علبة</p></div>
           <div class="qty" data-qty><button type="button" data-d="1" aria-label="زيادة">+</button><output aria-live="polite">١</output><button type="button" data-d="-1" aria-label="نقص">−</button></div>
         </div>
+        <div class="pd-when" data-pd-when hidden>
+          <p class="muted" style="font-size:15px">كل كم يوصلك؟</p>
+          <div class="pd-freq" role="radiogroup" aria-label="كل كم يوصلك">
+            <button type="button" role="radio" aria-checked="false" data-v="w">كل أسبوع</button>
+            <button type="button" role="radio" aria-checked="true" data-v="m">كل شهر</button>
+            <button type="button" role="radio" aria-checked="false" data-v="q">كل ٣ شهور</button>
+          </div>
+          <p class="muted mt-s" style="font-size:15px">بدون التزام، تلغيه متى ما تبي. يوصلك رابط الدفع قبل كل طلب.</p>
+        </div>
         <div class="pd-cta">
-          <button type="button" class="pill" data-pd-add>أضف للسلة</button>
+          <button type="button" class="pill" data-pd-add><span data-pd-add-t>أضف للسلة</span></button>
           <button type="button" class="pill ghost" data-pd-buy>اشترِ الآن</button>
         </div>
         <ul class="points">
-          <li><svg class="ic rtl-flip" viewBox="0 0 24 24" aria-hidden="true"><use href="#x-truck"/></svg>التوصيل مجاني داخل الرياض</li>
+          <li><svg class="ic rtl-flip" viewBox="0 0 24 24" aria-hidden="true"><use href="#x-truck"/></svg>التوصيل داخل الرياض فقط، مجانًا</li>
           <li><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><use href="#x-swap"/></svg>استبدال خلال ٥ أيام</li>
           <li><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><use href="#x-shield"/></svg>دفع آمن عبر سلة</li>
           <li><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><use href="#x-tag"/></svg>السعر شامل الضريبة</li>
@@ -181,7 +194,6 @@
     <div class="pgrid">
       <article class="pc">
         <a class="pc-im studio-b" href="product-330.html"><img src="assets/img/tile-330.jpg" width="700" height="700" alt="١٢ كرتون ماين ٣٣٠ مل" loading="lazy"><span class="pc-tag">١٠ كراتين + ٢ مجانًا</span></a>
-        <button type="button" class="icb pc-wish" data-wish="330" aria-pressed="false" aria-label="أضف للمفضلة"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><use href="#x-heart"/></svg></button>
         <div class="pc-b">
           <h3 class="pc-n"><a href="product-330.html">ماين ٣٣٠ مل</a></h3>
           <p class="pc-s">١٢ كرتون، ٤٨٠ علبة، ٤١ هللة للعلبة</p>
