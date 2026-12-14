@@ -1,0 +1,29 @@
+# mine. (mine.sa): every page is open to search engines and AI assistants.
+# /cart/, /account/ and /thank-you/ stay crawlable on purpose: they carry noindex, and a robot has to read it.
+
+User-agent: *
+Allow: /
+
+# search engines and AI search / answer assistants
+User-agent: Googlebot
+User-agent: Bingbot
+User-agent: OAI-SearchBot
+User-agent: ChatGPT-User
+User-agent: PerplexityBot
+User-agent: Perplexity-User
+User-agent: ClaudeBot
+User-agent: Claude-SearchBot
+User-agent: Claude-User
+User-agent: Applebot
+User-agent: DuckAssistBot
+Allow: /
+
+# AI model training
+User-agent: GPTBot
+User-agent: Google-Extended
+User-agent: Applebot-Extended
+User-agent: CCBot
+Allow: /
+
+Sitemap: https://mine.sa/sitemap.xml
+# AI-readable summary: https://mine.sa/llms.txt

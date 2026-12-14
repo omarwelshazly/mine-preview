@@ -1,0 +1,139 @@
+{
+  "trailingSlash": true,
+  "redirects": [
+    {
+      "source": "/private/:path*",
+      "destination": "/limited/",
+      "permanent": true
+    },
+    {
+      "source": "/ar/private/:path*",
+      "destination": "/ar/limited/",
+      "permanent": true
+    },
+    {
+      "source": "/privacy/:path*",
+      "destination": "/policies/#privacy",
+      "permanent": true
+    },
+    {
+      "source": "/ar/privacy/:path*",
+      "destination": "/ar/policies/#privacy",
+      "permanent": true
+    },
+    {
+      "source": "/blog/the-last-thing-in-the-boot/:path*",
+      "destination": "/blog/purple/",
+      "permanent": true
+    },
+    {
+      "source": "/ar/blog/the-last-thing-in-the-boot/:path*",
+      "destination": "/ar/blog/purple/",
+      "permanent": true
+    },
+    {
+      "source": "/blog/four-bottles-one-bench/:path*",
+      "destination": "/blog/purple/",
+      "permanent": true
+    },
+    {
+      "source": "/ar/blog/four-bottles-one-bench/:path*",
+      "destination": "/ar/blog/purple/",
+      "permanent": true
+    },
+    {
+      "source": "/blog/thirty-guests-160-bottles/:path*",
+      "destination": "/blog/where-mayana-runs-out/",
+      "permanent": true
+    },
+    {
+      "source": "/ar/blog/thirty-guests-160-bottles/:path*",
+      "destination": "/ar/blog/where-mayana-runs-out/",
+      "permanent": true
+    },
+    {
+      "source": "/blog/who-opened-this-one/:path*",
+      "destination": "/blog/where-mayana-runs-out/",
+      "permanent": true
+    },
+    {
+      "source": "/ar/blog/who-opened-this-one/:path*",
+      "destination": "/ar/blog/where-mayana-runs-out/",
+      "permanent": true
+    },
+    {
+      "source": "/blog/the-office-fridge/:path*",
+      "destination": "/blog/",
+      "permanent": true
+    },
+    {
+      "source": "/ar/blog/the-office-fridge/:path*",
+      "destination": "/ar/blog/",
+      "permanent": true
+    },
+    {
+      "source": "/blog/fridge-rules/:path*",
+      "destination": "/blog/",
+      "permanent": true
+    },
+    {
+      "source": "/ar/blog/fridge-rules/:path*",
+      "destination": "/ar/blog/",
+      "permanent": true
+    }
+  ],
+  "headers": [
+    {
+      "source": "/(.*)",
+      "headers": [
+        {
+          "key": "X-Content-Type-Options",
+          "value": "nosniff"
+        },
+        {
+          "key": "Referrer-Policy",
+          "value": "strict-origin-when-cross-origin"
+        },
+        {
+          "key": "X-Frame-Options",
+          "value": "SAMEORIGIN"
+        },
+        {
+          "key": "Permissions-Policy",
+          "value": "camera=(), microphone=(), geolocation=()"
+        },
+        {
+          "key": "Strict-Transport-Security",
+          "value": "max-age=31536000"
+        }
+      ]
+    },
+    {
+      "source": "/assets/(.*)",
+      "headers": [
+        {
+          "key": "Cache-Control",
+          "value": "public, max-age=31536000, immutable"
+        }
+      ]
+    },
+    {
+      "source": "/media/(.*)",
+      "headers": [
+        {
+          "key": "Cache-Control",
+          "value": "public, max-age=604800"
+        }
+      ]
+    },
+    {
+      "source": "/(.*)\\.html",
+      "headers": [
+        {
+          "key": "Cache-Control",
+          "value": "public, max-age=0, must-revalidate"
+        }
+      ]
+    }
+  ]
+}

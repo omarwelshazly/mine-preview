@@ -1,0 +1,110 @@
+html.sip-js #acc-in{display:none}
+.sip,.s-login-modal{position:fixed;inset:0;z-index:60}
+.sip[hidden],.s-login-modal.s-hidden{display:none}
+.sip-scrim,.s-login-modal .s-modal-overlay{position:fixed;inset:0;background:rgba(0,0,0,.34);animation:sip-fade .3s ease}
+.s-login-modal .s-modal-wrapper{position:fixed;inset:0}
+.s-login-modal .s-modal-spacer{display:none}
+.sip-box,.s-login-modal .s-modal-body{position:fixed;top:calc(var(--nav) + 8px);left:max(12px,calc((100vw - var(--max))/2 - 10px));
+  width:min(380px,calc(100vw - 24px));max-height:calc(100svh - var(--nav) - 20px);overflow:auto;overscroll-behavior:contain;
+  padding:24px;background:#fff;color:#1d1f2a;border:1px solid rgba(0,0,0,.1);
+  box-shadow:0 24px 60px -12px rgba(0,0,0,.28),0 2px 8px rgba(0,0,0,.06);transform-origin:top left;animation:sip-in .32s cubic-bezier(.2,.7,.2,1)}
+@keyframes sip-in{from{opacity:0;transform:translateY(-8px)}}
+@keyframes sip-fade{from{opacity:0}}
+@keyframes sip-spin{to{transform:rotate(360deg)}}
+@keyframes sip-shake{20%,60%{transform:translateX(-5px)}40%,80%{transform:translateX(5px)}}
+@media (max-width:700px){
+.sip-box,.s-login-modal .s-modal-body{left:12px;padding:22px 20px}
+}
+html.sip-c .sip-box,html.sip-c .s-login-modal .s-modal-body{top:50%;left:50%;max-height:calc(100svh - 24px);transform:translate(-50%,-50%);animation:sip-fade .3s ease}
+.sip-x,.s-login-modal .s-modal-close{position:absolute;z-index:2;top:8px;inset-inline-end:8px;display:grid;place-items:center;width:36px;height:36px;padding:0;border:0;
+  background:none;color:#1d1f2a;cursor:pointer;opacity:.55;transition:opacity .25s}
+.sip-x svg{width:14px;height:14px;fill:none;stroke:currentColor;stroke-width:1.4;stroke-linecap:round}
+.s-login-modal .s-modal-close span{display:grid}
+.s-login-modal .s-modal-close svg{width:13px;height:13px;fill:currentColor}
+.s-login-modal .s-modal-header{height:0}
+.s-login-modal iframe{display:block;width:100%;min-height:150px;border:0;transition:height .3s}
+@media (hover:hover){
+.sip-x:hover,.s-login-modal .s-modal-close:hover{opacity:1}
+}
+.sip-load,.sip-fail,.sip-f{display:none}
+.sip[data-s="load"] .sip-load{display:grid;place-items:center;height:150px}
+.sip-load i{width:22px;height:22px;border-radius:50%;border:1px solid var(--hair2);border-top-color:var(--ink);animation:sip-spin .8s linear infinite}
+.sip[data-s="fail"] .sip-fail{display:block;margin:0;padding:44px 12px;text-align:center;font:400 14px/1.6 var(--sans);color:var(--ink)}
+html[lang="ar"] .sip[data-s="fail"] .sip-fail{font:400 18px/1.7 var(--ar)}
+.sip-box{width:min(344px,calc(100vw - 24px));padding:26px 26px 8px;background:var(--bg);color:var(--ink);border-color:var(--hair)}
+.sip-scrim{background:rgba(0,0,0,.2)}
+.sip-x{color:var(--ink);top:10px;inset-inline-end:10px}
+.sip[data-s="form"] .sip-f{display:block}
+.sip-f{font-family:var(--sans);color:var(--ink);text-align:start}
+html[lang="ar"] .sip-f{font-family:var(--ar)}
+.sip-s{margin:0}
+.sip-s[hidden],html[lang] .sip .sip-f [hidden]{display:none}
+.sip-s.in>*{animation:sip-up .6s cubic-bezier(.2,.7,.2,1) backwards}
+.sip-s.in>*:nth-child(2){animation-delay:45ms}
+.sip-s.in>*:nth-child(3){animation-delay:90ms}
+.sip-s.in>*:nth-child(4){animation-delay:135ms}
+.sip-s.in>*:nth-child(5){animation-delay:180ms}
+.sip-s.in>*:nth-child(n+6){animation-delay:225ms}
+@keyframes sip-up{from{opacity:0;transform:translateY(8px)}}
+.sip-t{margin:0 0 20px;font:500 28px/1.15 var(--serif);letter-spacing:-.005em;color:var(--ink)}
+html[lang="ar"] .sip-t{margin-bottom:12px;font:700 28px/1.4 var(--ar);letter-spacing:0}
+.sip-sub{margin:-12px 0 20px;font:400 13px/1.5 var(--sans);color:var(--muted)}
+html[lang="ar"] .sip-sub{margin:-8px 0 16px;font:400 18px/1.6 var(--ar)}
+html[lang] .sip-sub bdi{font:400 13px/1 var(--sans);color:var(--ink);font-variant-numeric:tabular-nums}
+.sip-fld{display:flex;align-items:center;gap:12px;height:50px;border-bottom:1px solid var(--hair2);transition:border-color .3s}
+.sip-fld:focus-within{border-color:var(--ink)}
+.sip-fld.bad,html[lang] .sip .sip-in.bad{border-color:var(--err)}
+.sip-fld.shake,.sip-otp.shake,.sip-in.shake{animation:sip-shake .4s}
+html[lang] .sip-cc{flex:none;font:400 19px/1 var(--sans);color:var(--muted);font-variant-numeric:tabular-nums}
+html[lang] .sip .sip-fld input{flex:1;min-width:0;height:100%;padding:0;border:0;border-radius:0;outline:0;background:none;color:var(--ink);
+  font:400 19px/1 var(--sans);letter-spacing:.04em;font-variant-numeric:tabular-nums;text-align:left;box-shadow:none}
+html[lang] .sip .sip-fld.em input{font-size:16px;letter-spacing:0}
+html[lang] .sip .sip-fld input::placeholder,html[lang] .sip .sip-in::placeholder{color:var(--muted);opacity:.5}
+html[lang] .sip .sip-in{display:block;width:100%;height:50px;padding:0;border:0;border-bottom:1px solid var(--hair2);border-radius:0;outline:0;background:none;
+  color:var(--ink);font:400 16px/1 var(--sans);box-shadow:none;transition:border-color .3s}
+html[lang="ar"] .sip .sip-in:not([dir="ltr"]){font:400 19px/1.3 var(--ar);padding-bottom:3px}
+html[lang] .sip .sip-in:focus{border-color:var(--ink)}
+.sip-err{min-height:18px;margin:6px 0 0;font:400 12px/1.5 var(--sans);color:var(--err)}
+html[lang="ar"] .sip-err{min-height:22px;font:400 15px/1.45 var(--ar)}
+.sip-go{display:block;width:100%;height:50px;margin:6px 0 0;padding:0;border:0;border-radius:0;background:var(--ink);color:var(--bg);font:500 14px/1 var(--sans);
+  cursor:pointer;transition:opacity .25s}
+html[lang="ar"] .sip-go{font:700 19px/1 var(--ar);padding-bottom:4px}
+.sip-go[aria-busy="true"]{opacity:.5;pointer-events:none}
+.sip-s[data-k="new"]{padding-bottom:18px}
+.sip-rows{margin-top:24px}
+.sip-row{display:flex;align-items:center;justify-content:space-between;gap:16px;width:100%;min-height:50px;padding:0;border:0;border-top:1px solid var(--hair);
+  background:none;color:var(--ink);font:400 14px/1.2 var(--sans);text-align:start;cursor:pointer}
+html[lang="ar"] .sip-row{font:400 19px/1.3 var(--ar);padding-bottom:3px}
+html[lang] .sip-row bdi{font:400 14px/1 var(--sans)}
+.sip-row>span{transition:transform .35s cubic-bezier(.2,.7,.2,1)}
+.sip-row svg{flex:none;width:15px;height:15px;fill:currentColor;color:var(--muted);transition:color .25s}
+.sip-row svg.ln{width:17px;height:17px;fill:none;stroke:currentColor;stroke-width:1.2;stroke-linecap:round;stroke-linejoin:round}
+.sip-otp{display:grid;grid-template-columns:repeat(4,1fr);gap:14px;transition:opacity .25s}
+.sip-otp.busy{opacity:.4;pointer-events:none}
+html[lang] .sip .sip-d{width:100%;height:46px;padding:0;border:0;border-bottom:1px solid var(--hair2);border-radius:0;outline:0;background:none;color:var(--ink);
+  font:400 28px/1 var(--sans);font-variant-numeric:tabular-nums;text-align:center;box-shadow:none;transition:border-color .3s}
+html[lang] .sip .sip-d:focus{border-color:var(--ink)}
+.sip-links{display:flex;justify-content:space-between;gap:16px;margin:8px 0 14px}
+.sip-lk{padding:8px 0;border:0;background:none;color:var(--ink);font:400 13px/1 var(--sans);text-decoration:underline;text-underline-offset:4px;text-decoration-thickness:1px;cursor:pointer}
+html[lang="ar"] .sip-lk{font:400 17px/1 var(--ar)}
+html[lang] .sip-lk span{font:400 12px/1 var(--sans);font-variant-numeric:tabular-nums}
+.sip-lk:disabled{color:var(--muted);text-decoration:none;cursor:default}
+@media (hover:hover){
+.sip-go:hover{opacity:.82}
+.sip-row:hover>span{transform:translateX(4px)}
+html[dir="rtl"] .sip-row:hover>span{transform:translateX(-4px)}
+.sip-row:hover svg{color:var(--ink)}
+}
+@media (hover:none){
+.sip-go:active{opacity:.82}
+.sip-row:active{opacity:.55}
+}
+@media (max-width:700px){
+.sip-box{width:calc(100vw - 24px);padding:24px 22px 8px}
+.sip-row{min-height:52px}
+}
+.s-login-modal iframe{color-scheme:light;background:transparent}
+[data-theme="dark"] .sip-box,[data-theme="dark"] .s-login-modal .s-modal-body{background:#1d1d1f;color:#fff;border-color:rgba(255,255,255,.08);box-shadow:0 24px 60px -12px rgba(0,0,0,.8)}
+[data-theme="dark"] .sip-scrim,[data-theme="dark"] .s-login-modal .s-modal-overlay{background:rgba(0,0,0,.55)}
+[data-theme="dark"] .sip-x,[data-theme="dark"] .s-login-modal .s-modal-close{color:#fff}
+[data-theme="dark"] .sip-go{color:#1d1d1f}

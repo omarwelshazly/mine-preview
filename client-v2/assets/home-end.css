@@ -1,0 +1,30 @@
+.he{max-width:calc(760px + var(--pad)*2);margin:0 auto;padding:clamp(56px,9vh,104px) var(--pad) clamp(36px,6vh,72px)}
+.he-qa{margin:0}
+.he-qa details{border-bottom:1px solid var(--hair)}
+.he-qa details:first-child{border-top:1px solid var(--hair)}
+.he-qa summary{display:flex;align-items:center;justify-content:space-between;gap:20px;min-height:88px;padding:14px 0;cursor:pointer;list-style:none;
+  font:400 clamp(19px,2vw,23px)/1.4 var(--sans);color:var(--ink);-webkit-tap-highlight-color:transparent;touch-action:manipulation}
+html[lang="ar"] .he-qa summary{font:400 clamp(26px,2.8vw,32px)/1.5 var(--ar)}
+.he-qa summary::-webkit-details-marker{display:none}
+.he-qa summary::marker{content:""}
+.he-qa summary:focus-visible{outline:2px solid var(--ink);outline-offset:4px;border-radius:16px}
+.he-pm{flex:none;display:grid;place-items:center;width:46px;height:46px;border-radius:50%;background:var(--tile);color:var(--ink);transition:background .3s}
+.he-pm svg{width:14px;height:14px;fill:none;stroke:currentColor;stroke-width:1.5;stroke-linecap:round;transition:transform .45s var(--ease)}
+.he-qa details[open]>summary .he-pm svg{transform:rotate(45deg)}
+@media (hover:hover){
+.he-qa summary:hover .he-pm{background:var(--hair)}
+}
+.he-a{margin:0;padding:0 0 24px;max-width:58ch;font:400 15px/1.7 var(--sans);color:var(--muted)}
+html[lang="ar"] .he-a{font:400 clamp(18px,1.8vw,20px)/1.8 var(--ar)}
+.he-qa details::details-content{block-size:0;overflow:clip;transition:block-size .5s var(--ease),content-visibility .5s allow-discrete}
+.he-qa details[open]::details-content{block-size:auto}
+.he-cta{margin-top:clamp(56px,9vh,96px);padding:clamp(56px,9vw,104px) clamp(22px,5vw,56px);border-radius:clamp(28px,4vw,44px);background:var(--tile);text-align:center}
+.he-cta h2{margin:0;font:400 clamp(38px,5vw,60px)/1.1 var(--serif);letter-spacing:-.02em;color:var(--ink)}
+html[lang="ar"] .he-cta h2{font:400 clamp(40px,5.4vw,62px)/1.35 var(--ar);letter-spacing:0}
+.he-cta p{margin:12px 0 0;font:400 clamp(15px,1.5vw,18px)/1.6 var(--sans);color:var(--ink2)}
+html[lang="ar"] .he-cta p{font:400 clamp(20px,2vw,24px)/1.6 var(--ar)}
+.he-cta .pill{margin-top:clamp(26px,4vh,40px)}
+@media (max-width:700px){
+.he-qa summary{min-height:80px}
+.he-pm{width:44px;height:44px}
+}
