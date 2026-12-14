@@ -215,3 +215,8 @@ html[data-theme="light"]{color-scheme:light!important}html[data-theme="dark"]{co
 .sec.for{padding-bottom:64px}
 #questions{padding-top:56px}
 }
+
+/* btn-01: action buttons use the site's rounded pill shape */
+.fb,.gd-btn,.sip-go,.lim-inv .lc-apply,.lim-add,.lim-add:focus-visible{border-radius:999px}
+.fb{min-height:54px}
+.sip-go{height:54px}
