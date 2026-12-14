@@ -1,0 +1,169 @@
+/* polish.css: final layer. small UI/UX corrections only (tap areas, alignment, contrast, RTL). no design changes. each rule is tagged with its report id. */
+/* home-chrome fixes: appended after all existing CSS */
+
+/* hc-01 */
+.toast{width:max-content;max-width:calc(100vw - 24px)}
+
+/* hc-02 */
+.line .price,.total .price{font-variant-numeric:lining-nums tabular-nums}
+
+/* hc-03 */
+.toast:not(.on){visibility:hidden;transition:opacity .35s,transform .5s var(--ease),bottom .4s var(--ease),visibility 0s .5s}
+
+/* hc-04 */
+@media (max-width:820px){
+.js .foot-cols>div:not(.fm-open) ul{visibility:hidden;transition:max-height .45s var(--ease),visibility 0s .45s}
+}
+
+/* hc-05 */
+@media (min-width:821px){
+.foot-cols h2 .fm-b{display:contents}
+}
+
+/* hc-06 */
+@media (max-width:820px){
+.foot .social{gap:0;margin-inline-start:-13px}
+.foot .social a{width:44px;height:44px}
+.foot .social a::after{content:none}
+.sheet .sh-mode::after{content:"";position:absolute;inset:-4px 0}
+.drawer .empty .pill.sm{position:relative}
+.drawer .empty .pill.sm::after{content:"";position:absolute;inset:-8px 0}
+.toast button{position:relative}
+.toast button::after{content:"";position:absolute;inset:-7px}
+}
+/* shop-01 */
+/* short cart / order / thank-you pages: keep the footer at the bottom of the screen instead of floating mid-page */
+body:has(> main.ff-cart),
+body:has(> main.ff-order),
+body:has(> main.ff-ty){display:flex;flex-direction:column;min-height:100vh;min-height:100svh}
+body > main.ff-cart,
+body > main.ff-order,
+body > main.ff-ty{flex:1 0 auto;width:100%}
+
+/* shop-02 */
+/* cart page, phone + tablet: the fixed checkout bar (77px) was covering the last lines of the footer */
+@media (max-width:899px){
+body:has(#cp-bar:not([hidden])) > .foot{padding-bottom:calc(77px + env(safe-area-inset-bottom))}
+}
+
+/* shop-03 */
+/* limited page: the floating "cart" button was covering the last lines of the footer */
+body:has(#lc-tab:not([hidden])) > .foot{padding-bottom:calc(84px + env(safe-area-inset-bottom))}
+
+/* shop-04 */
+/* products size cards: start both cards' content at the top so "330 ml" and "200 ml" stay on one line */
+.pc .pc-sizes .pc-card{display:flex;flex-direction:column;justify-content:flex-start}
+
+/* shop-05 */
+/* cart page: quantity buttons and "remove" up to a 44px touch height */
+.ff-cart .fstep{height:46px}
+.ff-cart .fstep button{width:44px;height:44px}
+.ff-cart .fq .fl{padding-block:16px;margin-block:-10px}
+
+/* shop-06 */
+/* limited cart: line the "apply" button up with the code box (label is 22px tall in English, 29px in Arabic) */
+.lc .lc-code .lc-apply{margin-top:22px}
+html[lang="ar"] .lc .lc-code .lc-apply{margin-top:29px}
+
+/* shop-07 */
+/* small text links: bigger touch area, nothing moves */
+.pc .pc-hd a.pc-aside{padding-block:13px;margin-block:-13px}
+.lc .lc-lines .lc-rm{padding-block:16px}
+.lc .lc-code .lc-req{padding-block:13px;margin-top:3px;margin-bottom:-13px}
+
+/* shop-08 */
+/* limited cart: code hint was 60% faded grey (2.4:1); use the same solid grey as the other hints */
+.lc .lc-code input::placeholder{opacity:1}
+/* content-01 */
+.nf h1.display{font:300 clamp(42px,6vw,84px)/1 var(--serif);letter-spacing:-.022em}
+html[lang="ar"] .nf h1.display{font:400 clamp(38px,5vw,68px)/1.35 var(--ar);letter-spacing:0}
+
+/* content-02 */
+.ab-page h1+.ab-sec.faq{padding-top:0;margin-top:clamp(36px,6vh,64px)}
+
+/* content-03 */
+.ab-page .faq-folds .fold summary{padding:20px 0;font-size:16px;line-height:1.35}
+html[lang="ar"] .ab-page .faq-folds .fold summary{font-size:22px;line-height:1.4}
+
+/* content-04 */
+.gd thead th{overflow-wrap:normal;word-break:normal}
+
+/* content-05 */
+.gd .gd-next li a{text-decoration:none}
+
+/* content-06 */
+.gd p.gd-lead{margin-top:clamp(16px,2.6vh,24px);font:400 17px/1.65 var(--sans);color:var(--ink)}
+html[lang="ar"] .gd p.gd-lead{font:400 22px/1.75 var(--ar)}
+
+/* content-07 */
+@media (max-width:479px){
+html[lang="en"] .pq .w{display:inline}
+html[lang="en"] .pq .w::before{content:"\A";white-space:pre}
+}
+
+/* content-08 */
+.pq-d button{padding:15.5px;margin:-6.5px}
+
+/* content-09 */
+@media (min-width:900px){
+.cf-page .h2{margin-inline:-160px}
+}
+/* account-01 */
+/* form fields were 15px: iPhones zoom the page on focus below 16px. Arabic textarea keeps its own larger size. */
+.ff-f input,.ff-f textarea{font-size:16px}
+.ff-f .fph b{font-size:16px}
+
+/* account-02 */
+/* status value sat 5px lower than the date / number / total beside it */
+.ford .fmeta dd.fst,.fdt .fmeta dd.fst{display:flex}
+
+/* account-03 */
+/* account tabs (phone + tablet) were 40px tall */
+@media (max-width:899px){
+html:not([lang="ar"]) .ff-acc .fnav a,html:not([lang="ar"]) .ff-acc .fnav button{padding-top:14px;padding-bottom:16px}
+}
+
+/* account-04 */
+/* small text links and close button: grow the tap area to 44px without moving anything */
+.ff-acc .fback{padding-block:16px;margin-block:-16px 2px}
+.ff-acc .fl,.fin .fl{padding-block:16px;margin-block:-10px}
+.sip .sip-lk{padding-block:16px;margin-block:-8px}
+.sip .sip-x{width:44px;height:44px;top:6px;inset-inline-end:6px}
+
+/* account-05 */
+/* name fields in the sign-in pop-up have no label other than this grey hint: 2.0:1 -> 5.0:1 */
+html[lang] .sip .sip-in::placeholder{opacity:1}
+
+/* account-06 */
+/* "optional" hint beside field labels: 2.8:1 -> 5.0:1 */
+.field>span i{opacity:1}
+
+/* account-09 */
+/* "confirm cancellation" broke onto two lines on phones */
+@media (max-width:480px){
+.fdel-b .fb{padding-inline:6px}
+}
+/* rtl-01 */
+html[lang="ar"] .sizes button,
+html[lang="ar"] .v-sub,
+html[lang="ar"] .bb-txt span{letter-spacing:0}
+
+/* rtl-02 */
+html[dir="rtl"] .stepper,
+html[dir="rtl"] .fstep{direction:ltr}
+
+/* rtl-03 */
+html[lang="ar"] .gd p a,
+html[lang="ar"] .gd li a,
+html[lang="ar"] .gd td a,
+html[lang="ar"] .gd [data-faq] a,
+html[lang="ar"] .qa .a a,
+html[lang="ar"] .sl-rich a,
+html[lang="ar"] .ab-contact p a,
+html[lang="ar"] .rvd .form-msg a,
+html[lang="ar"] .fblocks a,
+html[lang="ar"] .fl,
+html[lang="ar"] .sip-lk,
+html[lang="ar"] .lc-rm,
+html[lang="ar"] .lc-req,
+html[lang="ar"] a.pc-aside{text-underline-offset:.42em}
