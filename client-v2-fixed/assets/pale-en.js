@@ -56,7 +56,7 @@ var IO='IntersectionObserver' in window;
     return [fromC[0]+(toC[0]-fromC[0])*k, fromC[1]+(toC[1]-fromC[1])*k, fromC[2]+(toC[2]-fromC[2])*k]; }
   function reach(x,y,now){ var d=Math.hypot((x-dotX)*W,(y-dotY)*H)/Math.hypot(W,H); pend.push(now+150+d*1200); }
   var GW=96,GH=170,A,B,U8;
-  function theme(){ var cs=getComputedStyle(doc.body); bg=cs.backgroundColor||'#fff'; ink=cs.color||'#000';
+  function theme(){ var cs=getComputedStyle(doc.body), d0=root.getAttribute('data-theme')==='dark'; bg=cs.backgroundColor; ink=cs.color; if(!bg||/rgba\(0, 0, 0, 0\)|transparent/.test(bg)){ bg=d0?'#000':'#fff'; ink=d0?'#f5f5f7':'#1d1d1f'; }
     var d2=root.getAttribute('data-theme')==='dark'; if(gl) gl.uniform1f(uInk,d2?1:0); if(d2!==dark){ dark=d2; build(); if(dark&&ci>=0&&SEQ[ci]===6) next(); } }
   function size(){
     var r=sec.getBoundingClientRect(); D=Math.min(1.5,devicePixelRatio||1);
@@ -69,7 +69,8 @@ var IO='IntersectionObserver' in window;
     theme(); build(); kick();
   }
   function build(){ items=[]; }
-  function load(){ fontOK=true; build(); kick(); }
+  function load(){ fontOK=true; theme(); build(); kick(); }
+  addEventListener('load',function(){ theme(); kick(); }); addEventListener('pageshow',function(){ theme(); kick(); });
   var px=0,py=0,tx=0,ty=0, t0=performance.now();
   function compose(now){
     var t=now-t0, sy=Math.min(H,(scrollY||0)*D);
