@@ -201,3 +201,17 @@ html[lang="ar"] .lim-inv .lc-ok{font:600 19px/1.3 var(--ar)}
 .lim-line .li-img img{object-fit:contain}
 .lim-line .lc-rm{font:400 12px/1 var(--sans);color:var(--muted);text-decoration:underline;text-underline-offset:3px;padding-block:16px;margin-block:-12px}
 html[lang="ar"] .lim-line .lc-rm{font:400 16px/1 var(--ar);text-underline-offset:.42em}
+
+/* hero-01: page colour scheme follows the website theme setting, never the phone setting */
+html[data-theme="light"]{color-scheme:light!important}html[data-theme="dark"]{color-scheme:dark!important}
+
+/* space-01: phone only. each bottle-story screen was forced to the full screen height, but on a phone its content
+   (one heading + a 150px bottle strip) fills a third of it, leaving 230px+ of empty white above and below */
+@media (max-width:700px){
+.idea-s{min-height:0;padding-block:clamp(64px,10svh,88px)}
+}
+/* space-02: phone only. reviews to questions was 186px of empty space (110 + 76), about twice the gap between other sections */
+@media (max-width:700px){
+.sec.for{padding-bottom:64px}
+#questions{padding-top:56px}
+}
