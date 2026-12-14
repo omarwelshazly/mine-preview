@@ -664,6 +664,14 @@ var coldI=4;setInterval(function(){if(cold&&!D.hidden){coldI=(coldI+1)%6;cold.co
 var tv=$('truck-v'),wide=matchMedia('(min-width:900px)');
 if(!wide.matches)tv.poster='assets/media/hl/ar/truck-t.jpg';
 new IntersectionObserver(function(es){if(es[0].isIntersecting){if(!tv.src)tv.src='assets/media/hl/ar/'+(wide.matches?'truck-w.mp4':'truck-t.mp4');var p=tv.play();if(p&&p.catch)p.catch(function(){});}else tv.pause();},{threshold:.5}).observe(tv);
+/* warm-up: buffer the clip before it scrolls in */
+new IntersectionObserver(function(es,o){if(!es[0].isIntersecting)return;o.disconnect();if(!tv.src){tv.preload='auto';tv.src='assets/media/hl/ar/'+(wide.matches?'truck-w.mp4':'truck-t.mp4');}},{rootMargin:'1400px 0px'}).observe(tv);
+/* warm-up: decode each section's images in a quiet moment before it scrolls in */
+(function(){var lastS=0;addEventListener('scroll',function(){lastS=performance.now();},{passive:true});
+  var ric=function(f){var go=function(){if(performance.now()-lastS<500){setTimeout(function(){ric(f);},300);return;}f();};if(window.requestIdleCallback)requestIdleCallback(go,{timeout:1500});else setTimeout(go,80);};
+  var io=new IntersectionObserver(function(es){es.forEach(function(e){if(!e.isIntersecting)return;io.unobserve(e.target);var q=[].slice.call(e.target.querySelectorAll('img'));
+    (function nx(){var im=q.shift();if(!im)return;setTimeout(function(){if(performance.now()-lastS<500){q.unshift(im);setTimeout(nx,300);return;}im.loading='eager';if(im.decode)im.decode().then(nx,nx);else nx();});})();});},{rootMargin:'1600px 0px'});
+  [].forEach.call(D.querySelectorAll('section[id]'),function(s){io.observe(s);});})();
 tv.addEventListener('ended',function(){tv.poster='assets/media/hl/ar/'+(wide.matches?'truck-w-end.jpg':'truck-t-end.jpg');});
 
 /* ---------- the order ---------- */

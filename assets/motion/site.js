@@ -48,7 +48,9 @@ if(build&&bv){
   var src=function(){var l=root.getAttribute('data-theme')!=='dark';return build.dataset[(tall.matches?'tall':'wide')+(l?'Light':'Dark')];};
   bv.addEventListener('playing',function(){started=true;clearTimeout(timer);build.dataset.state='play';});
   bv.addEventListener('ended',finish);bv.addEventListener('error',finish);
-  var go=function(){bv.src=src();timer=setTimeout(function(){if(!started)finish();},5000);var p=bv.play();if(p&&p.catch)p.catch(finish);};
+  /* warm-up: start buffering the clip well before it scrolls in, so play() only has to start */
+  if(IO){var pre=new IntersectionObserver(function(es){if(!es[0].isIntersecting)return;pre.disconnect();if(build.dataset.state==='done')return;bv.preload='auto';bv.src=src();},{rootMargin:'1400px 0px'});pre.observe(build);}
+  var go=function(){var s=src();if(bv.getAttribute('src')!==s)bv.src=s;timer=setTimeout(function(){if(!started)finish();},5000);var p=bv.play();if(p&&p.catch)p.catch(finish);};
   if(IO){var bo=new IntersectionObserver(function(es){if(!es[0].isIntersecting)return;bo.disconnect();go();},{threshold:.5});bo.observe(build);}else go();
   build.addEventListener('click',function(){if(build.dataset.state!=='done')return;bv.src=src();bv.currentTime=0;var p=bv.play();if(p&&p.catch)p.catch(finish);});
   Mine.onTheme(function(){if(build.dataset.state!=='done'){bv.pause();finish();}});

@@ -12,6 +12,10 @@ var DIG='\u0660\u0661\u0662\u0663\u0664\u0665\u0666\u0667\u0668\u0669';
 function num(s){return String(s).replace(/[0-9]/g,function(d){return DIG.charAt(+d);});}
 function $(id){return D.getElementById(id);}
 function $$(s,c){return [].slice.call((c||D).querySelectorAll(s));}
+/* the next small step of a warm-up: a short gap, never mid-scroll */
+var soonQuiet=function(f){setTimeout(function(){if(performance.now()-SCR<700){soonQuiet(f);return;}f();},40);};
+/* idle slot that also waits for the page to stop scrolling: warm-up work never lands mid-scroll */
+var ric=function(f){var go=function(){if(performance.now()-SCR<700){setTimeout(function(){ric(f);},400);return;}f();};if(window.requestIdleCallback)requestIdleCallback(go,{timeout:2500});else setTimeout(go,80);};
 function whenNear(el,fn){if(!IO){fn();return;}var o=new IntersectionObserver(function(es){if(es[0].isIntersecting){o.disconnect();fn();}},{rootMargin:'600px 0px'});o.observe(el);}
   var threeQ=null;
   function loadThree(ok,fail){
@@ -214,6 +218,7 @@ function whenNear(el,fn){if(!IO){fn();return;}var o=new IntersectionObserver(fun
     cv.addEventListener('webglcontextlost',function(e){e.preventDefault();ready=false;box.classList.remove('ready');box.classList.add('no-gl');});
     var fonts=D.fonts&&D.fonts.load?Promise.race([Promise.all(["500 100px 'Cormorant Garamond'","400 100px 'Amiri mine'"].map(function(f){return D.fonts.load(f).catch(function(){});})),new Promise(function(r){setTimeout(r,1800);})]):Promise.resolve();
     fonts.then(function(){if(!size())return;ready=true;box.classList.add('ready');kick();
+      ric(function(){if(!visible&&ready)gl.drawArrays(gl.TRIANGLE_STRIP,0,4);});   /* warm-up: first draw off screen, so the driver finishes the shader before it scrolls in */
       if('ResizeObserver' in window){var rt=0;new ResizeObserver(function(){clearTimeout(rt);rt=setTimeout(function(){if(size())kick();},180);}).observe(box);}});
     return {colour:function(h){from=colNow();to=hx(h);t0=performance.now();kick();},touched:function(){return touchedW;}};
   }
@@ -559,8 +564,10 @@ function whenNear(el,fn){if(!IO){fn();return;}var o=new IntersectionObserver(fun
 
     theme();resize();paint();
     var fonts=D.fonts&&D.fonts.load?Promise.all(["500 40px 'Cormorant Garamond'","400 20px 'Amiri mine'","700 20px 'Amiri mine'","500 12px Inter","600 12px Inter"].map(function(f){return D.fonts.load(f).catch(function(){});})):Promise.resolve();
-    fonts.then(function(){paint();box.classList.add('ready');});
-    SM.addEventListener('load',paint);
+    /* warm-up: draw one frame off screen in a quiet moment, so the shaders compile and the label uploads before it scrolls in */
+    var bw=0;function bwarm(){clearTimeout(bw);bw=setTimeout(function(){ric(function(){if(visible)return;var s0=SCR;SCR=0;visible=true;dirty=true;frame();visible=false;SCR=s0;if(raf){cancelAnimationFrame(raf);raf=0;}});},400);}
+    fonts.then(function(){paint();box.classList.add('ready');bwarm();});
+    SM.addEventListener('load',function(){paint();bwarm();});
     return {colour:function(h,w){cur={hex:h,word:w};paint();
       var full=Math.PI*2,k=Math.round(yaw/full);goal=k*full;vel=0;}};
   }
@@ -715,6 +722,18 @@ function carton3d(box,canvas){
     var fonts=D.fonts&&D.fonts.load?Promise.all(["500 40px 'Cormorant Garamond'","400 20px 'Amiri mine'","700 20px 'Amiri mine'","500 12px Inter","600 12px Inter"].map(function(f){return D.fonts.load(f).catch(function(){});})):Promise.resolve();
     fonts.then(function(){paintLabels();paintCarton();box.classList.add('ready');kick();});
     SM.addEventListener('load',function(){paintLabels();paintCarton();kick();});
+    /* warm-up, in quiet moments before it scrolls in: compile every shader (the packed bottles too), upload each texture on its own idle slot, then draw one frame off screen */
+    var warmT=0;
+    function warm(){clearTimeout(warmT);warmT=setTimeout(function(){ric(function(){if(visible)return;
+      bottles.forEach(function(b){b.visible=true;});
+      try{renderer.compile(scene,camera);}catch(e){}
+      var tx=[];cartonMats.concat(lidHalf).forEach(function(m){if(m.map)tx.push(m.map);});ORDER.forEach(function(n){tx.push(labels[n].t);});if(shadow.material.map)tx.push(shadow.material.map);
+      (function nx(){if(visible){bottles.forEach(function(b){b.visible=false;});kick();return;}
+        if(tx.length){var t=tx.shift();if(renderer.initTexture){try{renderer.initTexture(t);}catch(e){}}soonQuiet(nx);return;}
+        soonQuiet(function(){if(!visible){var r=118*Math.max(1,1.3/camera.aspect),phi=0.92;camera.position.set(0,7+r*Math.cos(phi),r*Math.sin(phi));camera.lookAt(0,7,0);
+          group.rotation.y=yaw;renderer.render(scene,camera);}
+          bottles.forEach(function(b){b.visible=false;});dirty=true;kick();});})();});},400);}
+    fonts.then(warm);SM.addEventListener('load',warm);
     return {toggle:toggle};
   }
 
