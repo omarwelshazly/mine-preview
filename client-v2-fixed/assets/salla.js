@@ -175,14 +175,10 @@
 
   }
 
-  var lcf=$('lc-form');
-  if(lcf){
-    D.addEventListener('submit',function(e){if(e.target!==lcf)return;e.preventDefault();e.stopImmediatePropagation();
-      if(LIM_ON)limPay();else{var m=$('lc-msg');if(m)m.textContent=L.not_yet;}},true);
-  }
+  window.MINE_LIM_PAY=function(){if(!LIM_ON)return false;limPay();return true;};
   function limPay(){
-    var bag=[],code='',btn=$('lc-send'),m=$('lc-msg');
-    try{bag=JSON.parse(localStorage.getItem('mine.limited.bag.v1'))||[];}catch(e){}
+    var bag=[],code='',btn=$('checkout'),m=$('dr-msg');
+    try{bag=(JSON.parse(localStorage.getItem('mine.limited.bag.v1'))||[]).map(function(x){return typeof x==='string'?x:x&&x.k;});}catch(e){}
     try{code=sessionStorage.getItem('mine.limited.inv')||'';}catch(e){}
     bag=bag.filter(function(k){return !!limId(k);});
     if(!bag.length||!code||!btn||btn.disabled)return;

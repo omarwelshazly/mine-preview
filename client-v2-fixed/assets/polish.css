@@ -167,3 +167,37 @@ html[lang="ar"] .sip-lk,
 html[lang="ar"] .lc-rm,
 html[lang="ar"] .lc-req,
 html[lang="ar"] a.pc-aside{text-underline-offset:.42em}
+
+/* menu-01: the store's own "home" menu item was appended at the end of the slide-up menu (fixed in salla-link.js) */
+
+/* menu-02 */
+/* tablet and desktop: the order button was pinned to the bottom edge, leaving a 300px+ empty band under the menu */
+@media (min-width:600px){
+.sheet>.pill{margin-top:clamp(28px,5svh,48px)}
+}
+
+/* menu-03 */
+/* tablet and desktop: language and light/dark switches sat at opposite edges, up to 600px apart; keep them together */
+@media (min-width:600px){
+.sh-q{justify-content:flex-start;gap:12px}
+}
+
+/* cart-01: one cart. limited edition pieces now sit in the store's single cart drawer (Salla has one cart) */
+.lim-inv{margin:0 0 18px}
+.lim-inv[hidden],.lim-inv .lc-code[hidden],.lim-inv .lc-ok[hidden]{display:none}
+#drawer:has(#lines.has-lim):not(:has(#lines .line:not(.lim-line))) .total{display:none}
+.lim-inv .lc-code{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:0 10px;align-items:end}
+.lim-inv .field{margin:0}
+.lim-inv .lc-code input{text-transform:uppercase;letter-spacing:.08em}
+.lim-inv .lc-code input::placeholder{letter-spacing:.08em;color:var(--muted);opacity:1}
+.lim-inv .lc-apply{height:52px;padding:0 24px;background:var(--ink);color:var(--bg);font:500 13px/1 var(--sans);letter-spacing:.06em;transition:opacity .25s}
+.lim-inv .field:has(.err:not(:empty))+.lc-apply{align-self:start;margin-top:22px}
+html[lang="ar"] .lim-inv .lc-apply{font:600 18px/1 var(--ar);letter-spacing:0;padding-bottom:3px}
+.lim-inv .lc-apply:disabled{opacity:.5}
+.lim-inv .lc-ok{display:flex;align-items:center;gap:10px;margin:0;font:500 13.5px/1.3 var(--sans);outline:none}
+html[lang="ar"] .lim-inv .lc-ok{font:600 19px/1.3 var(--ar)}
+.lim-inv .lc-ok .ico{flex:none;width:18px;height:18px;fill:none;stroke:currentColor;stroke-width:1.6;stroke-linecap:round;stroke-linejoin:round}
+#lines.has-lim .empty{display:none}
+.lim-line .li-img img{object-fit:contain}
+.lim-line .lc-rm{font:400 12px/1 var(--sans);color:var(--muted);text-decoration:underline;text-underline-offset:3px;padding-block:16px;margin-block:-12px}
+html[lang="ar"] .lim-line .lc-rm{font:400 16px/1 var(--ar);text-underline-offset:.42em}
