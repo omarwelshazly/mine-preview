@@ -45,6 +45,13 @@
   html:not(.intro-on) .intro:not(.out){display:none}
   html.intro-on,html.intro-on body{overflow:hidden}
 /* footer: columns on desktop, tidy accordions on the phone */
+.fend{display:flex;flex-direction:column;align-items:flex-end;gap:14px}
+.fpay{display:flex;gap:8px;list-style:none;margin:0;padding:0}
+.fpay li{width:54px;height:36px;border-radius:6px;background:#fff;box-shadow:inset 0 0 0 1px rgba(0,0,0,.1);display:grid;place-items:center;overflow:hidden}
+.fpay img{width:54px;height:36px;display:block}
+[data-theme=dark] .fpay li{box-shadow:none}
+@media (max-width:820px){.fend{align-items:flex-start;gap:16px}}
+
 .fgrid{display:grid;grid-template-columns:1.4fr 1fr 1fr 1fr;gap:24px}
 .fgrp summary{list-style:none;display:flex;align-items:center;justify-content:space-between;cursor:default;pointer-events:none}
 .fgrp summary::-webkit-details-marker{display:none}
@@ -567,7 +574,8 @@ details.q>summary{min-height:48px}
     <div class="mt-8 flex flex-col gap-5 border-t border-hair pt-8 min-[821px]:flex-row min-[821px]:items-center min-[821px]:justify-between">
       <div class="flegal flex items-center gap-4"><img src="assets/img/qr-cr.svg" alt="" class="h-[46px] w-[46px] shrink-0"><img src="assets/img/mark-cr.png" alt="" class="h-[46px] w-[46px] shrink-0">
         <p class="text-[14px] leading-relaxed text-muted">شركة ديجيتال أوبورتونيتيز، شركة ذات مسؤولية محدودة<br>السجل التجاري ٧٠٥٤٧١٢٨٦٩، <span dir="ltr" class="font-sans text-[13px]">hello@mine.sa</span></p></div>
-      <span class="text-[15px] text-muted">© ٢٠٢٦ ماين، <span dir="ltr" class="font-sans text-[13px]">mine.sa</span></span>
+      <div class="fend"><ul class="fpay" aria-label="طرق الدفع"><li><img src="assets/img/pay/mada.webp" alt="مدى" width="54" height="36" loading="lazy" decoding="async"></li><li><img src="assets/img/pay/applepay.webp" alt="Apple Pay" width="54" height="36" loading="lazy" decoding="async"></li><li><img src="assets/img/pay/card.webp" alt="فيزا وماستركارد" width="54" height="36" loading="lazy" decoding="async"></li></ul>
+      <span class="text-[15px] text-muted">© ٢٠٢٦ ماين، <span dir="ltr" class="font-sans text-[13px]">mine.sa</span></span></div>
     </div>
   </div>
 </footer>
