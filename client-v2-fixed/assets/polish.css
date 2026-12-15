@@ -315,5 +315,21 @@ html[lang="ar"] .lim-inv .field:has(.err:not(:empty))+.lc-apply{margin-top:29px}
 
 /* p2-vat: footer VAT badge showed the label "vat number" with no number until the store sends one; keep the badge, hide the empty label */
 .mk[data-mk="vat"]:has(.mk-n:empty) .mk-t{display:none}
-/* p2-land: phone in landscape: hero was taller than the screen, so the wordmark ran off the bottom */
-@media (orientation:landscape) and (max-height:500px){.float{min-height:0}}
+
+/* p3-font: Arabic words on English pages showed as boxes on iPhone; Arabic letters now fall back to the site's own Arabic font */
+@font-face{font-family:"mine ar";src:url(/mine-preview/client-v2-fixed/assets/fonts/AmiriMine-Regular.woff2) format("woff2");font-weight:300 500;font-display:swap;unicode-range:U+0600-06FF,U+0750-077F,U+08A0-08FF,U+FB50-FDFF,U+FE70-FEFF}
+@font-face{font-family:"mine ar";src:url(/mine-preview/client-v2-fixed/assets/fonts/AmiriMine-Bold.woff2) format("woff2");font-weight:600 800;font-display:swap;unicode-range:U+0600-06FF,U+0750-077F,U+08A0-08FF,U+FB50-FDFF,U+FE70-FEFF}
+:root{--sans:Inter,"mine ar",-apple-system,BlinkMacSystemFont,"Helvetica Neue",Arial,"Geeza Pro",sans-serif}
+/* p3-badge: cart count badge in Arabic stretched into a wide pill over the account icon; pin its position and size in both directions */
+html .nav .cart-count{inset-inline-end:auto;left:calc(50% + 4px);right:auto;width:auto;max-width:28px;white-space:nowrap;overflow:hidden}
+/* p3-nav: in landscape the cart and menu icons reached into the notch area; keep them inside the safe area */
+.nav-in{padding-left:max(var(--pad),calc(env(safe-area-inset-left) + 16px));padding-right:max(var(--pad),calc(env(safe-area-inset-right) + 16px))}
+/* p3-code: invitation code box no longer jumps when the error shows or clears, so "apply" stays where you aim */
+.lim-inv .lc-code .field .err{display:block;visibility:hidden;min-height:20px}
+html[lang="ar"] .lim-inv .lc-code .field .err{min-height:27px}
+.lim-inv .lc-code .field.bad .err{visibility:visible}
+.lim-inv .lc-code .lc-apply{align-self:start;margin-top:22px}
+html[lang="ar"] .lim-inv .lc-code .lc-apply{margin-top:29px}
+
+/* p3-tap: "apply" stayed faded after a tap on phones */
+@media (hover:none){.lc-apply:not(:disabled):hover{opacity:1}}
